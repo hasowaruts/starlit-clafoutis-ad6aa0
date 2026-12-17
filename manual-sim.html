@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือ Simulation ไลน์ผลิต</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f4f6; --card: #ffffff; --text: #111827; --muted: #4b5563; --line: #e5e7eb;
+    --brand: #055A81; --brand-soft: #e3f0f6; --mark: #e11d48; --mark-soft: #fde8ee;
+    --warn: #92400e; --warn-soft: #fef3c7; --ok: #166534; --ok-soft: #dcfce7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+      --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+      --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+    --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+    --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.75 'IBM Plex Sans Thai', system-ui, sans-serif; }
+  a { color: var(--brand); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+  header.top { background: var(--brand); color: #fff; padding: 36px 16px 30px; }
+  header.top .wrap { padding: 0 16px; }
+  header.top h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.3; }
+  header.top p { margin: 0; opacity: .92; }
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 24px 0; }
+  .toc h2 { margin: 0 0 8px; font-size: 20px; }
+  .toc ol { margin: 0; padding-left: 24px; }
+  .toc li { margin: 4px 0; }
+  section.part { margin-top: 48px; }
+  .part-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+  .part-no { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: 24px; }
+  .part-head h2 { margin: 0; font-size: 26px; line-height: 1.35; }
+  .who { display: inline-block; font-size: 15px; font-weight: 600; padding: 2px 12px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand); margin-bottom: 8px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 22px 0; }
+  .step h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; }
+  .step h3 .n { color: var(--brand); margin-right: 6px; }
+  .step ol, .step ul { padding-left: 26px; margin: 8px 0; }
+  .step li { margin: 6px 0; }
+  .b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: #e11d48; color: #fff; font-weight: 700; font-size: 15px; line-height: 1; margin-right: 4px;
+    vertical-align: 2px; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  figure { margin: 18px 0 4px; text-align: center; }
+  figure img { width: 100%; max-width: 540px; height: auto; border-radius: 14px; border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(0,0,0,.08); cursor: zoom-in; background: #fff; }
+  figure.wide img { max-width: 620px; }
+  figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .note { border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 17px; }
+  .note.warn { background: var(--warn-soft); color: var(--warn); }
+  .note.ok { background: var(--ok-soft); color: var(--ok); }
+  .note.info { background: var(--brand-soft); color: var(--text); }
+  .note b { font-weight: 700; }
+  code, .kbd { font-family: ui-monospace, Consolas, monospace; background: var(--brand-soft); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  table.flow { width: 100%; word-break: break-word; border-collapse: collapse; margin: 10px 0; font-size: 17px; }
+  table.flow th, table.flow td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.flow th { background: var(--brand-soft); }
+  /* มือถือ: ตารางเป็นการ์ดเรียงลง (ชื่อคอลัมน์แสดงเหนือค่า) */
+  @media (max-width: 600px) {
+    table.flow, table.flow tbody, table.flow tr, table.flow td { display: block; width: 100%; }
+    table.flow tr:first-child { display: none; }
+    table.flow tr { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
+    table.flow td { border: 0; padding: 2px 0; }
+    table.flow td:first-child { font-weight: 700; font-size: 18px; padding-bottom: 4px; }
+    table.flow td[data-l]:not(:first-child)::before { content: attr(data-l); display: block; font-size: 13px; color: var(--muted); }
+  }
+  .tools { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+  .tools button { font: inherit; font-size: 15px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; overflow: auto; z-index: 10; cursor: zoom-out; padding: 16px; }
+  .zoom.on { display: block; }
+  .zoom img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    header.top h1 { font-size: 26px; }
+    .step { padding: 16px; }
+    .part-head h2 { font-size: 22px; }
+  }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --text: #000; --muted: #333; }
+    body { font-size: 14pt; }
+    header.top { background: none; color: #000; border-bottom: 3px solid #000; padding: 0 0 12px; }
+    .tools, .zoom { display: none !important; }
+    .step { break-inside: avoid; border-color: #999; }
+    section.part { break-before: page; }
+    section.part:first-of-type { break-before: auto; }
+    figure img { max-width: 92mm; box-shadow: none; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>คู่มือ Simulation ไลน์ผลิต</h1>
+    <p>ทดลองปรับ Cycle Time · คน · เครื่องจักร · ตู้/รถเข็น แล้วดูทันทีว่า Output ต่อวันเปลี่ยนเท่าไร คอขวดอยู่ตรงไหน และต้องเพิ่มอะไรเพื่อให้ได้ตามเป้า</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note info">
+    <b>อ่านรูปให้เข้าใจง่าย:</b> ทุกภาพมี <b>กรอบสีแดง</b> บอกจุดที่ต้องดูหรือกรอก และมี <span class="b">1</span> <span class="b">2</span> <span class="b">3</span> ตรงกับข้อในคำอธิบาย
+    · <b>แตะ/คลิกที่รูป</b> เพื่อดูขยายเต็มจอ<br>
+    ภาพในคู่มือใช้ <b>"ไลน์ตัวอย่าง"</b> ที่สมมติขึ้น (ชื่อขั้นตอนและตัวเลขไม่ใช่ข้อมูลจริงของบริษัท) หน้าจอจริงจะแสดงไลน์ No.1–No.5 ตามไฟล์ Simulation Cycle Time
+  </div>
+
+  <nav class="toc" aria-label="สารบัญ">
+    <h2>สารบัญ</h2>
+    <ol>
+      <li><a href="#p1">Simulation คืออะไร และคำศัพท์ที่ต้องรู้</a></li>
+      <li><a href="#p2">เปิดหน้า Simulation และเลือกไลน์</a></li>
+      <li><a href="#p3">ตั้งค่าไลน์ (ชั่วโมง · พัก · % ประสิทธิภาพ · เป้าหมาย)</a></li>
+      <li><a href="#p4">อ่านการ์ดสรุป (KPI)</a></li>
+      <li><a href="#p5">ตารางขั้นตอน: ทดลองปรับค่า Simulation</a></li>
+      <li><a href="#p6">อ่านกราฟ 3 แบบ</a></li>
+      <li><a href="#p7">คำแนะนำอัตโนมัติ</a></li>
+      <li><a href="#p8">ต้องเพิ่มคน / เครื่องจักรเท่าไร จึงได้ Output ที่ต้องการ</a></li>
+      <li><a href="#p9">บันทึก Scenario และ Export Excel</a></li>
+      <li><a href="#p10">สูตรการคำนวณทั้งหมด (พร้อมตัวอย่าง)</a></li>
+      <li><a href="#p11">ตัวอย่างการใช้งานจริง ทีละขั้น</a></li>
+      <li><a href="#p12">คำถามที่พบบ่อย</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================== 1 ===================== -->
+  <section class="part" id="p1">
+    <div class="part-head"><div class="part-no">1</div><h2>Simulation คืออะไร</h2></div>
+    <span class="who">สำหรับ Admin · ผู้จัดการ · หัวหน้างาน · วิศวกร (และผู้ที่ได้รับสิทธิ์ดูแผนผลิต)</span>
+    <div class="step">
+      <h3><span class="n">1.1</span>ใช้ทำอะไร</h3>
+      <ul>
+        <li>ดูว่าแต่ละไลน์ผลิตได้วันละกี่ชิ้น จาก<b>เวลาที่จับจริง (ค่า Standard)</b> ในไฟล์ Simulation Cycle Time แท็บ No.1–No.5</li>
+        <li><b>ทดลอง</b> "ถ้าเพิ่มคน / เพิ่มเครื่อง / ลดเวลา / เพิ่มตู้ — จะผลิตได้เพิ่มเท่าไร" โดยไม่ต้องลองกับไลน์จริง</li>
+        <li>หา<b>คอขวด</b> (ขั้นตอนที่ช้าที่สุด ซึ่งกำหนด Output ของทั้งไลน์) และรู้ว่าต้องแก้ขั้นตอนไหนก่อน</li>
+        <li>วางแผนคน/เครื่องจักรสำหรับเป้าหมายใหม่ เช่น ลูกค้าสั่งเพิ่ม</li>
+      </ul>
+      <div class="note ok"><b>ปลอดภัย:</b> การกรอกค่า Simulation <b>ไม่เปลี่ยนค่า Standard</b> — กด "↺ กลับเป็นค่า Standard" ได้ทุกเมื่อ</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">1.2</span>คำศัพท์ที่ต้องรู้</h3>
+      <table class="flow">
+        <tr><th>คำ</th><th>ความหมาย</th></tr>
+        <tr><td><b>Cycle Time (CT)</b></td><td>เวลาที่ขั้นตอนนั้นใช้ต่อ 1 ชิ้น (วินาที/ชิ้น) ของ<b>ทั้งสถานี</b> — หารจำนวนคนแล้ว · ยิ่งน้อยยิ่งเร็ว</td></tr>
+        <tr><td><b>Takt Time</b></td><td>จังหวะที่ลูกค้าต้องการ = เวลาทำงาน ÷ เป้าหมาย · เช่น ต้องออกชิ้นงานทุก 1.92 วินาที</td></tr>
+        <tr><td><b>CT เป้าหมาย</b></td><td>Takt × % ประสิทธิภาพ — <b>ทุกขั้นตอนต้องเร็วกว่าค่านี้</b> จึงจะได้ตามเป้า (เผื่อเวลาหยุด เปลี่ยนรุ่น คนพัก)</td></tr>
+        <tr><td><b>คอขวด (Bottleneck)</b></td><td>ขั้นตอนที่ CT มากที่สุด — ทั้งไลน์ผลิตได้เร็วเท่าขั้นตอนนี้เท่านั้น</td></tr>
+        <tr><td><b>Batch</b></td><td>ขั้นตอนที่ทำทีละรอบ เช่น ตู้พรุฟ เตาอบ รถเข็นรอ — คิดจาก นาที/รอบ · ชิ้น/รอบ · จำนวนตู้</td></tr>
+        <tr><td><b>Line Balance</b></td><td>ความสมดุลของไลน์ (%) — ยิ่งใกล้ 100% แปลว่าทุกขั้นตอนเร็วใกล้กัน ไม่มีใครรอใครนาน</td></tr>
+        <tr><td><b>Scenario</b></td><td>ชุดค่า Simulation ที่บันทึกไว้ เปิดกลับมาดู/แก้ต่อได้</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="part" id="p2">
+    <div class="part-head"><div class="part-no">2</div><h2>เปิดหน้า Simulation และเลือกไลน์</h2></div>
+    <div class="step">
+      <ol>
+        <li><span class="b">1</span> กดเมนู <b>"Simulation"</b> (มือถือ: แถบด้านล่าง เลื่อนไปทางขวา · คอมพิวเตอร์: แถบซ้าย "Simulation ไลน์ผลิต")</li>
+        <li><span class="b">2</span> เลือกไลน์ที่ต้องการ (No.1–No.5) — แต่ละไลน์จำค่าที่กรอกแยกกัน</li>
+        <li><span class="b">3</span> ปุ่ม <b>⬇ Export Excel</b> — ดาวน์โหลดผลของไลน์ที่เลือก (ดู<a href="#p9">ส่วนที่ 9</a>)</li>
+      </ol>
+      <figure><img src="manual-sim/01-menu.jpg" alt="หน้า Simulation ไลน์ผลิต" loading="lazy"><figcaption>หน้า Simulation ไลน์ผลิต (มือถือ)</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="part" id="p3">
+    <div class="part-head"><div class="part-no">3</div><h2>ตั้งค่าไลน์</h2></div>
+    <div class="step">
+      <ol>
+        <li><span class="b">1</span> ช่องสีเหลือง 4 ช่อง: <b>ชั่วโมงทำงาน/วัน · เวลาพัก/วัน (นาที) · % ประสิทธิภาพ · เป้าหมาย (ชิ้น/วัน)</b> — ใต้ช่องบอกค่า Standard</li>
+        <li><span class="b">2</span> พิมพ์ค่าใหม่เมื่อต้องการทดลอง เช่น เป้าหมาย <b>34,000</b> — ทุกอย่างในหน้าคำนวณใหม่ทันที · <b>เว้นว่าง = ใช้ค่า Standard</b></li>
+      </ol>
+      <figure><img src="manual-sim/02-settings.jpg" alt="ตั้งค่าไลน์" loading="lazy"><figcaption>ตั้งค่าไลน์ — ตัวอย่างเปลี่ยนเป้าหมายเป็น 34,000 ชิ้น/วัน</figcaption></figure>
+      <div class="note info"><b>% ประสิทธิภาพ</b> (ค่าเริ่มต้น 85%) คือสัดส่วนเวลาที่ไลน์เดินได้จริง หลังหักเครื่องหยุด เปลี่ยนรุ่น คนพักเข้าห้องน้ำ ฯลฯ — ถ้ารู้ OEE จริงของไลน์ ให้ใส่ค่านั้น</div>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="part" id="p4">
+    <div class="part-head"><div class="part-no">4</div><h2>อ่านการ์ดสรุป (KPI)</h2></div>
+    <div class="step">
+      <p>ตัวเลขใหญ่ = ค่าจาก Simulation · บรรทัดล่าง = ค่า Standard เทียบกัน (เปลี่ยนแล้วขึ้นสีเขียว/แดง เป็น %)</p>
+      <ol>
+        <li><span class="b">1</span> <b>Takt Time</b> และ <b>CT เป้าหมาย</b> — ทุกขั้นตอนต้องเร็วกว่า CT เป้าหมาย</li>
+        <li><span class="b">2</span> <b>คอขวด</b> — ชื่อขั้นตอนที่ช้าที่สุด และ CT ของมัน</li>
+        <li><span class="b">3</span> <b>Output / วัน</b> — ผลิตได้กี่ชิ้นต่อวัน และคิดเป็นกี่ % ของเป้า</li>
+      </ol>
+      <p>นอกจากนี้มี <b>Output / ชั่วโมง · จำนวนคน · Productivity (ชิ้น/คน/ชม.) · Line Balance</b></p>
+      <figure><img src="manual-sim/03-kpi.jpg" alt="การ์ด KPI" loading="lazy"><figcaption>การ์ดสรุป — ไลน์ตัวอย่างผลิตได้ 23,314 ชิ้น/วัน = 78% ของเป้า คอขวดคือ "ขึ้นรูปแป้ง"</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 5 ===================== -->
+  <section class="part" id="p5">
+    <div class="part-head"><div class="part-no">5</div><h2>ตารางขั้นตอน: ทดลองปรับค่า Simulation</h2></div>
+    <div class="step">
+      <h3><span class="n">5.1</span>ส่วนประกอบของแต่ละขั้นตอน</h3>
+      <p>บนมือถือ 1 ขั้นตอน = 1 การ์ด (เลื่อนลงอย่างเดียว) · บนคอมพิวเตอร์เป็นตาราง 1 แถวต่อขั้นตอน</p>
+      <ol>
+        <li><span class="b">1</span> <b>Standard: Time · Man · TaktTime</b> — ค่าตามไฟล์ Simulation Cycle Time (Man: ตัวเลข = จำนวนคน · MC = เครื่องจักร · MC+1 = เครื่อง + คนคุม 1 คน)</li>
+        <li><span class="b">2</span> <b>กล่องสีเหลือง = ช่องกรอก Simulation</b> — CT (วิ) และ คน/เครื่อง · ตัวเลขจาง = ค่า Standard · ตัวอย่าง: เพิ่มคนขั้นตอน "ขึ้นรูปแป้ง" จาก 3 เป็น <b>4</b> คน</li>
+        <li><span class="b">3</span> <b>CT ที่ได้</b> — คำนวณใหม่ทันที (ตัวอย่าง 2.10 → <b>1.58</b> วิ · ในวงเล็บ = เปลี่ยนไปเท่าไร สีเขียว = เร็วขึ้น)</li>
+        <li><span class="b">4</span> <b>สถานะ</b> — <b>ทันเป้า</b> (เขียว) · <b>เกินเป้า</b> (ส้ม: ช้ากว่า CT เป้าหมาย) · <b>🔴 คอขวด</b> (แดง: ช้าที่สุด) — การ์ดคอขวดจะเป็นพื้นสีแดง</li>
+      </ol>
+      <figure><img src="manual-sim/04-step.jpg" alt="กรอกค่า Simulation" loading="lazy"><figcaption>เพิ่มคนเป็น 4 → CT 1.58 วิ ทันเป้า · คอขวดย้ายไปที่ "ตู้พรุฟ" (การ์ดสีแดงด้านล่าง)</figcaption></figure>
+      <div class="note info"><b>ใส่คนเพิ่ม → CT ลดตามสัดส่วน:</b> CT ใหม่ = CT × คนเดิม ÷ คนใหม่ (2.10 × 3 ÷ 4 = 1.58) · ถ้ารู้เวลาจริงหลังปรับปรุง ให้กรอกช่อง CT โดยตรงแทน</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">5.2</span>ขั้นตอนแบบ Batch (ตู้พรุฟ · เตาอบ · รถเข็นรอ)</h3>
+      <ol>
+        <li><span class="b">1</span> กรอก 3 ช่อง: <b>นาที/รอบ · ชิ้น/รอบ · จำนวนตู้/คัน</b> — CT = นาที × 60 ÷ (ชิ้น/รอบ × จำนวนตู้) เช่น 45 × 60 ÷ 1,500 = 1.80 วิ/ชิ้น · ลองเพิ่มตู้เป็น 2 → CT เหลือ 0.90</li>
+        <li><span class="b">2</span> <b>☐ ไม่นับขั้นตอนนี้</b> — ติ๊กเมื่อต้องการตัดขั้นตอนออกจากการคิดคอขวด (เช่น ขั้นตอนที่ทำนอกไลน์ล่วงหน้า หรือทดลองยกเลิกขั้นตอน)</li>
+      </ol>
+      <figure><img src="manual-sim/05-batch.jpg" alt="ขั้นตอนแบบ Batch" loading="lazy"><figcaption>ขั้นตอน Batch — CT คิดจากเวลา/รอบ และจำนวนชิ้นต่อรอบ</figcaption></figure>
+      <div class="note warn"><b>เครื่องที่ทำงานขนานกัน</b> (เช่น บรรจุ Top Seal + Sami) ระบบรวมกำลังให้อัตโนมัติ: CT รวม = 1 ÷ (1/CT₁ + 1/CT₂) — ใต้ CT จะเขียนว่า "กลุ่มขนาน"</div>
+    </div>
+  </section>
+
+  <!-- ===================== 6 ===================== -->
+  <section class="part" id="p6">
+    <div class="part-head"><div class="part-no">6</div><h2>อ่านกราฟ 3 แบบ</h2></div>
+    <div class="step">
+      <h3><span class="n">6.1</span>กราฟที่ 1: Cycle Time ก่อน (Standard) – หลัง (Simulation)</h3>
+      <ul>
+        <li>แท่ง<b>เทา</b> = Standard · แท่ง<b>น้ำเงิน</b> = Simulation · แท่ง<b>แดง</b> = ยังช้ากว่าเป้า</li>
+        <li><b>เส้นประแดง</b> = CT เป้าหมาย — <b>แท่งที่ยาวเกินเส้น = ต้องแก้</b></li>
+        <li>ตัวเลขท้ายแท่ง = วินาที/ชิ้น</li>
+      </ul>
+      <figure><img src="manual-sim/06-chart1.jpg" alt="กราฟเปรียบเทียบ Cycle Time" loading="lazy"><figcaption>"ขึ้นรูปแป้ง" ลดจาก 2.10 เหลือ 1.58 (ต่ำกว่าเส้นแล้ว) · "ตู้พรุฟ" 1.80 ยังเกินเส้น (แดง)</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">6.2</span>กราฟที่ 2: กำลังผลิตรายขั้นตอน — หาคอขวด</h3>
+      <ul>
+        <li>แต่ละแท่ง = ขั้นตอนนั้นทำได้กี่ชิ้น/วัน · <b>แท่งสั้นที่สุด (แดง) = คอขวด</b> · สีส้ม = คอขวดถัดไป</li>
+        <li><b>เส้นประแดง</b> = เป้าหมาย — แท่งที่สั้นกว่าเส้นคือขั้นตอนที่ทำไม่ทันเป้า</li>
+      </ul>
+      <figure><img src="manual-sim/07-chart2.jpg" alt="กราฟกำลังผลิตรายขั้นตอน" loading="lazy"><figcaption>คอขวด "ขึ้นรูปแป้ง" 23,314 ชิ้น/วัน · ถัดไป "ตู้พรุฟ" 27,200</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">6.3</span>กราฟที่ 3: ผลกระทบเมื่อแก้คอขวดทีละขั้น</h3>
+      <p>ตอบคำถาม <b>"ต้องแก้กี่ขั้นตอน จึงจะได้ตามเป้า"</b> — แต่ละแท่ง = Output สูงสุดหลังแก้คอขวดก่อนหน้าทั้งหมด</p>
+      <figure><img src="manual-sim/08-chart3.jpg" alt="กราฟผลกระทบเมื่อแก้คอขวด" loading="lazy"><figcaption>แก้ขึ้นรูปแป้งอย่างเดียวได้แค่ 27,200 · ต้องแก้ 2 ขั้นตอน (ตู้พรุฟ + แบ่งแป้ง) จึงเกินเป้า 30,000</figcaption></figure>
+      <div class="note warn"><b>บทเรียนสำคัญ:</b> แก้คอขวดตัวเดียว คอขวดจะ<b>ย้ายไปขั้นตอนถัดไป</b> — ต้องแก้ทุกขั้นตอนที่ช้ากว่าเป้าพร้อมกัน Output จึงจะขึ้นตามที่ต้องการ</div>
+    </div>
+  </section>
+
+  <!-- ===================== 7 ===================== -->
+  <section class="part" id="p7">
+    <div class="part-head"><div class="part-no">7</div><h2>คำแนะนำอัตโนมัติ</h2></div>
+    <div class="step">
+      <p>ระบบเขียนคำแนะนำให้จากค่าปัจจุบัน อ่านจากบนลงล่าง:</p>
+      <ol>
+        <li><span class="b">1</span> <b>Cycle Time ที่เหมาะสม</b> — ทุกขั้นตอนต้องไม่เกินกี่วินาที</li>
+        <li><span class="b">2</span> <b>คอขวดหลัก / คอขวดอันดับ 2, 3…</b> — ช้าเกินไปเท่าไร และวิธีแก้ เช่น "เพิ่มคน 3 → 4", "เพิ่มตู้เป็น 2 หรือเพิ่มชิ้นต่อรอบ หรือลดเวลาต่อรอบ"</li>
+      </ol>
+      <p>ถัดมา: <b>ผลกระทบต่อขั้นตอนถัดไป</b> · <b>ย้ายคนไปช่วยคอขวดได้</b> (ขั้นตอนที่คนเกิน) · <b>Line Balance</b> · <b>ขั้นตอนที่ยังไม่มีข้อมูล Cycle Time</b></p>
+      <figure><img src="manual-sim/09-advice.jpg" alt="คำแนะนำ" loading="lazy"><figcaption>สีแดง = คอขวดหลัก · ส้ม = ต้องแก้ · ฟ้า = ข้อมูล · เขียว = ดีแล้ว</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 8 ===================== -->
+  <section class="part" id="p8">
+    <div class="part-head"><div class="part-no">8</div><h2>ต้องเพิ่มคน / เครื่องจักรเท่าไร</h2></div>
+    <div class="step">
+      <ol>
+        <li><span class="b">1</span> ใส่ <b>Output ที่ต้องการ (ชิ้น/วัน)</b> เช่น 36,000</li>
+        <li><span class="b">2</span> สรุป: <b>CT ที่ต้องการ · เพิ่มคนรวม · เพิ่มเครื่องจักร · เพิ่มตู้/คัน</b> · และทางเลือก "เพิ่มเวลาทำงาน" ด้วยคน/เครื่องเท่าเดิม (ถ้าเกิน 24 ชม. แปลว่าเพิ่มเวลาอย่างเดียวไม่พอ)</li>
+        <li><span class="b">3</span> รายขั้นตอน: ขั้นตอนไหนต้องเพิ่มอะไร เท่าไร และ CT หลังเพิ่ม</li>
+      </ol>
+      <figure><img src="manual-sim/10-plan.jpg" alt="วางแผนคนและเครื่องจักร" loading="lazy"><figcaption>ต้องการ 36,000 ชิ้น/วัน → เพิ่มคนรวม 5 คน เครื่องจักร 1 เครื่อง ตู้ 1 ตู้</figcaption></figure>
+      <div class="note warn">ตัวเลขเป็นค่าประมาณจากเวลาที่จับจริง — <b>ควรทดลองกับไลน์จริงก่อนลงทุน</b> (เช่น เพิ่มคน 1 วันแล้วจับเวลาใหม่)</div>
+    </div>
+  </section>
+
+  <!-- ===================== 9 ===================== -->
+  <section class="part" id="p9">
+    <div class="part-head"><div class="part-no">9</div><h2>บันทึก Scenario และ Export Excel</h2></div>
+    <div class="step">
+      <h3><span class="n">9.1</span>บันทึก / เปิด Scenario</h3>
+      <ol>
+        <li><span class="b">1</span> <b>Scenario</b> — เลือกชุดที่บันทึกไว้เพื่อเปิดกลับมาดู (แสดงชื่อ ผู้บันทึก วันที่)</li>
+        <li><span class="b">2</span> <b>💾 บันทึก</b> — ครั้งแรกจะถามชื่อ (เช่น "เพิ่มคนขึ้นรูปเป็น 4 คน") · ครั้งต่อไปบันทึกทับชุดเดิม</li>
+        <li><span class="b">3</span> <b>บันทึกเป็นชุดใหม่</b> — เก็บเป็นอีกชุด (ใช้เปรียบเทียบหลายทางเลือก)</li>
+        <li><span class="b">4</span> <b>↺ กลับเป็นค่า Standard</b> — ล้างค่าที่กรอกทั้งหมด · ปุ่ม <b>ลบ Scenario</b> แสดงเมื่อเปิดชุดที่บันทึกไว้</li>
+      </ol>
+      <figure><img src="manual-sim/11-scenario.jpg" alt="บันทึก Scenario" loading="lazy"><figcaption>บันทึก Scenario แล้ว — การ์ดสรุปแสดงผล +16.7%</figcaption></figure>
+      <div class="note info">Scenario เก็บในระบบ <b>ทุกคนที่มีสิทธิ์ดูหน้านี้เห็นร่วมกัน</b> — ตั้งชื่อให้สื่อความหมาย · ถ้าแก้ค่าแล้วยังไม่บันทึก จะขึ้นข้อความ "● มีการแก้ไขที่ยังไม่บันทึก"</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">9.2</span>Export Excel</h3>
+      <p>ปุ่ม <b>⬇ Export Excel</b> ด้านบน ได้ไฟล์ 3 ชีต: <b>สรุป</b> (Standard เทียบ Simulation) · <b>ขั้นตอน</b> (Time/Man/TaktTime, CT, กำลังผลิต, สถานะ, วิธีคิด CT) · <b>คำแนะนำ</b> — ใช้แนบรายงานหรือนำเสนอได้</p>
+    </div>
+  </section>
+
+  <!-- ===================== 10 ===================== -->
+  <section class="part" id="p10">
+    <div class="part-head"><div class="part-no">10</div><h2>สูตรการคำนวณทั้งหมด</h2></div>
+    <div class="step">
+      <table class="flow">
+        <tr><th>ค่า</th><th>สูตร</th><th>ตัวอย่าง (ไลน์ตัวอย่าง A)</th></tr>
+        <tr><td>เวลาทำงาน (วินาที)</td><td>(ชั่วโมง × 60 − นาทีพัก) × 60</td><td>16 × 3,600 = 57,600 วิ</td></tr>
+        <tr><td>Takt Time</td><td>เวลาทำงาน ÷ เป้าหมาย</td><td>57,600 ÷ 30,000 = 1.92 วิ/ชิ้น</td></tr>
+        <tr><td>CT เป้าหมาย</td><td>Takt × % ประสิทธิภาพ</td><td>1.92 × 85% = 1.63 วิ</td></tr>
+        <tr><td>CT เมื่อเปลี่ยนจำนวนคน/เครื่อง</td><td>CT × จำนวนเดิม ÷ จำนวนใหม่</td><td>2.10 × 3 ÷ 4 = 1.58 วิ</td></tr>
+        <tr><td>CT ขั้นตอน Batch</td><td>นาที/รอบ × 60 ÷ (ชิ้น/รอบ × จำนวนตู้)</td><td>45 × 60 ÷ 1,500 = 1.80 วิ</td></tr>
+        <tr><td>CT เครื่องทำงานขนาน</td><td>1 ÷ (1/CT₁ + 1/CT₂ + …)</td><td>1 ÷ (1/3.0 + 1/3.4) = 1.59 วิ</td></tr>
+        <tr><td>Output / วัน</td><td>เวลาทำงาน ÷ CT คอขวด × % ประสิทธิภาพ</td><td>57,600 ÷ 2.10 × 85% = 23,314 ชิ้น</td></tr>
+        <tr><td>Output / ชั่วโมง</td><td>3,600 ÷ CT คอขวด × % ประสิทธิภาพ</td><td>3,600 ÷ 2.10 × 85% = 1,457 ชิ้น</td></tr>
+        <tr><td>Productivity</td><td>Output/ชม. ÷ จำนวนคน</td><td>1,457 ÷ 16 = 91.1 ชิ้น/คน/ชม.</td></tr>
+        <tr><td>Line Balance</td><td>ผลรวม CT ทุกขั้นตอน ÷ (จำนวนขั้นตอน × CT คอขวด)</td><td>ยิ่งใกล้ 100% ยิ่งสมดุล</td></tr>
+        <tr><td>คน/เครื่องที่ต้องใช้</td><td>(CT × จำนวนเดิม) ÷ CT ที่ต้องการ → ปัดขึ้น</td><td>ต้องการ CT 1.36: 2.10 × 3 ÷ 1.36 = 4.6 → 5 คน</td></tr>
+      </table>
+      <div class="note info">ไม่นำมาคิดคอขวด: ขั้นตอนที่ติ๊ก "ไม่นับขั้นตอนนี้" · ขั้นตอนที่ Time ว่าง หรือ 0 · แถวค่ารวม (เช่น Packing Total) ที่ใช้เป็นข้อมูลประกอบ</div>
+    </div>
+  </section>
+
+  <!-- ===================== 11 ===================== -->
+  <section class="part" id="p11">
+    <div class="part-head"><div class="part-no">11</div><h2>ตัวอย่างการใช้งานจริง ทีละขั้น</h2></div>
+    <div class="step">
+      <h3>โจทย์: ลูกค้าสั่งเพิ่ม ต้องการ 34,000 ชิ้น/วัน (เดิม 30,000)</h3>
+      <ol>
+        <li>เลือกไลน์ → ใส่ <b>เป้าหมาย 34,000</b> ในตั้งค่าไลน์ (<a href="#p3">ส่วนที่ 3</a>)</li>
+        <li>ดูการ์ด <b>Output / วัน</b> ว่าตอนนี้ได้กี่ % ของเป้า (<a href="#p4">ส่วนที่ 4</a>)</li>
+        <li>ดู<b>กราฟที่ 3</b> — ต้องแก้กี่ขั้นตอน (<a href="#p6">ส่วนที่ 6</a>)</li>
+        <li>อ่าน<b>คำแนะนำ</b> แล้วลองกรอกค่าตามนั้นในตารางขั้นตอน เช่น เพิ่มคนขั้นตอนคอขวด (<a href="#p5">ส่วนที่ 5</a>) — ดู Output เปลี่ยนทันที</li>
+        <li>หรือใช้ส่วน <b>"ต้องเพิ่มคน/เครื่องจักรเท่าไร"</b> ใส่ 34,000 ให้ระบบคำนวณให้ทั้งไลน์ (<a href="#p8">ส่วนที่ 8</a>)</li>
+        <li>ได้ชุดที่พอใจ → <b>💾 บันทึก</b> ตั้งชื่อ เช่น "เป้า 34,000 เพิ่ม 3 คน" · ลองอีกทาง → <b>บันทึกเป็นชุดใหม่</b> แล้วเทียบกัน</li>
+        <li><b>⬇ Export Excel</b> แนบเสนอหัวหน้า/ผู้จัดการ</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== 12 ===================== -->
+  <section class="part" id="p12">
+    <div class="part-head"><div class="part-no">12</div><h2>คำถามที่พบบ่อย</h2></div>
+    <div class="step">
+      <h3>ไม่เห็นเมนู Simulation</h3>
+      <p>เมนูนี้แสดงเฉพาะ Admin · ผู้จัดการ · หัวหน้างาน · วิศวกร และผู้ใช้ที่ Admin ติ๊ก <b>"สามารถดูแผนผลิตได้"</b> ในหน้าผู้ใช้งาน</p>
+    </div>
+    <div class="step">
+      <h3>ค่า Standard มาจากไหน แก้ได้ไหม</h3>
+      <p>มาจากไฟล์ <b>Simulation Cycle Time.xlsm</b> แท็บ No.1–No.5 (Process · Time · Man · TaktTime) — แก้ในหน้านี้ไม่ได้ ถ้าจับเวลาใหม่ ให้แจ้งผู้ดูแลระบบอัปเดตค่าจากไฟล์</p>
+    </div>
+    <div class="step">
+      <h3>Output จาก Simulation ไม่ตรงกับยอดผลิตจริง</h3>
+      <p>Simulation คิดจาก<b>เวลาที่จับ</b> (ทฤษฎี) ส่วนยอดจริงมีเรื่องเปลี่ยนรุ่น วัตถุดิบ เครื่องเสีย ฯลฯ — การรับงานลูกค้าให้ใช้ <b>Capacity Standard</b> บนหน้าภาพรวม (คิดจากยอดผลิตจริงเฉลี่ยในหน้าแผนผลิต vs ผลิตจริง) · ถ้าต่างกันมาก แปลว่าค่าเวลาบางขั้นตอนควรจับใหม่ หรือ % ประสิทธิภาพจริงต่ำกว่าที่ตั้งไว้</p>
+    </div>
+    <div class="step">
+      <h3>เปลี่ยนไลน์แล้วค่าที่กรอกหายไหม</h3>
+      <p>ไม่หาย ระหว่างที่ยังเปิดหน้าเว็บอยู่ แต่ถ้า<b>ปิด/รีเฟรชหน้า ค่าที่ยังไม่บันทึกจะหาย</b> — กด 💾 บันทึก Scenario ก่อนเสมอ</p>
+    </div>
+    <div class="step">
+      <h3>ขั้นตอนขึ้นว่า "ไม่มีข้อมูล"</h3>
+      <p>ในไฟล์ไม่มีเวลาของขั้นตอนนั้น จึงไม่นำมาคิดคอขวด — กรอกช่อง CT ใน Simulation ได้ถ้ารู้เวลา</p>
+    </div>
+  </section>
+
+  <p style="margin-top:48px;color:var(--muted);font-size:15px;text-align:center">
+    มีปัญหาการใช้งาน ติดต่อผู้ดูแลระบบ · <a href="manual.html">คู่มือการใช้งานหลัก</a> · <a href="./">กลับไปหน้าระบบ</a>
+  </p>
+</main>
+
+<div class="tools">
+  <button type="button" onclick="window.print()">🖨 พิมพ์ / บันทึก PDF</button>
+  <button type="button" id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑ บนสุด</button>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-label="ภาพขยาย"><img alt=""></div>
+<script>
+  try { var t = localStorage.getItem('mfn.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  // ใส่ชื่อคอลัมน์ให้ทุกช่อง (ใช้ตอนแสดงเป็นการ์ดบนมือถือ)
+  document.querySelectorAll('table.flow').forEach(function (t) {
+    var heads = Array.prototype.map.call(t.rows[0].cells, function (c) { return c.textContent.trim(); });
+    Array.prototype.slice.call(t.rows, 1).forEach(function (r) { Array.prototype.forEach.call(r.cells, function (c, i) { if (heads[i]) c.setAttribute('data-l', heads[i]); }); });
+  });
+  var z = document.getElementById('zoom'), zi = z.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { zi.src = img.src; zi.alt = img.alt; z.classList.add('on'); });
+  });
+  z.addEventListener('click', function () { z.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+</script>
+</body>
+</html>

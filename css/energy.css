@@ -1,0 +1,140 @@
+/* หน้าการจัดการพลังงาน (#/energy) */
+.en .en-unit { display: inline-flex; }
+.en .en-unit button { min-width: 52px; }
+.en .en-kpis { margin-top: 4px; }
+.en .en-kpis .value.good, .en .good { color: var(--green); }
+.en .bad { color: var(--red); }
+.en .en-g2 { margin-bottom: 16px; align-items: start; grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px) { .en .en-g2 { grid-template-columns: 1fr; } }
+.en .en-chart { position: relative; height: 340px; }
+.en .en-chart.sm { height: 240px; margin-bottom: 10px; }
+.en .en-donut { min-height: 200px; }
+.en .en-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* เป้าหมายรายปี */
+.en .en-tg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.en .en-tg > div, .en .en-acts-sum > div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.en .en-tg small, .en .en-acts-sum small { color: var(--muted); font-size: 12px; }
+.en .en-tg b, .en .en-acts-sum b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.en .en-tg b { white-space: nowrap; font-size: 15px; }
+.en .en-tg-bar { height: 12px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; margin-bottom: 6px; }
+.en .en-tg-bar i { display: block; height: 100%; background: linear-gradient(180deg, #ffd27a, var(--amber)); border-radius: 6px; }
+.en .en-tg-bar i.ok { background: linear-gradient(180deg, #7fe0a0, var(--green)); }
+
+/* กิจกรรม: สรุป + แถบความคืบหน้าเล็ก */
+.en .en-acts-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.en .en-mini { display: flex; flex-direction: column; }
+.en .en-mini-row { display: grid; grid-template-columns: 1fr 120px 44px; gap: 10px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--border); color: inherit; text-decoration: none; }
+.en .en-mini-row:hover { background: var(--surface-2); }
+.en .en-mini-row > span:first-child { display: flex; flex-direction: column; min-width: 0; }
+.en .en-mini-row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.en .en-mini-row small { color: var(--muted); font-size: 12px; }
+.en .en-mini-pct { text-align: right; font-variant-numeric: tabular-nums; }
+.en .en-mini-bar { display: inline-block; vertical-align: middle; width: 100%; max-width: 120px; height: 9px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.en td .en-mini-bar { width: 80px; }
+.en .en-mini-bar i { display: block; height: 100%; border-radius: 5px; background: var(--series-1); }
+.en .en-mini-bar i.tone-green, .en .prj-bar i.tone-green { background: var(--green); }
+.en .en-mini-bar i.tone-red, .en .prj-bar i.tone-red { background: var(--red); }
+.en .en-mini-bar i.tone-amber, .en .prj-bar i.tone-amber { background: var(--amber); }
+.en .en-mini-bar i.tone-gray, .en .prj-bar i.tone-gray { background: var(--gray); }
+.en .en-acts tr.click { cursor: pointer; }
+.en .en-acts td { vertical-align: top; }
+
+/* ตารางกรอกค่ารายเดือน */
+.en .en-tw { overflow-x: auto; }
+.en .en-grid { min-width: 1180px; }
+.en .en-grid th, .en .en-grid td { padding: 6px 6px; white-space: nowrap; }
+.en .en-grid thead th { font-size: 12px; }
+.en .en-grid td.num, .en .en-grid tfoot td { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.en .en-grid tfoot td, .en .en-grid tfoot th { font-weight: 700; color: var(--text); border-top: 2px solid var(--border); }
+.en .en-in { width: 92px; padding: 5px 7px; text-align: right; font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); }
+.en .en-in.en-note { width: 160px; text-align: left; }
+.en .en-in[readonly] { background: transparent; border-color: transparent; }
+.en .en-in:focus { outline: 2px solid color-mix(in srgb, var(--primary) 45%, transparent); outline-offset: 0; }
+.en .en-in.en-auto { background: color-mix(in srgb, var(--green) 14%, var(--surface)); border-color: color-mix(in srgb, var(--green) 55%, var(--border)); }
+.en .en-grid tr.en-future th { color: var(--muted); font-weight: 500; }
+
+/* ฟอร์ม */
+.en-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.en-form .full-row { grid-column: 1 / -1; }
+.en-form > .field { min-width: 0; }
+.en-form > .field input { width: 100%; box-sizing: border-box; }
+.en-tform { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.en-calc { padding: 9px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-weight: 700; font-variant-numeric: tabular-nums; }
+.en .en-rform { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.en .en-rform label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+.en .en-rform input { width: 120px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+.en .en-rform label.wide { flex: 1; min-width: 160px; }
+.en .en-rform label.wide input { width: 100%; }
+.en .en-sum { margin-bottom: 14px; }
+.en .nowrap { white-space: nowrap; }
+
+/* SEC */
+.en .en-sec { margin-bottom: 16px; }
+.en .en-sec-calc { margin-top: 8px; }
+.en .en-sec-calc summary { cursor: pointer; font-weight: 600; color: var(--primary); font-size: 13.5px; }
+.en .en-sec-calc .formula { font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); }
+.en .en-bill-t tfoot td, .en .en-bill-t tfoot th { font-weight: 700; border-top: 2px solid var(--border); text-align: right; }
+.en .en-bill-t tfoot th { text-align: left; }
+.en .en-bill-t td.good { color: var(--green); } .en .en-bill-t td.bad { color: var(--red); }
+
+/* รายงานพลังงานรวม (kWh · MJ · toe · kW) */
+.en .en-rp { margin-bottom: 16px; }
+.en .en-rp .table-wrap, .en .en-bill .table-wrap, .en .en-sec .table-wrap { overflow-x: auto; max-width: 100%; }
+.en .en-rp-t th, .en .en-rp-t td { padding: 7px 9px; }
+.en .en-rp-t th.grp { text-align: center; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+.en .en-rp-t thead th { font-size: 12px; }
+.en .en-rp-t .en-rp-hi { background: color-mix(in srgb, var(--primary) 7%, transparent); }
+.en .en-rp-t tfoot td.en-rp-hi { color: var(--text); }
+
+/* รายละเอียดบิลค่าไฟบน Dashboard */
+.en .en-bill { margin-bottom: 16px; }
+.en .en-bill-t th, .en .en-bill-t td { white-space: nowrap; font-size: 13px; }
+.en .en-bill-t td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.en .en-bill-empty { margin-bottom: 16px; border-style: dashed; }
+.en .en-src-ic { font-size: 12px; cursor: help; }
+
+/* นำเข้า Excel / PDF */
+.en-imp { max-height: 92vh; overflow: auto; }
+.en-steps { display: flex; gap: 6px; list-style: none; padding: 0; margin: 10px 0 14px; flex-wrap: wrap; }
+.en-steps li { flex: 1; min-width: 150px; padding: 7px 10px; border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 600; border: 1px solid var(--border); }
+.en-steps li.on { background: color-mix(in srgb, var(--primary) 12%, var(--surface)); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); }
+.en-drop { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 26px 16px; text-align: center; cursor: pointer; font-weight: 600; }
+.en-drop small { font-weight: 400; color: var(--muted); }
+.en-drop.over { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+.en-files { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 4px; }
+.en-files li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); }
+.en-files li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.en-files li small { color: var(--muted); }
+.en-opts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 13px; }
+.en-opts input { width: 64px; padding: 5px 7px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); text-align: right; }
+.en-imp .form-foot { display: flex; gap: 8px; justify-content: flex-end; align-items: center; margin-top: 14px; }
+.en-imp .form-foot .row-sub { margin-right: auto; }
+.en-srcs { display: grid; gap: 10px; }
+.en-src { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+.en-src.off { opacity: .5; }
+.en-src-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 4px; }
+.en-src-head .en-fn { flex: 1; min-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+.en-use, .en-ym { display: flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
+.en-ym input { padding: 5px 7px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); }
+.en-warn { font-size: 12.5px; color: var(--amber); margin: 4px 0; }
+.en-src-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 10px; margin-top: 8px; }
+.en-src-grid label { display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; color: var(--muted); }
+.en-src-grid input { padding: 5px 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+.en-img { margin-top: 8px; display: grid; gap: 6px; }
+.en-img img { width: 100%; max-width: 760px; border: 1px solid var(--border); border-radius: 6px; }
+.en-cmp th, .en-cmp td { white-space: nowrap; font-size: 13px; }
+.en-cmp td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.en-cmp td.en-chg { background: color-mix(in srgb, var(--amber) 14%, transparent); font-weight: 600; }
+.en-cmp select { padding: 5px 7px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); }
+
+@media (max-width: 900px) {
+  .en .en-tg { grid-template-columns: repeat(2, 1fr); }
+  .en .en-chart { height: 280px; }
+}
+@media (max-width: 600px) {
+  .en-form { grid-template-columns: 1fr; }
+  .en .en-mini-row { grid-template-columns: 1fr 70px 40px; }
+  .en .en-rform input { width: 100%; }
+  .en .en-rform label { flex: 1 1 45%; }
+}

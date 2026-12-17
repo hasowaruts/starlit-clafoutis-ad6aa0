@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือการลางาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f4f6; --card: #ffffff; --text: #111827; --muted: #4b5563; --line: #e5e7eb;
+    --brand: #055A81; --brand-soft: #e3f0f6; --mark: #e11d48; --mark-soft: #fde8ee;
+    --warn: #92400e; --warn-soft: #fef3c7; --ok: #166534; --ok-soft: #dcfce7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+      --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+      --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+    --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+    --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.75 'IBM Plex Sans Thai', system-ui, sans-serif; }
+  a { color: var(--brand); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+  header.top { background: var(--brand); color: #fff; padding: 36px 16px 30px; }
+  header.top .wrap { padding: 0 16px; }
+  header.top h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.3; }
+  header.top p { margin: 0; opacity: .92; }
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 24px 0; }
+  .toc h2 { margin: 0 0 8px; font-size: 20px; }
+  .toc ol { margin: 0; padding-left: 24px; }
+  .toc li { margin: 4px 0; }
+  section.part { margin-top: 48px; }
+  .part-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+  .part-no { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: 24px; }
+  .part-head h2 { margin: 0; font-size: 26px; line-height: 1.35; }
+  .who { display: inline-block; font-size: 15px; font-weight: 600; padding: 2px 12px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand); margin-bottom: 8px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 22px 0; }
+  .step h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; }
+  .step h3 .n { color: var(--brand); margin-right: 6px; }
+  .step ol, .step ul { padding-left: 26px; margin: 8px 0; }
+  .step li { margin: 6px 0; }
+  .b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: #e11d48; color: #fff; font-weight: 700; font-size: 15px; line-height: 1; margin-right: 4px;
+    vertical-align: 2px; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  figure { margin: 18px 0 4px; text-align: center; }
+  figure img { width: 100%; max-width: 540px; height: auto; border-radius: 14px; border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(0,0,0,.08); cursor: zoom-in; background: #fff; }
+  figure.wide img { max-width: 620px; }
+  figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .note { border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 17px; }
+  .note.warn { background: var(--warn-soft); color: var(--warn); }
+  .note.ok { background: var(--ok-soft); color: var(--ok); }
+  .note.info { background: var(--brand-soft); color: var(--text); }
+  .note b { font-weight: 700; }
+  code, .kbd { font-family: ui-monospace, Consolas, monospace; background: var(--brand-soft); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  table.flow { width: 100%; word-break: break-word; border-collapse: collapse; margin: 10px 0; font-size: 17px; }
+  table.flow th, table.flow td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.flow th { background: var(--brand-soft); }
+  table.flow th:first-child, table.flow td:first-child { min-width: 6.5em; }
+  /* มือถือ: ตารางเป็นการ์ดเรียงลง (ชื่อคอลัมน์แสดงเหนือค่า) */
+  @media (max-width: 600px) {
+    table.flow, table.flow tbody, table.flow tr, table.flow td { display: block; width: 100%; }
+    table.flow tr:first-child { display: none; }
+    table.flow tr { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
+    table.flow td { border: 0; padding: 2px 0; min-width: 0; }
+    table.flow td:first-child { font-weight: 700; font-size: 18px; padding-bottom: 4px; }
+    table.flow td[data-l]:not(:first-child)::before { content: attr(data-l); display: block; font-size: 13px; color: var(--muted); }
+  }
+  .tools { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+  .tools button { font: inherit; font-size: 15px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; overflow: auto; z-index: 10; cursor: zoom-out; padding: 16px; }
+  .zoom.on { display: block; }
+  .zoom img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    header.top h1 { font-size: 26px; }
+    .step { padding: 16px; }
+    .part-head h2 { font-size: 22px; }
+  }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --text: #000; --muted: #333; }
+    body { font-size: 14pt; }
+    header.top { background: none; color: #000; border-bottom: 3px solid #000; padding: 0 0 12px; }
+    .tools, .zoom { display: none !important; }
+    .step { break-inside: avoid; border-color: #999; }
+    section.part { break-before: page; }
+    section.part:first-of-type { break-before: auto; }
+    figure img { max-width: 92mm; box-shadow: none; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>คู่มือการลางาน</h1>
+    <p>ยื่นใบลา → อนุมัติ 3 ขั้น → ดูวันลาคงเหลือ (รวม<b>จำนวนวันลาพักร้อน</b>) — อธิบายทีละขั้นตอนพร้อมภาพ</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note info">
+    <b>อ่านรูปให้เข้าใจง่าย:</b> ทุกภาพมี <b>กรอบสีแดง</b> บอกจุดที่ต้องกดหรือกรอก และมี <span class="b">1</span> <span class="b">2</span> <span class="b">3</span> ตรงกับข้อในคำอธิบาย
+    · <b>แตะ/คลิกที่รูป</b> เพื่อดูขยายเต็มจอ<br>
+    ภาพในคู่มือเป็นข้อมูลตัวอย่าง (ชื่อคนเป็นข้อมูลสมมติ) หน้าจอจริงอาจต่างเล็กน้อย
+  </div>
+
+  <nav class="toc" aria-label="สารบัญ">
+    <h2>สารบัญ</h2>
+    <ol>
+      <li><a href="#p1">ภาพรวม: ขั้นตอนการลา และใครทำอะไร</a></li>
+      <li><a href="#p2">ประเภทการลา และ<b>จำนวนวันลาต่อปี</b></a></li>
+      <li><a href="#p3"><b>ลาพักร้อน: ได้กี่วัน ใช้อย่างไร</b></a></li>
+      <li><a href="#p4">เปิดเมนูลางาน และปฏิทินวันลา</a></li>
+      <li><a href="#p5">ยื่นใบลา (พนักงาน)</a></li>
+      <li><a href="#p6">ติดตามสถานะ / ยกเลิกใบลา</a></li>
+      <li><a href="#p7">ดูวันลาคงเหลือของฉัน</a></li>
+      <li><a href="#p8">อนุมัติใบลา (หัวหน้างาน / ผู้จัดการ)</a></li>
+      <li><a href="#p9">สำหรับ Admin: แก้โควตา · Export ให้ HR · วันหยุดบริษัท</a></li>
+      <li><a href="#p10">คำถามที่พบบ่อย</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================== 1 ===================== -->
+  <section class="part" id="p1">
+    <div class="part-head"><div class="part-no">1</div><h2>ภาพรวม: ขั้นตอนการลา</h2></div>
+    <span class="who">สำหรับทุกคน</span>
+    <div class="step">
+      <h3><span class="n">1.1</span>ใบลา 1 ใบ ผ่าน 4 ขั้นตอน</h3>
+      <table class="flow">
+        <tr><th>ขั้น</th><th>ใครทำ</th><th>ทำอะไร</th></tr>
+        <tr><td>1. ยื่นใบลา</td><td>พนักงานฝ่ายซ่อมบำรุง (ทุกระดับ ยกเว้นผู้จัดการฝ่าย)</td><td>เลือกประเภท วันที่ เหตุผล (แนบเอกสารถ้ามี) → ส่ง</td></tr>
+        <tr><td>2. อนุมัติขั้นที่ 1</td><td>หัวหน้างานซ่อมบำรุง</td><td>อนุมัติ หรือไม่อนุมัติ (ต้องใส่เหตุผล)</td></tr>
+        <tr><td>3. อนุมัติขั้นที่ 2</td><td>ผู้จัดการแผนกซ่อมบำรุง</td><td>อนุมัติ หรือไม่อนุมัติ</td></tr>
+        <tr><td>4. อนุมัติขั้นที่ 3</td><td>ผู้จัดการฝ่าย</td><td>อนุมัติครบ = <b>ลาได้</b></td></tr>
+      </table>
+      <div class="note ok"><b>ข้ามขั้นอัตโนมัติ:</b> หัวหน้างานลาเอง → เริ่มที่ขั้นที่ 2 · ผู้จัดการแผนกลาเอง → ไปขั้นที่ 3 เลย · <b>อนุมัติใบลาของตัวเองไม่ได้</b></div>
+    </div>
+    <div class="step">
+      <h3><span class="n">1.2</span>วิธีนับวันลา</h3>
+      <ul>
+        <li>นับเฉพาะ<b>วันทำงาน</b> — <b>ไม่นับวันอาทิตย์</b> และ<b>วันหยุดบริษัท</b> (เช่น ลา ศุกร์–จันทร์ ที่มีวันอาทิตย์คั่น = 3 วัน)</li>
+        <li>ลา<b>ครึ่งวัน</b> (เช้า หรือ บ่าย) = 0.5 วัน — เลือกได้เมื่อลา 1 วัน</li>
+        <li>วันลานับเข้าโควตาของ<b>ปีที่เริ่มลา</b> (ปีปฏิทิน ม.ค.–ธ.ค.)</li>
+        <li>ระบบนับใบลาที่<b>รออนุมัติ</b>เป็นวันที่ใช้ไปแล้วด้วย (กันการยื่นเกินโควตา) — ถ้าไม่อนุมัติหรือยกเลิก วันลาจะคืนทันที</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="part" id="p2">
+    <div class="part-head"><div class="part-no">2</div><h2>ประเภทการลา และจำนวนวันลาต่อปี</h2></div>
+    <span class="who">สำหรับทุกคน</span>
+    <div class="step">
+      <table class="flow">
+        <tr><th>ประเภท</th><th>วัน/ปี (ค่าเริ่มต้น)</th><th>ยื่นเมื่อไร</th><th>เอกสาร</th></tr>
+        <tr><td><b>ลาป่วย</b></td><td><b>30 วัน</b></td><td>ยื่น<b>ย้อนหลัง</b>ได้ไม่เกิน 3 วัน (หรือยื่นล่วงหน้า เช่น นัดหมอ)</td><td>ลาตั้งแต่ <b>3 วันทำงาน</b> ต้องแนบ<b>ใบรับรองแพทย์</b></td></tr>
+        <tr><td><b>ลากิจ</b></td><td><b>3 วัน</b></td><td>ล่วงหน้าอย่างน้อย <b>1 วัน</b></td><td>แนบได้ถ้ามี</td></tr>
+        <tr><td><b>ลาพักร้อน</b></td><td><b>6 วัน</b></td><td>ล่วงหน้าอย่างน้อย <b>3 วัน</b></td><td>—</td></tr>
+        <tr><td>ลาคลอด · ลาบวช · ลารับราชการทหาร · ลาทำหมัน · ลาไม่รับค่าจ้าง · ลาอื่นๆ (ระบุ)</td><td>ไม่จำกัดในระบบ (ตามระเบียบบริษัท)</td><td>ล่วงหน้าอย่างน้อย 1 วัน</td><td>แนบได้ถ้ามี</td></tr>
+      </table>
+      <div class="note warn"><b>ใช้เกินโควตาไม่ได้</b> — ระบบจะไม่ให้ส่ง และบอกจำนวนวันคงเหลือ · ลาได้ครั้งละไม่เกิน 120 วัน · ยื่นล่วงหน้าได้ไม่เกิน 180 วัน</div>
+      <figure><img src="manual-leave/02-rules.jpg" alt="ขั้นตอนและกติกาการลาในระบบ" loading="lazy"><figcaption>กติกาเดียวกันนี้ดูได้ในระบบ: หน้าลางาน → กด "ขั้นตอนและกติกาการลา"</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="part" id="p3">
+    <div class="part-head"><div class="part-no">3</div><h2>ลาพักร้อน: ได้กี่วัน ใช้อย่างไร</h2></div>
+    <span class="who">สำหรับทุกคน</span>
+    <div class="step">
+      <h3><span class="n">3.1</span>จำนวนวันลาพักร้อน</h3>
+      <table class="flow">
+        <tr><th>หัวข้อ</th><th>รายละเอียด</th></tr>
+        <tr><td>จำนวนวันในระบบ</td><td><b>6 วันทำงาน ต่อปี</b> (ค่าเริ่มต้นของทุกคน)</td></tr>
+        <tr><td>ตามกฎหมายแรงงาน</td><td>ลูกจ้างที่ทำงานติดต่อกันครบ <b>1 ปี</b> มีสิทธิลาพักร้อน<b>ไม่น้อยกว่า 6 วันทำงาน/ปี</b> (พ.ร.บ.คุ้มครองแรงงาน มาตรา 30)</td></tr>
+        <tr><td>รอบปี</td><td>ปีปฏิทิน (1 ม.ค. – 31 ธ.ค.) · นับเข้าปีของวันที่เริ่มลา</td></tr>
+        <tr><td>ยื่นล่วงหน้า</td><td>อย่างน้อย <b>3 วัน</b> ก่อนวันลา</td></tr>
+        <tr><td>ลาครึ่งวัน</td><td>ได้ (เช้า/บ่าย = 0.5 วัน)</td></tr>
+        <tr><td>คนละจำนวนกัน</td><td>Admin แก้จำนวนวันรายคนได้ เช่น พนักงานใหม่ยังไม่ครบ 1 ปี · อายุงานมาก ได้เพิ่มตามระเบียบบริษัท (ดู<a href="#p9">ส่วนที่ 9</a>)</td></tr>
+        <tr><td>วันที่เหลือสิ้นปี</td><td>ระบบ<b>ไม่ทบ</b>ไปปีถัดไปให้อัตโนมัติ — ถ้าบริษัทให้สะสมได้ Admin จะเพิ่มโควตาปีถัดไปให้</td></tr>
+      </table>
+    </div>
+    <div class="step">
+      <h3><span class="n">3.2</span>ตัวอย่าง: ยื่นลาพักร้อน 2 วัน</h3>
+      <ol>
+        <li><span class="b">1</span> ประเภทการลา: <b>ลาพักร้อน (6 วัน/ปี)</b> — ใต้ช่องบอกวันแรกที่ลาได้ (ล่วงหน้า 3 วัน)</li>
+        <li><span class="b">2</span> <b>วันเริ่มลา</b> และ <span class="b">3</span> <b>ถึงวันที่</b></li>
+        <li><span class="b">4</span> ระบบคำนวณ<b>จำนวนวันลา</b> และบอก <b>"ลาพักร้อนคงเหลือ … → หลังลาเหลือ …"</b> ทันที (กล่องเขียว = พอ · แดง = ไม่พอ)</li>
+      </ol>
+      <figure><img src="manual-leave/04-vacation.jpg" alt="ยื่นลาพักร้อน" loading="lazy"><figcaption>คงเหลือ 3 วัน (รออนุมัติอีกใบ 3 วัน) ลา 2 วัน → หลังลาเหลือ 1 วัน</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="part" id="p4">
+    <div class="part-head"><div class="part-no">4</div><h2>เปิดเมนูลางาน และปฏิทินวันลา</h2></div>
+    <div class="step">
+      <h3><span class="n">4.1</span>หน้าลางาน</h3>
+      <ol>
+        <li><span class="b">1</span> กดเมนู <b>"ลางาน"</b> (มือถือ: แถบด้านล่าง · คอมพิวเตอร์: แถบซ้าย) — ตัวเลขแดง = ใบลาที่รอคุณอนุมัติ (สำหรับหัวหน้า/ผู้จัดการ)</li>
+        <li><span class="b">2</span> ปุ่ม <b>+ ยื่นใบลา</b></li>
+        <li><span class="b">3</span> แท็บ: <b>ปฏิทิน · รายการ / อนุมัติ · วันลาคงเหลือ / Export</b></li>
+      </ol>
+      <figure><img src="manual-leave/01-menu.jpg" alt="หน้าลางาน" loading="lazy"><figcaption>หน้าลางาน (มือถือ)</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">4.2</span>ปฏิทินวันลา</h3>
+      <ul>
+        <li><span class="b">1</span> <b>กดที่วัน</b>ในปฏิทินเพื่อยื่นลาวันนั้นได้เลย</li>
+        <li>จุดสีใต้วันที่ = มีวันลา (สีบอกประเภท) · วันที่<b>พื้นแดงอ่อน</b> = วันหยุดบริษัท · ตัวเลขแดง = วันอาทิตย์</li>
+        <li>ด้านล่างปฏิทินแสดงรายการวันลาของแต่ละวัน (กดเพื่อเปิดใบลา)</li>
+        <li>พนักงานเห็นวันลาของตัวเอง · หัวหน้างาน/ผู้จัดการเห็น<b>ทุกคน</b> (ใช้วางแผนคน)</li>
+      </ul>
+      <figure><img src="manual-leave/03-calendar.jpg" alt="ปฏิทินวันลา" loading="lazy"><figcaption>ปฏิทิน — 23 ต.ค. เป็นวันหยุดบริษัท · จุดเขียว = ลาพักร้อน</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 5 ===================== -->
+  <section class="part" id="p5">
+    <div class="part-head"><div class="part-no">5</div><h2>ยื่นใบลา</h2></div>
+    <span class="who">พนักงานฝ่ายซ่อมบำรุงทุกระดับ (ยกเว้นผู้จัดการฝ่าย)</span>
+    <div class="step">
+      <h3><span class="n">5.1</span>กรอกฟอร์ม</h3>
+      <p>กด <b>+ ยื่นใบลา</b> หรือกดวันในปฏิทิน → เลือกประเภท วันเริ่ม ถึงวันที่ (ดูตัวอย่างใน<a href="#p3">ส่วนที่ 3.2</a>) แล้ว:</p>
+      <ol>
+        <li><span class="b">1</span> <b>ช่วงเวลา</b> (แสดงเมื่อลา 1 วัน): เต็มวัน · ครึ่งวันเช้า · ครึ่งวันบ่าย</li>
+        <li><span class="b">2</span> <b>เหตุผลการลา</b> (บังคับ)</li>
+        <li><span class="b">3</span> <b>เอกสารแนบ</b> — ถ่ายรูป/เลือกรูปได้สูงสุด 3 รูป</li>
+        <li><span class="b">4</span> กด <b>ส่งใบลา</b></li>
+      </ol>
+      <figure><img src="manual-leave/05-form.jpg" alt="ฟอร์มยื่นใบลา" loading="lazy"><figcaption>ลากิจครึ่งวันเช้า = 0.5 วัน · ลากิจคงเหลือ 3 → 2.5 วัน</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">5.2</span>ลาป่วยตั้งแต่ 3 วัน ต้องแนบใบรับรองแพทย์</h3>
+      <ol>
+        <li><span class="b">1</span> จำนวนวันลาครบ 3 วันทำงาน</li>
+        <li><span class="b">2</span> ระบบขึ้นตัวแดง <b>"* ใบรับรองแพทย์"</b></li>
+        <li><span class="b">3</span> แตะเพื่อถ่ายรูปใบรับรองแพทย์ — <b>ไม่แนบจะส่งไม่ได้</b></li>
+      </ol>
+      <figure><img src="manual-leave/06-sick.jpg" alt="ลาป่วย 3 วัน" loading="lazy"><figcaption>ลาป่วย 3 วัน — ระบบยังเตือนว่ามีโอทีในช่วงที่ลา</figcaption></figure>
+      <div class="note warn"><b>มีโอทีชนวันลา?</b> ระบบเตือนในกล่องสีเหลือง — ถ้าลาแล้วอย่าลืม<b>ยกเลิกโอที</b>ของวันนั้น</div>
+    </div>
+  </section>
+
+  <!-- ===================== 6 ===================== -->
+  <section class="part" id="p6">
+    <div class="part-head"><div class="part-no">6</div><h2>ติดตามสถานะ / ยกเลิกใบลา</h2></div>
+    <div class="step">
+      <p>แท็บ <b>รายการ / อนุมัติ</b> หรือกดที่ใบลาในปฏิทิน → เปิดหน้ารายละเอียด</p>
+      <ol>
+        <li><span class="b">1</span> แถบขั้นตอน — ✓ เขียว = ผ่านแล้ว (ใคร/เมื่อไร) · วงน้ำเงิน = กำลังรอขั้นนี้</li>
+        <li><span class="b">2</span> <b>ยกเลิกใบลานี้</b> — ทำได้<b>ก่อนถึงวันลา</b> (วันลาคืนเข้าโควตาทันที)</li>
+      </ol>
+      <figure><img src="manual-leave/07-detail.jpg" alt="หน้ารายละเอียดใบลา" loading="lazy"><figcaption>ใบลาพักร้อน รอหัวหน้างานอนุมัติ</figcaption></figure>
+      <div class="note info">ถึงวันลาแล้วยกเลิกเองไม่ได้ — ติดต่อหัวหน้างาน · ถ้าไม่อนุมัติ เหตุผลจะแสดงใต้แถบขั้นตอนและในประวัติ</div>
+    </div>
+  </section>
+
+  <!-- ===================== 7 ===================== -->
+  <section class="part" id="p7">
+    <div class="part-head"><div class="part-no">7</div><h2>ดูวันลาคงเหลือของฉัน</h2></div>
+    <div class="step">
+      <p>แท็บ <b>วันลาคงเหลือ / Export</b> — ตัวใหญ่ = <b>คงเหลือ</b> / โควตา · "ใช้" = อนุมัติแล้ว · "รอ" = รออนุมัติ</p>
+      <ol>
+        <li><span class="b">1</span> <b>ลาพักร้อน</b> — ตัวอย่าง: คงเหลือ <b>3</b> จาก 6 วัน (รออนุมัติ 3)</li>
+        <li><span class="b">2</span> <b>ลาป่วย</b> — คงเหลือ 29 จาก 30 วัน (ใช้ไป 1)</li>
+        <li><span class="b">3</span> <b>ลากิจ</b> — คงเหลือ 3 จาก 3 วัน</li>
+      </ol>
+      <figure><img src="manual-leave/08-balance.jpg" alt="วันลาคงเหลือ" loading="lazy"><figcaption>วันลาคงเหลือของฉัน — เลือกปีด้านบนเพื่อดูปีอื่น</figcaption></figure>
+      <div class="note ok">ตอนกรอกฟอร์มยื่นลา ระบบก็บอกวันคงเหลือของประเภทนั้นให้ด้วย (<a href="#p3">ส่วนที่ 3.2</a>)</div>
+    </div>
+  </section>
+
+  <!-- ===================== 8 ===================== -->
+  <section class="part" id="p8">
+    <div class="part-head"><div class="part-no">8</div><h2>อนุมัติใบลา</h2></div>
+    <span class="who">หัวหน้างานซ่อมบำรุง · ผู้จัดการแผนก · ผู้จัดการฝ่าย</span>
+    <div class="step">
+      <h3><span class="n">8.1</span>รายการรอฉันอนุมัติ</h3>
+      <p>กดแถบ <b>"… ใบลารอคุณอนุมัติ"</b> หรือแท็บ <b>รายการ / อนุมัติ</b></p>
+      <ol>
+        <li><span class="b">1</span> ตัวกรอง <b>รอฉันอนุมัติ</b> (เลือกประเภทการลา/ค้นหาชื่อได้)</li>
+        <li><span class="b">2</span> ป้ายแดง <b>"ลาชน X คน"</b> = ช่วงนั้นมีคนอื่นลาด้วย</li>
+        <li><span class="b">3</span> <b>✓ อนุมัติ</b> ได้จากรายการเลย — หรือกดที่แถวเพื่อดูรายละเอียดก่อน</li>
+      </ol>
+      <figure><img src="manual-leave/09-approve-list.jpg" alt="รายการรออนุมัติ" loading="lazy"><figcaption>รายการใบลาที่รอหัวหน้างานอนุมัติ</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">8.2</span>ตรวจก่อนอนุมัติ</h3>
+      <ol>
+        <li><span class="b">1</span> <b>ข้อควรพิจารณาก่อนอนุมัติ</b> — คนที่ลาช่วงเดียวกัน และโอทีของผู้ลาในช่วงนั้น</li>
+        <li><span class="b">2</span> รายละเอียด: ประเภท วันที่ จำนวนวัน และ<b>วันลาคงเหลือของผู้ลา</b> (รวมใบนี้)</li>
+        <li><span class="b">3</span> <b>✓ อนุมัติ</b> → ส่งต่อขั้นถัดไป (ขั้นที่ 3 = อนุมัติครบ)</li>
+        <li><span class="b">4</span> <b>ไม่อนุมัติ</b> → ต้องใส่เหตุผล (วันลาคืนให้ผู้ลาทันที)</li>
+      </ol>
+      <figure><img src="manual-leave/10-approve.jpg" alt="หน้าอนุมัติใบลา" loading="lazy"><figcaption>มีคนลาช่วงเดียวกัน 1 คน — ใช้ประกอบการตัดสินใจ</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 9 ===================== -->
+  <section class="part" id="p9">
+    <div class="part-head"><div class="part-no">9</div><h2>สำหรับ Admin</h2></div>
+    <span class="who">Admin (ผู้จัดการฝ่าย)</span>
+    <div class="step">
+      <h3><span class="n">9.1</span>วันลาคงเหลือทุกคน · แก้โควตา · Export ให้ HR</h3>
+      <ol>
+        <li><span class="b">1</span> เลือก<b>เดือน</b>สำหรับ Export (หรือทั้งปี)</li>
+        <li><span class="b">2</span> <b>⬇ Export Excel ให้ HR</b> — ได้ไฟล์ 3 ชีต: สรุปวันลาคงเหลือ · สรุปรายเดือน (แยกคน/ประเภท) · รายการใบลา</li>
+        <li><span class="b">3</span> <b>✎ โควตา</b> — แก้จำนวนวันลาของคนนั้นในปีนั้น (เช่น ลาพักร้อน 6 → 8 วัน) · เว้นว่าง = กลับไปใช้ค่าเริ่มต้น</li>
+      </ol>
+      <figure><img src="manual-leave/11-admin-balance.jpg" alt="ตารางวันลาคงเหลือทุกคน" loading="lazy"><figcaption>หัวหน้างาน/ผู้จัดการเห็นทุกคน · ปุ่ม ✎ โควตา เห็นเฉพาะ Admin</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">9.2</span>วันหยุดบริษัท (ทำต้นปีทุกปี)</h3>
+      <ol>
+        <li><span class="b">1</span> เลือก<b>วันที่</b> · <span class="b">2</span> ใส่<b>ชื่อวันหยุด</b> · <span class="b">3</span> กด <b>+ เพิ่มวันหยุด</b></li>
+        <li><span class="b">4</span> <b>ลบ</b> วันหยุดที่ใส่ผิด · เปลี่ยนปีด้วยปุ่ม ‹ ›</li>
+      </ol>
+      <figure><img src="manual-leave/12-holidays.jpg" alt="ตั้งค่าวันหยุดบริษัท" loading="lazy"><figcaption>แท็บ "ตั้งค่าวันหยุด" (เห็นเฉพาะ Admin)</figcaption></figure>
+      <div class="note warn">วันหยุดบริษัท<b>ไม่นับเป็นวันลา</b> · แก้วันหยุดแล้วมีผลกับใบลาที่ยื่น<b>หลังจากนั้น</b> (ใบลาเดิมคงจำนวนวันเดิม)</div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 ===================== -->
+  <section class="part" id="p10">
+    <div class="part-head"><div class="part-no">10</div><h2>คำถามที่พบบ่อย</h2></div>
+    <div class="step">
+      <h3>กดส่งแล้วขึ้น "…คงเหลือ X วัน — ลา Y วันไม่ได้"</h3>
+      <p>วันลาประเภทนั้นไม่พอ (นับรวมใบที่รออนุมัติ) — ลดจำนวนวัน เปลี่ยนประเภท (เช่น ลาไม่รับค่าจ้าง) หรือติดต่อ Admin ถ้าโควตาไม่ถูกต้อง</p>
+    </div>
+    <div class="step">
+      <h3>ขึ้นว่า "ต้องยื่นล่วงหน้าอย่างน้อย … วัน"</h3>
+      <p>ลากิจต้องล่วงหน้า 1 วัน · ลาพักร้อน 3 วัน — กรณีเร่งด่วน ปรึกษาหัวหน้างาน · ป่วยกะทันหันให้ใช้<b>ลาป่วย</b> (ยื่นย้อนหลังได้ 3 วัน)</p>
+    </div>
+    <div class="step">
+      <h3>ขึ้นว่า "ช่วงวันที่นี้ซ้อนกับใบลาที่ยื่นไว้แล้ว"</h3>
+      <p>มีใบลาวันเดียวกันอยู่แล้ว (ยกเว้นครึ่งเช้า + ครึ่งบ่ายคนละใบ) — ยกเลิกใบเดิมก่อนถ้าต้องการแก้</p>
+    </div>
+    <div class="step">
+      <h3>ยื่นผิด อยากแก้ไขใบลา</h3>
+      <p>ใบลาแก้ไขไม่ได้ — กด <b>ยกเลิกใบลานี้</b> (ก่อนถึงวันลา) แล้วยื่นใหม่</p>
+    </div>
+    <div class="step">
+      <h3>ผู้จัดการฝ่ายยื่นลาในระบบได้ไหม</h3>
+      <p>ไม่ได้ เพราะเป็นผู้อนุมัติขั้นสุดท้าย — ให้แจ้ง HR ตามช่องทางเดิม</p>
+    </div>
+  </section>
+
+  <p style="margin-top:48px;color:var(--muted);font-size:15px;text-align:center">
+    มีปัญหาการใช้งาน ติดต่อผู้ดูแลระบบ · <a href="manual.html">คู่มือการใช้งานหลัก</a> · <a href="./">กลับไปหน้าระบบ</a>
+  </p>
+</main>
+
+<div class="tools">
+  <button type="button" onclick="window.print()">🖨 พิมพ์ / บันทึก PDF</button>
+  <button type="button" id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑ บนสุด</button>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-label="ภาพขยาย"><img alt=""></div>
+<script>
+  try { var t = localStorage.getItem('mfn.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  // ใส่ชื่อคอลัมน์ให้ทุกช่อง (ใช้ตอนแสดงเป็นการ์ดบนมือถือ)
+  document.querySelectorAll('table.flow').forEach(function (t) {
+    var heads = Array.prototype.map.call(t.rows[0].cells, function (c) { return c.textContent.trim(); });
+    Array.prototype.slice.call(t.rows, 1).forEach(function (r) { Array.prototype.forEach.call(r.cells, function (c, i) { if (heads[i]) c.setAttribute('data-l', heads[i]); }); });
+  });
+  var z = document.getElementById('zoom'), zi = z.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { zi.src = img.src; zi.alt = img.alt; z.classList.add('on'); });
+  });
+  z.addEventListener('click', function () { z.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+</script>
+</body>
+</html>

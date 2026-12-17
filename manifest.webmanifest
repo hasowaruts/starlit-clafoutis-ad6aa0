@@ -1,0 +1,22 @@
+{
+  "name": "iNEO · Alfredo",
+  "short_name": "iNEO",
+  "description": "iNEO — ระบบแจ้งซ่อม แผน PM โอที ลางาน ตารางกะ และสต็อกอะไหล่ ฝ่ายซ่อมบำรุง Alfredo Enterprise",
+  "lang": "th",
+  "start_url": "./#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#055A81",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "แจ้งซ่อมใหม่", "short_name": "แจ้งซ่อม", "url": "./#/new", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ใบแจ้งซ่อม", "url": "./#/requests", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "แผน PM", "url": "./#/pm?tab=calendar", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

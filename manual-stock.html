@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือระบบสต็อกอะไหล่</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f4f6; --card: #ffffff; --text: #111827; --muted: #4b5563; --line: #e5e7eb;
+    --brand: #055A81; --brand-soft: #e3f0f6; --mark: #e11d48; --mark-soft: #fde8ee;
+    --warn: #92400e; --warn-soft: #fef3c7; --ok: #166534; --ok-soft: #dcfce7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+      --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+      --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+    --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+    --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.75 'IBM Plex Sans Thai', system-ui, sans-serif; }
+  a { color: var(--brand); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+  header.top { background: var(--brand); color: #fff; padding: 36px 16px 30px; }
+  header.top .wrap { padding: 0 16px; }
+  header.top h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.3; }
+  header.top p { margin: 0; opacity: .92; }
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 24px 0; }
+  .toc h2 { margin: 0 0 8px; font-size: 20px; }
+  .toc ol { margin: 0; padding-left: 24px; }
+  .toc li { margin: 4px 0; }
+  section.part { margin-top: 48px; }
+  .part-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+  .part-no { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: 24px; }
+  .part-head h2 { margin: 0; font-size: 26px; line-height: 1.35; }
+  .who { display: inline-block; font-size: 15px; font-weight: 600; padding: 2px 12px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand); margin-bottom: 8px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 22px 0; }
+  .step h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; }
+  .step h3 .n { color: var(--brand); margin-right: 6px; }
+  .step ol, .step ul { padding-left: 26px; margin: 8px 0; }
+  .step li { margin: 6px 0; }
+  .b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: #e11d48; color: #fff; font-weight: 700; font-size: 15px; line-height: 1; margin-right: 4px;
+    vertical-align: 2px; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  figure { margin: 18px 0 4px; text-align: center; }
+  figure img { width: 100%; max-width: 540px; height: auto; border-radius: 14px; border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(0,0,0,.08); cursor: zoom-in; background: #fff; }
+  figure.wide img { max-width: 620px; }
+  figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .note { border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 17px; }
+  .note.warn { background: var(--warn-soft); color: var(--warn); }
+  .note.ok { background: var(--ok-soft); color: var(--ok); }
+  .note.info { background: var(--brand-soft); color: var(--text); }
+  .note b { font-weight: 700; }
+  code, .kbd { font-family: ui-monospace, Consolas, monospace; background: var(--brand-soft); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  table.flow { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 17px; }
+  table.flow th, table.flow td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.flow th { background: var(--brand-soft); }
+  /* มือถือ: ตารางเป็นการ์ดเรียงลง (ชื่อคอลัมน์แสดงเหนือค่า) */
+  @media (max-width: 600px) {
+    table.flow, table.flow tbody, table.flow tr, table.flow td { display: block; width: 100%; }
+    table.flow tr:first-child { display: none; }
+    table.flow tr { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
+    table.flow td { border: 0; padding: 2px 0; }
+    table.flow td:first-child { font-weight: 700; font-size: 18px; padding-bottom: 4px; }
+    table.flow td[data-l]:not(:first-child)::before { content: attr(data-l); display: block; font-size: 13px; color: var(--muted); }
+  }
+  .tools { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+  .tools button { font: inherit; font-size: 15px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; overflow: auto; z-index: 10; cursor: zoom-out; padding: 16px; }
+  .zoom.on { display: block; }
+  .zoom img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    header.top h1 { font-size: 26px; }
+    .step { padding: 16px; }
+    .part-head h2 { font-size: 22px; }
+  }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --text: #000; --muted: #333; }
+    body { font-size: 14pt; }
+    header.top { background: none; color: #000; border-bottom: 3px solid #000; padding: 0 0 12px; }
+    .tools, .zoom { display: none !important; }
+    .step { break-inside: avoid; border-color: #999; }
+    section.part { break-before: page; }
+    section.part:first-of-type { break-before: auto; }
+    figure img { max-width: 92mm; box-shadow: none; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>คู่มือระบบสต็อกอะไหล่</h1>
+    <p>ค้นหา · เบิก · สั่งซื้อ · <b>รับเข้าสินค้า</b> · <b>ตรวจนับ</b> · รับทราบการเบิก · พิมพ์ QR — อธิบายทีละขั้นตอนพร้อมภาพ</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note info">
+    <b>อ่านรูปให้เข้าใจง่าย:</b> ทุกภาพมี <b>กรอบสีแดง</b> บอกจุดที่ต้องกดหรือกรอก และมี <span class="b">1</span> <span class="b">2</span> <span class="b">3</span> บอกลำดับการทำ
+    ตรงกับข้อในคำอธิบาย · <b>แตะ/คลิกที่รูป</b> เพื่อดูขยายเต็มจอ<br>
+    ภาพในคู่มือเป็นข้อมูลตัวอย่าง (ชื่ออะไหล่และชื่อคนเป็นข้อมูลสมมติ) หน้าจอจริงอาจต่างเล็กน้อย
+  </div>
+
+  <nav class="toc" aria-label="สารบัญ">
+    <h2>สารบัญ</h2>
+    <ol>
+      <li><a href="#p1">ภาพรวม: ใครทำอะไรได้บ้าง และความหมายของสถานะ</a></li>
+      <li><a href="#p2">เข้าเมนู และอ่านหน้าแรกของสต็อก</a></li>
+      <li><a href="#p3">ค้นหาอะไหล่ และเปิดหน้าอะไหล่</a></li>
+      <li><a href="#p4">เบิกอะไหล่ (ช่าง)</a></li>
+      <li><a href="#p5">สั่งซื้ออะไหล่ที่ต่ำกว่า Min</a></li>
+      <li><a href="#p6"><b>รับเข้าสินค้า</b> (เมื่อของมาส่ง)</a></li>
+      <li><a href="#p7"><b>ตรวจนับสต็อก</b> และตั้งค่า Min</a></li>
+      <li><a href="#p8">หัวหน้างาน: รับทราบการเบิก</a></li>
+      <li><a href="#p9">พิมพ์ป้าย QR ติดกล่อง/ชั้นวาง</a></li>
+      <li><a href="#p10">คำถามที่พบบ่อย</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================== 1 ===================== -->
+  <section class="part" id="p1">
+    <div class="part-head"><div class="part-no">1</div><h2>ภาพรวม: ใครทำอะไรได้บ้าง</h2></div>
+    <span class="who">สำหรับทุกคน</span>
+    <div class="step">
+      <h3><span class="n">1.1</span>วงจรของอะไหล่ 1 รายการ</h3>
+      <table class="flow">
+        <tr><th>ขั้น</th><th>ทำอะไร</th><th>ใครทำ</th></tr>
+        <tr><td>1. ตรวจนับครั้งแรก</td><td>นับของจริงบนชั้น แล้วใส่จำนวนในระบบ (ก่อนนับ <b>เบิกไม่ได้</b>)</td><td>ธุรการ / หัวหน้างาน / ผู้จัดการ</td></tr>
+        <tr><td>2. เบิกใช้</td><td>สแกน QR หรือค้นหา → กด <b>เบิกอะไหล่</b> → ระบบตัดสต็อกทันที</td><td>พนักงานฝ่ายซ่อมบำรุงทุกคน</td></tr>
+        <tr><td>3. รับทราบการเบิก</td><td>ตรวจรายการที่ลูกทีมเบิก แล้วกด <b>รับทราบ</b></td><td>หัวหน้างาน / ผู้จัดการ</td></tr>
+        <tr><td>4. ต่ำกว่า Min → สั่งซื้อ</td><td>ระบบแจ้งเตือนเอง → บันทึกว่าสั่งซื้อแล้ว (ใส่เลข PR/PO)</td><td>ธุรการ / หัวหน้างาน / ผู้จัดการ</td></tr>
+        <tr><td>5. รับเข้าสินค้า</td><td>ของมาส่ง → กด <b>รับเข้า</b> → สต็อกเพิ่มอัตโนมัติ</td><td>ธุรการ / หัวหน้างาน / ผู้จัดการ</td></tr>
+        <tr><td>6. ตรวจนับประจำเดือน</td><td>นับของจริงเทียบกับในระบบ แล้วปรับยอดให้ตรง</td><td>ธุรการ / หัวหน้างาน / ผู้จัดการ</td></tr>
+      </table>
+      <div class="note warn"><b>ช่าง / วิศวกร / เด็กฝึกงาน:</b> ดูและเบิกได้ · <b>รับเข้า / ตรวจนับ / สั่งซื้อ / แก้ไขรายการ</b> ทำได้เฉพาะ ธุรการ หัวหน้างาน ผู้จัดการ และ Admin (ปุ่มจะไม่แสดงถ้าไม่มีสิทธิ์)</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">1.2</span>ความหมายของสถานะ</h3>
+      <table class="flow">
+        <tr><th>สถานะ</th><th>ความหมาย</th></tr>
+        <tr><td>ปกติ</td><td>คงเหลือมากกว่า Min</td></tr>
+        <tr><td>ต่ำกว่า Min</td><td>คงเหลือ <b>เท่ากับหรือน้อยกว่า</b> Min → ต้องสั่งซื้อ (ขึ้นในแท็บ "ต้องสั่งซื้อ")</td></tr>
+        <tr><td>หมด</td><td>คงเหลือ 0 — เบิกไม่ได้</td></tr>
+        <tr><td>สั่งซื้อแล้ว</td><td>บันทึกสั่งซื้อแล้ว รอของมาส่ง → เมื่อรับเข้า สถานะจะกลับเป็นปกติเอง</td></tr>
+        <tr><td>ยังไม่ตรวจนับ</td><td>ยังไม่เคยนับของจริง — <b>เบิกไม่ได้</b> และยังไม่แจ้งเตือน Min</td></tr>
+      </table>
+      <div class="note info"><b>Min (Safety stock)</b> = จำนวนต่ำสุดที่ควรมีเก็บไว้ · ตั้ง Min = 0 แปลว่าไม่ต้องแจ้งเตือนรายการนี้</div>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="part" id="p2">
+    <div class="part-head"><div class="part-no">2</div><h2>เข้าเมนู และอ่านหน้าแรก</h2></div>
+    <span class="who">สำหรับทุกคน</span>
+    <div class="step">
+      <h3><span class="n">2.1</span>เปิดหน้าสต็อกอะไหล่</h3>
+      <ol>
+        <li><span class="b">1</span> กดเมนู <b>"อะไหล่"</b> ที่แถบด้านล่าง (มือถือ) หรือ <b>"สต็อกอะไหล่"</b> ที่แถบซ้าย (คอมพิวเตอร์) — ตัวเลขแดงบนเมนู = เรื่องที่รอคุณจัดการ</li>
+        <li><span class="b">2</span> การ์ดตัวเลข: อะไหล่ทั้งหมด · ต่ำกว่า Min (ต้องสั่ง) · สั่งซื้อแล้วรอรับ · ของหมด · ยังไม่ตรวจนับ — <b>กดที่การ์ดเพื่อดูรายการนั้นได้เลย</b></li>
+        <li><span class="b">3</span> แท็บด้านล่าง: <b>รายการอะไหล่ · ต้องสั่งซื้อ · ประวัติเบิก/รับ · ตรวจนับ / Min · พิมพ์ QR</b> (เลื่อนแท็บไปทางขวาเพื่อดูแท็บที่เหลือ)</li>
+      </ol>
+      <figure><img src="manual-stock/01-menu.jpg" alt="หน้าแรกของสต็อกอะไหล่" loading="lazy"><figcaption>หน้าแรกของสต็อกอะไหล่ (มือถือ)</figcaption></figure>
+      <div class="note ok">แถบสีด้านบน เช่น <b>"3 รายการต่ำกว่า Minimum — ต้องสั่งซื้อ"</b> และ <b>"2 รายการเบิก รอหัวหน้างานรับทราบ"</b> กดแล้วไปที่รายการนั้นทันที</div>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="part" id="p3">
+    <div class="part-head"><div class="part-no">3</div><h2>ค้นหาอะไหล่ และเปิดหน้าอะไหล่</h2></div>
+    <span class="who">สำหรับทุกคน</span>
+    <div class="step">
+      <h3><span class="n">3.1</span>ค้นหา</h3>
+      <ol>
+        <li><span class="b">1</span> ในแท็บ <b>รายการอะไหล่</b> พิมพ์คำค้นในช่องค้นหา — ค้นได้ทั้ง <b>รหัส ชื่อ รุ่น ยี่ห้อ ตำแหน่ง</b> (เช่น "สายพาน", "6204", "SKF") · กรองตามประเภทหรือสถานะได้</li>
+        <li><span class="b">2</span> กดที่รายการ เพื่อเปิด <b>หน้าอะไหล่</b></li>
+      </ol>
+      <figure><img src="manual-stock/02-list.jpg" alt="ค้นหาอะไหล่" loading="lazy"><figcaption>พิมพ์ "สายพาน" แล้วกดที่รายการ</figcaption></figure>
+      <div class="note info">ปุ่ม <b>⬇ Export Excel</b> ดาวน์โหลดรายการที่แสดงอยู่ (ตามคำค้น/ตัวกรอง) เป็นไฟล์ Excel</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">3.2</span>หน้าอะไหล่ — ทุกอย่างของอะไหล่ 1 รายการ</h3>
+      <p>แสดงรหัส ชื่อ รุ่น ยี่ห้อ <b>ตำแหน่งจัดเก็บ</b> Min และ<b>จำนวนคงเหลือ</b> (ตัวใหญ่) พร้อมปุ่ม:</p>
+      <ol>
+        <li><span class="b">1</span> <b>เบิกอะไหล่</b> — ดู<a href="#p4">ส่วนที่ 4</a></li>
+        <li><span class="b">2</span> <b>+ รับเข้า</b> — ดู<a href="#p6">ส่วนที่ 6</a> (เฉพาะผู้มีสิทธิ์)</li>
+        <li><span class="b">3</span> <b>ตรวจนับ / ปรับยอด</b> — ดู<a href="#p7">ส่วนที่ 7</a> (เฉพาะผู้มีสิทธิ์)</li>
+      </ol>
+      <figure><img src="manual-stock/03-item.jpg" alt="หน้าอะไหล่" loading="lazy"><figcaption>หน้าอะไหล่ — ด้านล่างมี "ประวัติเบิก / รับ / ตรวจนับ" ของรายการนี้</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="part" id="p4">
+    <div class="part-head"><div class="part-no">4</div><h2>เบิกอะไหล่</h2></div>
+    <span class="who">ช่าง · วิศวกร · หัวหน้างาน · ทุกคนในฝ่ายซ่อมบำรุง</span>
+    <div class="step">
+      <h3><span class="n">4.1</span>วิธีที่เร็วที่สุด: สแกน QR</h3>
+      <ol>
+        <li><span class="b">1</span> กด <b>📷 สแกน QR เบิกอะไหล่</b> แล้วส่องกล้องไปที่ป้าย QR บนกล่อง/ชั้นวาง → เปิดหน้าอะไหล่พร้อมฟอร์มเบิกทันที (ใช้แอปกล้องมือถือสแกนป้ายก็ได้ — จะเปิดหน้าอะไหล่ แล้วกด <b>เบิกอะไหล่</b>)</li>
+      </ol>
+      <figure><img src="manual-stock/13-scan.jpg" alt="ปุ่มสแกน QR" loading="lazy"><figcaption>ปุ่มสแกน QR อยู่ด้านบนของหน้าสต็อก</figcaption></figure>
+      <div class="note info">ไม่มีป้าย QR? ใช้การค้นหาใน<a href="#p3">ส่วนที่ 3</a> แล้วกด <b>เบิกอะไหล่</b> ในหน้าอะไหล่</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">4.2</span>กรอกฟอร์มเบิก</h3>
+      <ol>
+        <li><span class="b">1</span> ใส่<b>จำนวนที่เบิก</b> (กด − / + ได้) — ระบบบอกว่าเบิกแล้วจะเหลือเท่าไร</li>
+        <li><span class="b">2</span> เลือกว่าเบิกไปใช้กับ: <b>ใบแจ้งซ่อม · งาน PM · เครื่องจักร · อื่นๆ</b></li>
+        <li><span class="b">3</span> เลือกใบแจ้งซ่อม/งาน PM ที่ยังเปิดอยู่ (หรือพิมพ์ชื่อเครื่อง/งาน)</li>
+        <li><span class="b">4</span> กด <b>ยืนยันเบิก</b> → ตัดสต็อกทันที</li>
+      </ol>
+      <figure><img src="manual-stock/04-issue.jpg" alt="ฟอร์มเบิกอะไหล่" loading="lazy"><figcaption>ฟอร์มเบิกอะไหล่</figcaption></figure>
+      <div class="note warn">ถ้าเบิกแล้วเหลือ<b>ต่ำกว่า Min</b> ระบบจะแจ้งธุรการ/หัวหน้างานให้สั่งซื้ออัตโนมัติ · รายการที่ช่างเบิกจะ<b>รอหัวหน้างานรับทราบ</b> (หัวหน้างานเบิกเอง = รับทราบอัตโนมัติ)</div>
+    </div>
+  </section>
+
+  <!-- ===================== 5 ===================== -->
+  <section class="part" id="p5">
+    <div class="part-head"><div class="part-no">5</div><h2>สั่งซื้ออะไหล่ที่ต่ำกว่า Min</h2></div>
+    <span class="who">ธุรการ · หัวหน้างาน · ผู้จัดการ</span>
+    <div class="step">
+      <h3><span class="n">5.1</span>เลือกรายการที่จะสั่ง</h3>
+      <p>เปิดแท็บ <b>ต้องสั่งซื้อ</b> — ระบบเรียงรายการที่ขาดมากที่สุดไว้บนสุด</p>
+      <ol>
+        <li><span class="b">1</span> ติ๊กเลือกรายการที่จะสั่ง (หรือ <b>เลือกทั้งหมดที่แสดง</b>)</li>
+        <li><span class="b">2</span> ตรวจ/แก้<b>จำนวนสั่ง</b> — ระบบใส่ให้อัตโนมัติ (ตามค่า "สั่งต่อครั้ง" หรือเติมให้ถึง 2 เท่าของ Min)</li>
+        <li><span class="b">3</span> กด <b>✓ บันทึกว่าสั่งซื้อแล้ว</b></li>
+      </ol>
+      <figure><img src="manual-stock/05-reorder.jpg" alt="แท็บต้องสั่งซื้อ" loading="lazy"><figcaption>แท็บต้องสั่งซื้อ</figcaption></figure>
+      <div class="note info">ต้องทำใบขอซื้อ? กด <b>⬇ Export Excel</b> ได้รายการพร้อมจำนวนสั่ง ไปทำ PR ต่อได้เลย</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">5.2</span>ใส่เลข PR / PO</h3>
+      <ol>
+        <li><span class="b">1</span> ใส่<b>เลขที่ PR / PO</b> (ถ้ามี — ใส่ภายหลังตอนรับเข้าก็ได้)</li>
+        <li><span class="b">2</span> กด <b>บันทึก</b> → รายการย้ายไปที่ <b>"สั่งซื้อแล้ว รอรับ"</b> และหยุดแจ้งเตือนซ้ำ</li>
+      </ol>
+      <figure><img src="manual-stock/06-order.jpg" alt="บันทึกสั่งซื้อ" loading="lazy"><figcaption>บันทึกว่าสั่งซื้อแล้ว</figcaption></figure>
+      <div class="note info">กดผิด? เลือกรายการแล้วกด <b>ยกเลิกสถานะสั่งซื้อ</b> รายการจะกลับไปที่ "ต้องสั่งซื้อ"</div>
+    </div>
+  </section>
+
+  <!-- ===================== 6 ===================== -->
+  <section class="part" id="p6">
+    <div class="part-head"><div class="part-no">6</div><h2>รับเข้าสินค้า (เมื่อของมาส่ง)</h2></div>
+    <span class="who">ธุรการ · หัวหน้างาน · ผู้จัดการ</span>
+    <div class="step">
+      <h3><span class="n">6.1</span>รับของที่สั่งซื้อไว้</h3>
+      <ol>
+        <li>ตรวจของที่มาส่งกับใบส่งของ (จำนวน รุ่น สภาพ) ก่อนเสมอ</li>
+        <li>เปิดแท็บ <b>ต้องสั่งซื้อ</b> แล้ว <span class="b">1</span> เปลี่ยนตัวกรองเป็น <b>"สั่งซื้อแล้ว รอรับ"</b> (หรือกดการ์ด "สั่งซื้อแล้ว รอรับ" ที่หน้าแรก)</li>
+        <li><span class="b">2</span> กดปุ่ม <b>รับเข้า</b> ของรายการที่มาส่ง</li>
+      </ol>
+      <figure><img src="manual-stock/07-ordered.jpg" alt="รายการสั่งซื้อแล้ว รอรับ" loading="lazy"><figcaption>รายการที่สั่งซื้อแล้ว รอรับ</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">6.2</span>กรอกจำนวนที่รับเข้า</h3>
+      <ol>
+        <li><span class="b">1</span> <b>จำนวนที่รับเข้า</b> — ระบบใส่จำนวนที่สั่งไว้ให้ <b>แก้ให้ตรงกับของที่ได้รับจริง</b> (เช่น มาส่งไม่ครบ)</li>
+        <li><span class="b">2</span> <b>เลขที่ PR / PO</b> — ระบบใส่ให้จากตอนสั่งซื้อ แก้หรือเติมได้</li>
+        <li><span class="b">3</span> กด <b>รับเข้า</b> → สต็อกเพิ่มทันที สถานะกลับเป็น "ปกติ" และบันทึกในประวัติว่าใครรับ เมื่อไร</li>
+      </ol>
+      <figure><img src="manual-stock/08-receive.jpg" alt="ฟอร์มรับเข้า" loading="lazy"><figcaption>ฟอร์มรับอะไหล่เข้าสต็อก</figcaption></figure>
+      <div class="note warn"><b>ของมาส่งไม่ครบ?</b> รับเข้าเท่าที่ได้รับจริง แล้วถ้ายังต่ำกว่า Min ระบบจะขึ้นในแท็บ "ต้องสั่งซื้อ" อีกครั้งเพื่อติดตามส่วนที่ขาด</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">6.3</span>รับเข้าของที่ไม่ได้สั่งผ่านระบบ</h3>
+      <p>เช่น ได้อะไหล่คืนจากงานซ่อม หรือของแถม: เปิด<b>หน้าอะไหล่</b> (<a href="#p3">ส่วนที่ 3</a>) → กด <b>+ รับเข้า</b> → ใส่จำนวนและหมายเหตุ → <b>รับเข้า</b></p>
+      <div class="note info">อะไหล่ใหม่ที่ยังไม่มีในระบบ: หน้าแรกกด <b>+ เพิ่มอะไหล่</b> → ใส่ชื่อ รุ่น ยี่ห้อ ประเภท หน่วย Min ตำแหน่ง และ <b>จำนวนเริ่มต้น</b> → บันทึก</div>
+    </div>
+  </section>
+
+  <!-- ===================== 7 ===================== -->
+  <section class="part" id="p7">
+    <div class="part-head"><div class="part-no">7</div><h2>ตรวจนับสต็อก และตั้งค่า Min</h2></div>
+    <span class="who">ธุรการ · หัวหน้างาน · ผู้จัดการ</span>
+    <div class="step">
+      <h3><span class="n">7.1</span>ก่อนเริ่มนับ</h3>
+      <ul>
+        <li>แนะนำ<b>ตรวจนับเดือนละ 1 ครั้ง</b> (เช่น สิ้นเดือน) และนับทุกครั้งที่ตัวเลขในระบบดูไม่ตรงกับของจริง</li>
+        <li>ช่วงที่นับ ขอให้ช่าง<b>งดเบิกชั่วคราว</b> หรือเบิกผ่านระบบทันทีที่หยิบ เพื่อไม่ให้ตัวเลขคลาด</li>
+        <li>พิมพ์รายการไปนับได้: แท็บ <b>รายการอะไหล่</b> → กรองประเภท/ตำแหน่ง → <b>⬇ Export Excel</b></li>
+      </ul>
+    </div>
+    <div class="step">
+      <h3><span class="n">7.2</span>วิธีที่ 1: นับทีละหลายรายการ (แนะนำสำหรับนับประจำเดือน)</h3>
+      <ol>
+        <li>เปิดแท็บ <b>ตรวจนับ / Min</b> แล้ว <span class="b">1</span> เลือกตัวกรอง: <b>ยังไม่ตรวจนับ</b> (นับครั้งแรก) · <b>ต่ำกว่า Min</b> · <b>ทั้งหมด</b> (นับประจำเดือน) — กรองประเภทหรือพิมพ์ตำแหน่ง เช่น "ชั้น A" เพื่อนับทีละโซนได้</li>
+        <li><span class="b">2</span> ช่อง <b>นับได้จริง</b> — ใส่จำนวนที่นับได้บนชั้น · <b>เว้นว่าง = ไม่เปลี่ยน</b> (ตัวเลขจางในช่องคือยอดในระบบ)</li>
+        <li><span class="b">3</span> ช่อง <b>Min</b> และ <b>สั่งต่อครั้ง</b> — แก้ได้พร้อมกัน (ไม่แก้ก็ได้)</li>
+        <li><span class="b">4</span> กด <b>💾 บันทึกที่กรอก</b> ครั้งเดียว — ระบบบอกว่าแก้ไขไปกี่รายการก่อนกด</li>
+      </ol>
+      <figure><img src="manual-stock/09-count.jpg" alt="แท็บตรวจนับหลายรายการ" loading="lazy"><figcaption>แท็บตรวจนับ / Min — กรอกหลายรายการแล้วบันทึกครั้งเดียว</figcaption></figure>
+      <div class="note warn"><b>อย่าเปลี่ยนแท็บก่อนกดบันทึก</b> — ตัวเลขที่กรอกแต่ยังไม่บันทึกจะหายไป · นับเยอะ แนะนำให้กดบันทึกทุก 10–20 รายการ</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">7.3</span>วิธีที่ 2: นับ / ปรับยอดทีละรายการ</h3>
+      <p>เหมาะเมื่อเจอของไม่ตรงระหว่างวัน: สแกน QR หรือเปิดหน้าอะไหล่ → กด <b>ตรวจนับ / ปรับยอด</b></p>
+      <ol>
+        <li><span class="b">1</span> ใส่<b>จำนวนที่นับได้จริง</b></li>
+        <li><span class="b">2</span> ใส่<b>เหตุผล</b> (บังคับ) เช่น "ตรวจนับประจำเดือน", "พบของชำรุด", "เบิกแล้วลืมบันทึก"</li>
+        <li><span class="b">3</span> กด <b>บันทึก</b></li>
+      </ol>
+      <figure><img src="manual-stock/10-count-one.jpg" alt="ตรวจนับทีละรายการ" loading="lazy"><figcaption>ตรวจนับ / ปรับยอด ทีละรายการ</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">7.4</span>หลังบันทึก ระบบทำอะไรให้</h3>
+      <ul>
+        <li>ปรับยอดคงเหลือเป็นตัวเลขที่นับได้ และบันทึกในประวัติเป็น <b>"ตรวจนับ/ปรับยอด"</b> พร้อมผลต่าง (เช่น −1) ผู้นับ และเวลา</li>
+        <li>รายการที่นับครั้งแรก เปลี่ยนจาก "ยังไม่ตรวจนับ" → <b>เบิกได้</b> และเริ่มแจ้งเตือน Min</li>
+        <li>ถ้ายอดที่นับได้ ≤ Min → ขึ้นในแท็บ <b>ต้องสั่งซื้อ</b> ทันที</li>
+        <li>ดูผลต่างย้อนหลังได้ที่แท็บ <b>ประวัติเบิก/รับ</b> → ประเภท "ตรวจนับ/ปรับยอด" → Export Excel</li>
+      </ul>
+      <div class="note info"><b>ตั้ง Min อย่างไรดี?</b> ใช้จำนวนที่ใช้ในช่วงรอของ 1 รอบ + เผื่อ — เช่น ใช้เดือนละ 4 ตัว รอของ 2 สัปดาห์ → Min ≈ 2–3 ตัว · อะไหล่สำคัญที่ถ้าขาดแล้วไลน์หยุด ให้ตั้ง Min สูงกว่าปกติ</div>
+    </div>
+  </section>
+
+  <!-- ===================== 8 ===================== -->
+  <section class="part" id="p8">
+    <div class="part-head"><div class="part-no">8</div><h2>หัวหน้างาน: รับทราบการเบิก</h2></div>
+    <span class="who">หัวหน้างาน · ผู้จัดการ</span>
+    <div class="step">
+      <h3><span class="n">8.1</span>รับทราบทีละหลายรายการ</h3>
+      <p>กดแถบ <b>"… รายการเบิก รอหัวหน้างานรับทราบ"</b> ที่หน้าแรก (หรือแท็บ <b>ประวัติเบิก/รับ</b> → ตัวกรอง "รอหัวหน้างานรับทราบ")</p>
+      <ol>
+        <li><span class="b">1</span> ตรวจรายการ (ใครเบิก อะไร กี่ชิ้น ใช้กับงานไหน) แล้วติ๊กเลือก หรือ <b>เลือกรายการรอรับทราบทั้งหมด</b></li>
+        <li><span class="b">2</span> กด <b>✓ รับทราบที่เลือก</b></li>
+      </ol>
+      <figure><img src="manual-stock/11-ack.jpg" alt="รับทราบการเบิก" loading="lazy"><figcaption>รับทราบการเบิกของลูกทีม</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 9 ===================== -->
+  <section class="part" id="p9">
+    <div class="part-head"><div class="part-no">9</div><h2>พิมพ์ป้าย QR ติดกล่อง/ชั้นวาง</h2></div>
+    <span class="who">ทุกคน (แนะนำ: ธุรการ)</span>
+    <div class="step">
+      <ol>
+        <li>เปิดแท็บ <b>พิมพ์ QR</b> → เลือกขนาดป้าย (กลาง 3 คอลัมน์ / เล็ก 4 คอลัมน์)</li>
+        <li><span class="b">1</span> ติ๊กเลือกอะไหล่ที่จะพิมพ์ (กรองประเภท/ค้นหาตำแหน่งก่อนได้ เช่น พิมพ์ทั้งชั้น A)</li>
+        <li><span class="b">2</span> กด <b>🖨 พิมพ์ป้าย QR</b> → เลือกเครื่องพิมพ์ กระดาษ A4</li>
+        <li>ตัดป้ายติดที่กล่อง/ชั้นวางของอะไหล่รายการนั้น</li>
+      </ol>
+      <figure><img src="manual-stock/12-qr.jpg" alt="พิมพ์ป้าย QR" loading="lazy"><figcaption>เลือกอะไหล่แล้วกดพิมพ์ป้าย QR</figcaption></figure>
+      <div class="note info">ป้ายมีรหัส ชื่อ รุ่น/ยี่ห้อ และตำแหน่ง · พิมพ์ป้ายรายการเดียวได้จากปุ่ม <b>🖨 พิมพ์ QR</b> ในหน้าอะไหล่</div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 ===================== -->
+  <section class="part" id="p10">
+    <div class="part-head"><div class="part-no">10</div><h2>คำถามที่พบบ่อย</h2></div>
+    <div class="step">
+      <h3>ปุ่ม "เบิกอะไหล่" กดไม่ได้</h3>
+      <p>อะไหล่รายการนั้น <b>ยังไม่ตรวจนับ</b> หรือ <b>ของหมด</b> — แจ้งธุรการ/หัวหน้างานให้ตรวจนับหรือรับเข้าก่อน</p>
+    </div>
+    <div class="step">
+      <h3>เบิกผิดจำนวน / เบิกผิดรายการ ทำอย่างไร</h3>
+      <p>แจ้งหัวหน้างานหรือธุรการให้ <b>ตรวจนับ / ปรับยอด</b> รายการนั้นให้ตรงกับของจริง โดยใส่เหตุผล เช่น "แก้ไขเบิกผิด — คืนของ 1 ชิ้น" (ประวัติเดิมยังอยู่ ตรวจย้อนหลังได้)</p>
+    </div>
+    <div class="step">
+      <h3>ไม่เห็นปุ่มรับเข้า / ตรวจนับ / แท็บตรวจนับ</h3>
+      <p>บัญชีของคุณเป็น ช่าง / วิศวกร / เด็กฝึกงาน ซึ่งทำได้เฉพาะดูและเบิก — งานรับเข้าและตรวจนับเป็นของ ธุรการ หัวหน้างาน ผู้จัดการ</p>
+    </div>
+    <div class="step">
+      <h3>รับเข้าแล้ว แต่ยังขึ้น "ต่ำกว่า Min"</h3>
+      <p>จำนวนหลังรับเข้ายังน้อยกว่าหรือเท่ากับ Min — สั่งเพิ่ม หรือทบทวนค่า Min ในแท็บ <b>ตรวจนับ / Min</b></p>
+    </div>
+    <div class="step">
+      <h3>สแกน QR แล้วไม่เปิด</h3>
+      <p>ต้อง<b>เข้าสู่ระบบ</b>ในมือถือเครื่องนั้นก่อน · ถ้าใช้ปุ่มสแกนในระบบ ให้อนุญาตการใช้กล้อง · ป้ายเปียก/ยับ ให้พิมพ์ใหม่ (<a href="#p9">ส่วนที่ 9</a>)</p>
+    </div>
+  </section>
+
+  <p style="margin-top:48px;color:var(--muted);font-size:15px;text-align:center">
+    มีปัญหาการใช้งาน ติดต่อผู้ดูแลระบบ · <a href="manual.html">คู่มือการใช้งานหลัก</a> · <a href="./">กลับไปหน้าระบบ</a>
+  </p>
+</main>
+
+<div class="tools">
+  <button type="button" onclick="window.print()">🖨 พิมพ์ / บันทึก PDF</button>
+  <button type="button" id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑ บนสุด</button>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-label="ภาพขยาย"><img alt=""></div>
+<script>
+  try { var t = localStorage.getItem('mfn.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  // ใส่ชื่อคอลัมน์ให้ทุกช่อง (ใช้ตอนแสดงเป็นการ์ดบนมือถือ)
+  document.querySelectorAll('table.flow').forEach(function (t) {
+    var heads = Array.prototype.map.call(t.rows[0].cells, function (c) { return c.textContent.trim(); });
+    Array.prototype.slice.call(t.rows, 1).forEach(function (r) { Array.prototype.forEach.call(r.cells, function (c, i) { if (heads[i]) c.setAttribute('data-l', heads[i]); }); });
+  });
+  var z = document.getElementById('zoom'), zi = z.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { zi.src = img.src; zi.alt = img.alt; z.classList.add('on'); });
+  });
+  z.addEventListener('click', function () { z.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+</script>
+</body>
+</html>

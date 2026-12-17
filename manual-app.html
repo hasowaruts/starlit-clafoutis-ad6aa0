@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือการติดตั้งแอป</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f4f6; --card: #ffffff; --text: #111827; --muted: #4b5563; --line: #e5e7eb;
+    --brand: #055A81; --brand-soft: #e3f0f6; --mark: #e11d48; --mark-soft: #fde8ee;
+    --warn: #92400e; --warn-soft: #fef3c7; --ok: #166534; --ok-soft: #dcfce7;
+    --mock-bg: #f8fafc; --mock-ink: #111827; --mock-line: #e5e7eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151c22; --card: #1c252d; --text: #d8e0e6; --muted: #8f9ca7; --line: #2c3842;
+      --brand: #74afca; --brand-soft: #1e3441; --mark: #e08c8c; --mark-soft: #392224;
+      --warn: #d9ad66; --warn-soft: #32291b; --ok: #80bf95; --ok-soft: #1a2f21;
+      --mock-bg: #222c35; --mock-ink: #d8e0e6; --mock-line: #2c3842;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151c22; --card: #1c252d; --text: #d8e0e6; --muted: #8f9ca7; --line: #2c3842;
+    --brand: #74afca; --brand-soft: #1e3441; --mark: #e08c8c; --mark-soft: #392224;
+    --warn: #d9ad66; --warn-soft: #32291b; --ok: #80bf95; --ok-soft: #1a2f21;
+    --mock-bg: #222c35; --mock-ink: #d8e0e6; --mock-line: #2c3842;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.75 'IBM Plex Sans Thai', system-ui, sans-serif; }
+  a { color: var(--brand); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+  header.top { background: #055A81; color: #fff; padding: 32px 16px 28px; }
+  header.top .wrap { padding: 0 16px; display: flex; gap: 18px; align-items: center; }
+  header.top img { width: 76px; height: 76px; border-radius: 18px; background: #fff; flex: none; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  header.top h1 { margin: 0 0 4px; font-size: 30px; line-height: 1.3; }
+  header.top p { margin: 0; opacity: .92; }
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 24px 0; }
+  .toc h2 { margin: 0 0 8px; font-size: 20px; }
+  .toc ol { margin: 0; padding-left: 24px; }
+  .toc li { margin: 4px 0; }
+  section.part { margin-top: 48px; }
+  .part-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+  .part-no { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 24px; }
+  .part-head h2 { margin: 0; font-size: 26px; line-height: 1.35; }
+  .who { display: inline-block; font-size: 15px; font-weight: 600; padding: 2px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); margin-bottom: 8px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 22px 0; }
+  .step h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; }
+  .step h3 .n { color: var(--brand); margin-right: 6px; }
+  .step ol, .step ul { padding-left: 26px; margin: 8px 0; }
+  .step li { margin: 6px 0; }
+  .b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e11d48; color: #fff; font-weight: 700; font-size: 15px; line-height: 1; margin-right: 4px; vertical-align: 2px; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  figure { margin: 18px 0 4px; text-align: center; }
+  figure img { width: 100%; max-width: 360px; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.08); cursor: zoom-in; background: #fff; }
+  figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .note { border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 17px; }
+  .note.warn { background: var(--warn-soft); color: var(--warn); }
+  .note.ok { background: var(--ok-soft); color: var(--ok); }
+  .note.info { background: var(--brand-soft); color: var(--text); }
+  .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+  .benefits div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 16px; line-height: 1.6; }
+  .benefits b { display: block; font-size: 17px; margin-bottom: 2px; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+  .pick a { display: block; text-decoration: none; color: var(--text); background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 16px; text-align: center; font-weight: 700; font-size: 18px; }
+  .pick a span { display: block; font-size: 34px; }
+  .pick a small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+  /* ภาพจำลองหน้าจอเบราว์เซอร์ (วาดด้วย HTML) */
+  .mock { max-width: 340px; margin: 16px auto 4px; border: 1px solid var(--mock-line); border-radius: 18px; background: var(--mock-bg); color: var(--mock-ink); overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.08); font-size: 16px; text-align: left; }
+  .mock .bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--mock-line); font-size: 14px; }
+  .mock .url { flex: 1; background: var(--card); border: 1px solid var(--mock-line); border-radius: 999px; padding: 4px 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mock .menu { padding: 6px 0; }
+  .mock .menu div { padding: 9px 16px; display: flex; gap: 10px; align-items: center; }
+  .mock .hl { outline: 3px solid #e11d48; outline-offset: -3px; border-radius: 10px; background: var(--mark-soft); font-weight: 700; }
+  .mock .dialog { margin: 14px; background: var(--card); border-radius: 14px; padding: 14px; border: 1px solid var(--mock-line); }
+  .mock .dialog .row { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .mock .dialog img { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--mock-line); background: #fff; }
+  .mock .btns { display: flex; justify-content: flex-end; gap: 10px; }
+  .mock .btns span { padding: 6px 14px; border-radius: 999px; font-weight: 700; }
+  .mock .btns .go { background: #1a73e8; color: #fff; }
+  .mock .safari { display: flex; justify-content: space-around; align-items: center; padding: 12px 8px; border-top: 1px solid var(--mock-line); font-size: 22px; }
+  .mock .safari .hl { padding: 2px 10px; }
+  .mock.sheet .item { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid var(--mock-line); }
+  .mock.sheet .item:last-child { border-bottom: 0; }
+  .mock .ios-add { display: flex; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--mock-line); font-weight: 600; }
+  .mock .ios-add .add { color: #0a84ff; }
+  .mock .hint { font-size: 13px; color: var(--muted); padding: 0 16px 12px; }
+  .faq h3 { font-size: 19px; margin: 18px 0 2px; }
+  .faq p { margin: 0 0 8px; }
+  .tools { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+  .tools button { font: inherit; font-size: 15px; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; overflow: auto; z-index: 10; cursor: zoom-out; padding: 16px; }
+  .zoom.on { display: block; }
+  .zoom img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    header.top h1 { font-size: 24px; }
+    header.top img { width: 60px; height: 60px; }
+    .step { padding: 16px; }
+    .part-head h2 { font-size: 22px; }
+  }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --text: #000; --muted: #333; }
+    body { font-size: 14pt; }
+    .tools, .zoom { display: none !important; }
+    .step { break-inside: avoid; border-color: #999; }
+    figure img { max-width: 70mm; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="icons/icon-192.png" alt="ไอคอนแอป iNEO Alfredo">
+    <div><h1>คู่มือการติดตั้งแอป iNEO</h1>
+      <p>ติดตั้งระบบ iNEOเป็นแอปบนมือถือ — ฟรี ไม่ต้องดาวน์โหลดจาก Play Store / App Store · ทำครั้งเดียว ใช้เวลาไม่ถึง 1 นาที</p></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="benefits">
+    <div><b>📲 มีไอคอนบนหน้าจอ</b>แตะไอคอน Alfredo เปิดระบบได้ทันที ไม่ต้องพิมพ์ลิงก์</div>
+    <div><b>🖥 เปิดเต็มจอ</b>ไม่มีแถบเบราว์เซอร์ ใช้งานเหมือนแอปทั่วไป</div>
+    <div><b>🔄 อัปเดตอัตโนมัติ</b>ระบบปรับปรุงเมื่อไร แอปได้ของใหม่ทันที ไม่ต้องติดตั้งใหม่</div>
+  </div>
+
+  <h2 style="font-size:20px;margin:24px 0 4px">เลือกมือถือของคุณ</h2>
+  <div class="pick">
+    <a href="#android"><span>🤖</span>Android<small>Samsung, OPPO, vivo, Xiaomi ฯลฯ · ใช้ Chrome</small></a>
+    <a href="#iphone"><span>🍎</span>iPhone / iPad<small>ใช้ Safari</small></a>
+  </div>
+
+  <nav class="toc" aria-label="สารบัญ">
+    <h2>สารบัญ</h2>
+    <ol>
+      <li><a href="#android">ติดตั้งบน Android (Chrome)</a></li>
+      <li><a href="#iphone">ติดตั้งบน iPhone / iPad (Safari)</a></li>
+      <li><a href="#pc">ติดตั้งบนคอมพิวเตอร์ (Chrome / Edge)</a></li>
+      <li><a href="#use">หลังติดตั้ง: เปิดใช้งาน และการอัปเดต</a></li>
+      <li><a href="#faq">คำถามที่พบบ่อย</a></li>
+    </ol>
+  </nav>
+
+  <div class="note info"><b>อ่านรูปให้เข้าใจง่าย:</b> ทุกภาพมี <b>กรอบสีแดง</b> บอกจุดที่ต้องแตะ และมี <span class="b">1</span> <span class="b">2</span> <span class="b">3</span> บอกลำดับ · <b>แตะที่รูป</b> เพื่อดูขยาย · ภาพจากระบบเป็นข้อมูลตัวอย่าง</div>
+
+  <!-- ===================== Android ===================== -->
+  <section class="part" id="android">
+    <div class="part-head"><div class="part-no">1</div><h2>ติดตั้งบน Android (Chrome)</h2></div>
+    <span class="who">มือถือ Android ทุกยี่ห้อ</span>
+
+    <div class="step">
+      <h3><span class="n">1.1</span>เปิดระบบด้วย Chrome แล้วเข้าสู่ระบบ</h3>
+      <p>เปิดแอป <b>Chrome</b> → พิมพ์ลิงก์ระบบ iNEO (หรือสแกน QR ที่เครื่องจักร) → เข้าสู่ระบบด้วย User ID ของคุณ</p>
+      <div class="note warn">ถ้าเปิดลิงก์จาก <b>LINE</b> ให้แตะ <b>⋮</b> มุมขวาบน → <b>“เปิดในเบราว์เซอร์”</b> ก่อน (ติดตั้งจากหน้าต่างของ LINE ไม่ได้)</div>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">1.2</span>เปิดเมนู “ติดตั้งแอปบนมือถือ”</h3>
+      <p><span class="b">1</span> แตะ<b>รูปโปรไฟล์ (ตัวย่อชื่อ)</b> มุมขวาบน → <span class="b">2</span> แตะ <b>“📲 ติดตั้งแอปบนมือถือ”</b></p>
+      <figure><img src="manual-app/01-menu.jpg" alt="เมนูรูปโปรไฟล์ มีปุ่มติดตั้งแอปบนมือถือ" loading="lazy"><figcaption>เมนูรูปโปรไฟล์ → ติดตั้งแอปบนมือถือ</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">1.3</span>แตะ “ติดตั้งเลย” แล้วยืนยัน</h3>
+      <p><span class="b">3</span> แตะปุ่ม <b>“📲 ติดตั้งเลย”</b> → Chrome จะถามยืนยัน แตะ <b>“ติดตั้ง”</b></p>
+      <figure><img src="manual-app/02-android.jpg" alt="หน้าต่างติดตั้งแอป มีปุ่มติดตั้งเลย" loading="lazy"><figcaption>หน้าต่างติดตั้งแอปในระบบ</figcaption></figure>
+      <div class="mock" aria-label="ภาพจำลองหน้าต่างยืนยันของ Chrome">
+        <div class="dialog"><div class="row"><img src="icons/icon-192.png" alt=""><div><b>ติดตั้งแอปไหม</b><br><span style="font-size:14px;color:var(--muted)">iNEO · starlit-clafoutis-ad6aa0.netlify.app</span></div></div>
+          <div class="btns"><span>ยกเลิก</span><span class="go hl" style="outline-offset:2px">ติดตั้ง</span></div></div>
+      </div>
+      <p style="text-align:center;font-size:15px;color:var(--muted)">ภาพจำลองหน้าต่างยืนยันของ Chrome (หน้าตาจริงอาจต่างเล็กน้อยตามรุ่นมือถือ)</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">1.4</span>ถ้าไม่เห็นปุ่ม “ติดตั้งเลย” — ติดตั้งจากเมนูของ Chrome</h3>
+      <p>แตะ <b>⋮</b> มุมขวาบนของ Chrome → แตะ <b>“ติดตั้งแอป”</b> หรือ <b>“เพิ่มลงในหน้าจอหลัก”</b> → <b>“ติดตั้ง”</b></p>
+      <div class="mock" aria-label="ภาพจำลองเมนูของ Chrome">
+        <div class="bar"><span>🔒</span><span class="url">starlit-clafoutis-ad6aa0.netlify.app</span><b class="hl" style="padding:0 8px">⋮</b></div>
+        <div class="menu"><div>➕ แท็บใหม่</div><div>🕘 ประวัติการเข้าชม</div><div>⬇ ดาวน์โหลด</div><div>🔖 บุ๊กมาร์ก</div>
+          <div class="hl">📲 ติดตั้งแอป</div><div>⚙ การตั้งค่า</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== iPhone ===================== -->
+  <section class="part" id="iphone">
+    <div class="part-head"><div class="part-no">2</div><h2>ติดตั้งบน iPhone / iPad (Safari)</h2></div>
+    <span class="who">iPhone และ iPad · ต้องใช้ Safari</span>
+
+    <div class="step">
+      <h3><span class="n">2.1</span>เปิดระบบด้วย Safari แล้วเข้าสู่ระบบ</h3>
+      <p>เปิดแอป <b>Safari</b> (เข็มทิศสีฟ้า) → เปิดลิงก์ระบบ iNEO → เข้าสู่ระบบ</p>
+      <div class="note warn">ถ้าเปิดจาก <b>LINE</b> ให้แตะปุ่ม <b>แชร์/เมนู</b> → <b>“เปิดใน Safari”</b> ก่อน · บน iPhone ติดตั้งได้จาก <b>Safari</b> เท่านั้น</div>
+      <p>ในระบบ แตะรูปโปรไฟล์ → <b>“📲 ติดตั้งแอปบนมือถือ”</b> จะแสดงขั้นตอนสำหรับ iPhone ให้ดูได้ตลอด</p>
+      <figure><img src="manual-app/03-iphone.jpg" alt="หน้าต่างติดตั้งแอปบน iPhone แสดงขั้นตอน" loading="lazy"><figcaption>ขั้นตอนสำหรับ iPhone ในระบบ</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">2.2</span>แตะปุ่ม “แชร์”</h3>
+      <p>แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ที่แถบด้านล่างของ Safari (บน iPad อยู่มุมขวาบน)</p>
+      <div class="mock" aria-label="ภาพจำลองแถบล่างของ Safari">
+        <div class="bar" style="justify-content:center"><span class="url" style="flex:none;width:80%;text-align:center">starlit-clafoutis-ad6aa0.netlify.app</span></div>
+        <div class="safari"><span>‹</span><span>›</span><span class="hl" title="แชร์">⬆︎</span><span>📖</span><span>⧉</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">2.3</span>แตะ “เพิ่มไปยังหน้าจอโฮม”</h3>
+      <p>เลื่อนรายการลงเล็กน้อย → แตะ <b>“เพิ่มไปยังหน้าจอโฮม”</b> (Add to Home Screen)</p>
+      <div class="mock sheet" aria-label="ภาพจำลองเมนูแชร์ของ Safari">
+        <div class="item"><span>คัดลอก</span><span>⧉</span></div>
+        <div class="item"><span>เพิ่มไปยังรายการอ่าน</span><span>👓</span></div>
+        <div class="item"><span>เพิ่มบุ๊กมาร์ก</span><span>📖</span></div>
+        <div class="item hl"><span>เพิ่มไปยังหน้าจอโฮม</span><span>⊞</span></div>
+        <div class="item"><span>พิมพ์</span><span>🖨</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">2.4</span>แตะ “เพิ่ม”</h3>
+      <p>ชื่อแอปจะขึ้นว่า <b>“iNEO”</b> (แก้ได้) → แตะ <b>“เพิ่ม”</b> มุมขวาบน</p>
+      <div class="mock" aria-label="ภาพจำลองหน้าเพิ่มไปยังหน้าจอโฮม">
+        <div class="ios-add"><span style="color:#0a84ff">ยกเลิก</span><span>เพิ่มไปยังหน้าจอโฮม</span><span class="add hl" style="padding:0 8px">เพิ่ม</span></div>
+        <div class="dialog" style="margin:14px"><div class="row" style="margin:0"><img src="icons/icon-192.png" alt=""><div><b>iNEO</b><br><span style="font-size:13px;color:var(--muted)">starlit-clafoutis-ad6aa0.netlify.app</span></div></div></div>
+        <div class="hint">ไอคอนและชื่อนี้จะไปอยู่บนหน้าจอโฮม</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== คอมพิวเตอร์ ===================== -->
+  <section class="part" id="pc">
+    <div class="part-head"><div class="part-no">3</div><h2>ติดตั้งบนคอมพิวเตอร์ (Chrome / Edge)</h2></div>
+    <span class="who">ไม่บังคับ · เหมาะกับเครื่องที่เปิดรับแจ้งเตือนในห้องซ่อมบำรุง</span>
+    <div class="step">
+      <h3><span class="n">3.1</span>ติดตั้งจากแถบที่อยู่เว็บ</h3>
+      <p>เปิดระบบด้วย Chrome หรือ Edge → คลิกไอคอน <b>ติดตั้ง</b> (จอมีลูกศรลง ⊕) ท้ายช่องที่อยู่เว็บ → <b>“ติดตั้ง”</b> · หรือใช้เมนูรูปโปรไฟล์ → <b>“📲 ติดตั้งแอปบนมือถือ”</b> → <b>“ติดตั้งเลย”</b></p>
+      <div class="note ok">ติดตั้งแล้วเปิดเป็นหน้าต่างแยก ปักหมุดไว้ที่แถบงาน (Taskbar) ได้ — เปิดค้างไว้เพื่อรับแถบแจ้งเตือนและเสียงเมื่อมีแจ้งซ่อมด่วน (QR)</div>
+    </div>
+  </section>
+
+  <!-- ===================== หลังติดตั้ง ===================== -->
+  <section class="part" id="use">
+    <div class="part-head"><div class="part-no">4</div><h2>หลังติดตั้ง: เปิดใช้งาน และการอัปเดต</h2></div>
+    <span class="who">ทุกคน</span>
+    <div class="step">
+      <h3><span class="n">4.1</span>เปิดจากไอคอน Alfredo</h3>
+      <p>ไอคอน <b>“iNEO”</b> จะอยู่บนหน้าจอโฮม (Android อาจอยู่ในหน้ารวมแอป ลากมาวางหน้าแรกได้) → แตะเพื่อเปิด และเข้าสู่ระบบครั้งแรก</p>
+      <figure><img src="manual-app/04-homescreen.png" alt="ตัวอย่างหน้าจอโฮมที่มีไอคอน iNEO Alfredo" loading="lazy"><figcaption>ตัวอย่างไอคอนบนหน้าจอโฮม</figcaption></figure>
+      <div class="note info"><b>Android:</b> กดค้างที่ไอคอน จะมีทางลัด <b>แจ้งซ่อมใหม่ · ใบแจ้งซ่อม · แผน PM</b></div>
+    </div>
+    <div class="step">
+      <h3><span class="n">4.2</span>การอัปเดต</h3>
+      <ul>
+        <li>ระบบอัปเดตเอง<b>อัตโนมัติ</b> ทุกครั้งที่มีการปรับปรุง — ไม่ต้องลบแล้วติดตั้งใหม่</li>
+        <li>ถ้ายังเห็นหน้าจอเก่า ให้<b>ปิดแอปแล้วเปิดใหม่</b> 1 ครั้ง</li>
+        <li>ถ้าไม่มีอินเทอร์เน็ต แอปจะแสดงหน้า <b>“ไม่มีการเชื่อมต่ออินเทอร์เน็ต”</b> พร้อมปุ่ม “ลองใหม่”</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="part faq" id="faq">
+    <div class="part-head"><div class="part-no">?</div><h2>คำถามที่พบบ่อย</h2></div>
+    <div class="step">
+      <h3>ไม่เห็นปุ่ม “ติดตั้งเลย”</h3>
+      <p>อาจเปิดจาก LINE / Facebook หรือเบราว์เซอร์อื่น — เปิดใหม่ด้วย <b>Chrome</b> (Android) หรือ <b>Safari</b> (iPhone) · ถ้ายังไม่เห็น ใช้วิธีจากเมนู ⋮ ของ Chrome (ข้อ 1.4) · ถ้าติดตั้งไว้แล้ว ปุ่มนี้จะไม่แสดง</p>
+      <h3>ต้องเสียเงิน หรือเปลืองพื้นที่มือถือไหม</h3>
+      <p><b>ฟรี</b> และใช้พื้นที่น้อยมาก (ไม่กี่ MB) เพราะข้อมูลอยู่บนเซิร์ฟเวอร์ของบริษัท</p>
+      <h3>สแกน QR แจ้งซ่อมด่วนที่เครื่องจักร ต้องใช้แอปไหม</h3>
+      <p>ไม่ต้อง — สแกนด้วย<b>กล้องมือถือ</b>ได้ทันที ระบบจะเปิดในเบราว์เซอร์ (ใช้บัญชีเดียวกัน)</p>
+      <h3>ลบแอปอย่างไร</h3>
+      <p><b>Android:</b> กดค้างที่ไอคอน → “ถอนการติดตั้ง” / “ลบ” · <b>iPhone:</b> กดค้างที่ไอคอน → “ลบแอป” · ข้อมูลในระบบไม่หาย</p>
+      <h3>ใช้บัญชีเดิมได้ไหม</h3>
+      <p>ได้ — ใช้ User ID และรหัสผ่านเดิม ถ้าลืมรหัสผ่าน ดู <a href="manual.html#p7">คู่มือหลัก ส่วนที่ 7</a></p>
+    </div>
+  </section>
+
+  <p style="margin-top:48px;color:var(--muted);font-size:15px;text-align:center">
+    มีปัญหาการใช้งาน ติดต่อผู้ดูแลระบบ · <a href="manual.html">คู่มือการใช้งานหลัก</a> · <a href="./">กลับไปหน้าระบบ</a>
+  </p>
+</main>
+
+<div class="tools">
+  <button type="button" onclick="window.print()">🖨 พิมพ์ / บันทึก PDF</button>
+  <button type="button" onclick="scrollTo({top:0,behavior:'smooth'})">↑ บนสุด</button>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-label="ภาพขยาย"><img alt=""></div>
+<script>
+  try { var t = localStorage.getItem('mfn.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  var z = document.getElementById('zoom'), zi = z.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { zi.src = img.src; zi.alt = img.alt; z.classList.add('on'); });
+  });
+  z.addEventListener('click', function () { z.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+</script>
+</body>
+</html>

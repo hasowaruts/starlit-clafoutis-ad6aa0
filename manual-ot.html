@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือการลงโอที</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f4f6; --card: #ffffff; --text: #111827; --muted: #4b5563; --line: #e5e7eb;
+    --brand: #055A81; --brand-soft: #e3f0f6; --mark: #e11d48; --mark-soft: #fde8ee;
+    --warn: #92400e; --warn-soft: #fef3c7; --ok: #166534; --ok-soft: #dcfce7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+      --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+      --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+    --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+    --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.75 'IBM Plex Sans Thai', system-ui, sans-serif; }
+  a { color: var(--brand); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+  header.top { background: var(--brand); color: #fff; padding: 36px 16px 30px; }
+  header.top .wrap { padding: 0 16px; }
+  header.top h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.3; }
+  header.top p { margin: 0; opacity: .92; }
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 24px 0; }
+  .toc h2 { margin: 0 0 8px; font-size: 20px; }
+  .toc ol { margin: 0; padding-left: 24px; }
+  .toc li { margin: 4px 0; }
+  section.part { margin-top: 48px; }
+  .part-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+  .part-no { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: 24px; }
+  .part-head h2 { margin: 0; font-size: 26px; line-height: 1.35; }
+  .who { display: inline-block; font-size: 15px; font-weight: 600; padding: 2px 12px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand); margin-bottom: 8px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 22px 0; }
+  .step h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; }
+  .step h3 .n { color: var(--brand); margin-right: 6px; }
+  .step ol, .step ul { padding-left: 26px; margin: 8px 0; }
+  .step li { margin: 6px 0; }
+  .b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: #e11d48; color: #fff; font-weight: 700; font-size: 15px; line-height: 1; margin-right: 4px;
+    vertical-align: 2px; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  figure { margin: 18px 0 4px; text-align: center; }
+  figure img { width: 100%; max-width: 540px; height: auto; border-radius: 14px; border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(0,0,0,.08); cursor: zoom-in; background: #fff; }
+  figure.wide img { max-width: 620px; }
+  figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .note { border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 17px; }
+  .note.warn { background: var(--warn-soft); color: var(--warn); }
+  .note.ok { background: var(--ok-soft); color: var(--ok); }
+  .note.info { background: var(--brand-soft); color: var(--text); }
+  .note b { font-weight: 700; }
+  code, .kbd { font-family: ui-monospace, Consolas, monospace; background: var(--brand-soft); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  table.flow { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 17px; }
+  table.flow th, table.flow td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.flow th { background: var(--brand-soft); }
+  .tools { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+  .tools button { font: inherit; font-size: 15px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; overflow: auto; z-index: 10; cursor: zoom-out; padding: 16px; }
+  .zoom.on { display: block; }
+  .zoom img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    header.top h1 { font-size: 26px; }
+    .step { padding: 16px; }
+    .part-head h2 { font-size: 22px; }
+  }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --text: #000; --muted: #333; }
+    body { font-size: 14pt; }
+    header.top { background: none; color: #000; border-bottom: 3px solid #000; padding: 0 0 12px; }
+    .tools, .zoom { display: none !important; }
+    .step { break-inside: avoid; border-color: #999; }
+    section.part { break-before: page; }
+    section.part:first-of-type { break-before: auto; }
+    figure img { max-width: 92mm; box-shadow: none; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>คู่มือการลงโอที (Overtime)</h1>
+    <p>ลงโอทีล่วงหน้า → อนุมัติ 3 ขั้น → ยืนยันการมาทำ → ดูสรุปใน Dashboard แบบทีละขั้นตอน</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note info">
+    <b>อ่านรูปให้เข้าใจง่าย:</b> ทุกภาพมี <b>กรอบสีแดง</b> บอกจุดที่ต้องกดหรือกรอก และมี <span class="b">1</span> <span class="b">2</span> <span class="b">3</span> บอกลำดับการทำ
+    ตรงกับข้อในคำอธิบาย · <b>แตะ/คลิกที่รูป</b> เพื่อดูขยายเต็มจอ<br>
+    ภาพในคู่มือเป็นข้อมูลตัวอย่าง (ชื่อคนเป็นข้อมูลสมมติ) หน้าจอจริงอาจต่างเล็กน้อย
+  </div>
+
+  <nav class="toc" aria-label="สารบัญ">
+    <h2>สารบัญ</h2>
+    <ol>
+      <li><a href="#p1">ภาพรวม: ขั้นตอนการขอโอที และใครทำอะไร</a></li>
+      <li><a href="#p2">ลงโอที (พนักงาน)</a></li>
+      <li><a href="#p3">ติดตามสถานะ / ยกเลิกโอที</a></li>
+      <li><a href="#p4">อนุมัติโอที (หัวหน้างาน / ผู้จัดการแผนก / ผู้จัดการฝ่าย)</a></li>
+      <li><a href="#p5">ยืนยันการมาทำโอที (หัวหน้างาน)</a></li>
+      <li><a href="#p6">Dashboard สรุปโอที</a></li>
+      <li><a href="#p7">สำหรับผู้จัดการฝ่าย: ดูตัวอย่างฟอร์ม</a></li>
+      <li><a href="#p8">คำถามที่พบบ่อย</a></li>
+    </ol>
+  </nav>
+
+  <div class="note info"><b>เมนูโอที:</b> บน<b>คอมพิวเตอร์</b> อยู่<b>แถบด้านซ้าย</b> (ถัดจาก "แผน PM") · บน<b>มือถือ</b> อยู่<b>แถบด้านล่าง</b> — ภาพส่วนใหญ่ในคู่มือนี้ถ่ายจากมือถือ</div>
+
+  <!-- ===================== ส่วนที่ 1 ===================== -->
+  <section class="part" id="p1">
+    <div class="part-head"><div class="part-no">1</div><h2>ภาพรวม: ขั้นตอนการขอโอที</h2></div>
+    <span class="who">สำหรับทุกคน</span>
+    <div class="step">
+      <h3><span class="n">1.1</span>โอที 1 รายการ ผ่าน 5 ขั้นตอน</h3>
+      <table class="flow">
+        <tr><th>ขั้น</th><th>ใครทำ</th><th>ทำอะไร</th></tr>
+        <tr><td>1. ลงโอที</td><td>พนักงานฝ่ายซ่อมบำรุง (ทุกระดับ ยกเว้นผู้จัดการฝ่าย)</td><td>เลือกวัน เวลา หมวดงาน ใส่รายละเอียด → ส่ง <b>ล่วงหน้า</b></td></tr>
+        <tr><td>2. อนุมัติขั้นที่ 1</td><td>หัวหน้างานซ่อมบำรุง</td><td>อนุมัติ หรือไม่อนุมัติ (ต้องใส่เหตุผล)</td></tr>
+        <tr><td>3. อนุมัติขั้นที่ 2</td><td>ผู้จัดการแผนกซ่อมบำรุง</td><td>อนุมัติ หรือไม่อนุมัติ</td></tr>
+        <tr><td>4. อนุมัติขั้นที่ 3</td><td>ผู้จัดการฝ่าย</td><td>อนุมัติ หรือไม่อนุมัติ</td></tr>
+        <tr><td>5. ยืนยันการมาทำ</td><td>หัวหน้างาน (หรือผู้จัดการ)</td><td>หลังวันทำโอที กด <b>"มาทำจริง"</b> (แก้เวลาจริงได้) หรือ <b>"ไม่มาทำ"</b> ภายใน 3 วัน</td></tr>
+      </table>
+      <div class="note ok"><b>ข้ามขั้นอัตโนมัติ:</b> หัวหน้างานลงโอทีเอง → เริ่มที่ขั้นที่ 2 ทันที · ผู้จัดการแผนกลงเอง → ไปขั้นที่ 3 เลย
+        · <b>อนุมัติ/ยืนยันโอทีของตัวเองไม่ได้</b></div>
+      <p>ในหน้าโอทีมีการ์ด <b>"ขั้นตอนการขอโอที"</b> — กดเพื่อเปิดดูขั้นตอนเหล่านี้ได้ทุกเมื่อ</p>
+      <figure><img src="manual-ot/ot-01-guide.png" alt="การ์ดขั้นตอนการขอโอที 5 ขั้น" loading="lazy"><figcaption>การ์ด "ขั้นตอนการขอโอที" ในหน้าโอที</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 2 ===================== -->
+  <section class="part" id="p2">
+    <div class="part-head"><div class="part-no">2</div><h2>ลงโอที</h2></div>
+    <span class="who">ช่าง · วิศวกร · ธุรการ · นักศึกษาฝึกงาน · หัวหน้างาน · ผู้จัดการแผนก</span>
+    <div class="note warn"><b>ลงล่วงหน้า</b> ก่อนวันทำโอที — ลงย้อนหลังได้ไม่เกิน <b>7 วัน</b> และล่วงหน้าได้ไม่เกิน <b>60 วัน</b></div>
+
+    <div class="step">
+      <h3><span class="n">2.1</span>เปิดหน้าโอที แล้วกด "+ ลงโอที"</h3>
+      <ol>
+        <li><span class="b">1</span> กดเมนู <b>"โอที"</b> (มือถือ: แถบด้านล่าง · คอมพิวเตอร์: แถบด้านซ้าย)</li>
+        <li><span class="b">2</span> กดปุ่ม <b>"+ ลงโอที"</b></li>
+      </ol>
+      <div class="note info"><b>กดวันที่ในปฏิทินได้เลย</b> — ฟอร์มจะเปิดพร้อมวันที่นั้นให้<br>
+        · <b>มือถือ:</b> ปฏิทินแบบย่อ มี<b>จุดสี</b>ใต้วันที่ที่มีโอทีอยู่แล้ว — กดวันที่มีจุด ระบบจะเลื่อนลงไปแสดงรายการของวันนั้น (มีปุ่ม <b>"+ ลงวันนี้"</b>) · กดวันที่ว่าง = เปิดฟอร์มลงโอที<br>
+        · <b>คอมพิวเตอร์:</b> เอาเมาส์ชี้ที่วันจะเห็นเครื่องหมาย <b>+</b> แล้วคลิก</div>
+      <figure><img src="manual-ot/ot-02-menu.png" alt="หน้าโอที กรอบแดงที่เมนูโอทีและปุ่มลงโอที" loading="lazy"><figcaption>หน้าโอที (มือถือ)</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">2.2</span>เลือกวันที่ ประเภทวัน และช่วงเวลา</h3>
+      <ol>
+        <li><span class="b">1</span> <b>วันที่ทำโอที</b> — ระบบแสดงชื่อวันภาษาไทยใต้ช่องให้ตรวจ</li>
+        <li><span class="b">2</span> <b>ประเภทวัน</b> — วันทำงานปกติ (OT 1.5 เท่า) · วันหยุด ในเวลางานปกติ (1 เท่า) · วันหยุด นอกเวลางานปกติ (3 เท่า)
+          <br><small>วันอาทิตย์ระบบตั้งเป็น "วันหยุด" ให้อัตโนมัติ — <b>วันหยุดนักขัตฤกษ์ต้องเลือกเอง</b></small></li>
+        <li><span class="b">3</span> <b>ช่วงเวลาที่ใช้บ่อย</b> — กดปุ่มลัด ระบบจะใส่เวลาเริ่ม–เลิกและเวลาพักให้ทันที
+          <br><small>บนมือถือปุ่มเรียงเป็นแถวเดียว — <b>ปัดซ้าย-ขวา</b>เพื่อดูปุ่มทั้งหมด · ปุ่ม "ส่งขออนุมัติโอที" ติดอยู่ด้านล่างจอเสมอ</small></li>
+      </ol>
+      <table class="flow">
+        <tr><th>ปุ่มลัด</th><th>เวลา</th><th>พัก</th><th>รวม</th></tr>
+        <tr><td>หลังเลิกงาน</td><td>17:00–20:00</td><td>–</td><td>3 ชม.</td></tr>
+        <tr><td>ต่อกะ</td><td>17:00–22:00</td><td>30 นาที</td><td>4.5 ชม.</td></tr>
+        <tr><td>วันหยุดครึ่งวัน</td><td>08:00–12:00</td><td>–</td><td>4 ชม.</td></tr>
+        <tr><td>วันหยุดเต็มวัน</td><td>08:00–17:00</td><td>60 นาที</td><td>8 ชม.</td></tr>
+        <tr><td>กะดึก</td><td>20:00–05:00 (ข้ามเที่ยงคืน)</td><td>60 นาที</td><td>8 ชม.</td></tr>
+        <tr><td>กะกลางคืน</td><td>05:00–08:00</td><td>–</td><td>3 ชม.</td></tr>
+        <tr><td>ก่อนเข้างาน</td><td>06:00–08:00</td><td>–</td><td>2 ชม.</td></tr>
+        <tr><td>พักเที่ยง</td><td>12:00–13:00</td><td>–</td><td>1 ชม.</td></tr>
+      </table>
+      <figure><img src="manual-ot/ot-03-form-top.png" alt="ฟอร์มลงโอทีส่วนบน วันที่ ประเภทวัน ช่วงเวลาที่ใช้บ่อย" loading="lazy"><figcaption>ฟอร์มลงโอที (ส่วนบน)</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">2.3</span>ตรวจเวลา เลือกหมวดงาน ใส่รายละเอียด แล้วส่ง</h3>
+      <ol>
+        <li><span class="b">4</span> <b>เวลาเริ่ม / เวลาเลิก / พัก (นาที)</b> — แก้เองได้ ข้ามเที่ยงคืนได้ เช่น 20:00–05:00</li>
+        <li><span class="b">5</span> <b>รวมชั่วโมงโอที</b> — ระบบคำนวณให้ (หักเวลาพักแล้ว) ต้องอยู่ระหว่าง 0.5–16 ชม.</li>
+        <li><span class="b">6</span> <b>หมวดงาน</b> — งานซ่อมแก้ไข · งาน PM · งานสร้าง/ติดตั้งใหม่ · งานปรับปรุง/ดัดแปลง · งานโครงการ · งานสนับสนุนการผลิต · <b>อื่นๆ</b> (ต้องพิมพ์ระบุ)</li>
+        <li><span class="b">7</span> <b>รายละเอียดงานที่จะทำ</b> — เช่น "ซ่อมปั๊มน้ำหล่อเย็นไลน์ 2"</li>
+        <li><span class="b">8</span> กด <b>"ส่งขออนุมัติโอที"</b></li>
+      </ol>
+      <figure><img src="manual-ot/ot-04-form-bottom.png" alt="ฟอร์มลงโอทีส่วนล่าง เวลา ชั่วโมงรวม หมวดงาน รายละเอียด ปุ่มส่ง" loading="lazy"><figcaption>ฟอร์มลงโอที (ส่วนล่าง)</figcaption></figure>
+      <div class="note warn">ลงเวลา<b>ซ้อน</b>กับโอทีเดิมของตัวเองไม่ได้ ระบบจะแจ้ง "ช่วงเวลานี้ซ้อนกับโอทีที่ลงไว้แล้ว"</div>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">2.4</span>ส่งสำเร็จ</h3>
+      <ol>
+        <li><span class="b">1</span> ขึ้นข้อความ <b>"ลงโอที OT-xxxx แล้ว"</b> พร้อมบอกว่ารอใครอนุมัติ</li>
+        <li><span class="b">2</span> รายการขึ้นในปฏิทิน ป้ายสีเหลือง <b>"รอขั้น 1"</b></li>
+      </ol>
+      <figure><img src="manual-ot/ot-05-submitted.png" alt="ข้อความลงโอทีสำเร็จ และรายการในปฏิทิน" loading="lazy"><figcaption>หลังกดส่ง</figcaption></figure>
+      <table class="flow">
+        <tr><th>ป้ายสถานะ</th><th>ความหมาย</th></tr>
+        <tr><td>รอขั้น 1 / 2 / 3</td><td>รอหัวหน้างาน / ผู้จัดการแผนก / ผู้จัดการฝ่าย อนุมัติ</td></tr>
+        <tr><td>อนุมัติแล้ว</td><td>อนุมัติครบ 3 ขั้น — รอวันทำโอที แล้วรอหัวหน้างานยืนยัน</td></tr>
+        <tr><td>มาทำจริง</td><td>หัวหน้างานยืนยันแล้ว (นับชั่วโมงจริง)</td></tr>
+        <tr><td>ไม่มาทำ</td><td>ลงโอทีไว้แต่ไม่มาทำ</td></tr>
+        <tr><td>ไม่อนุมัติ / ยกเลิก</td><td>รายการปิดแล้ว</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 3 ===================== -->
+  <section class="part" id="p3">
+    <div class="part-head"><div class="part-no">3</div><h2>ติดตามสถานะ / ยกเลิกโอที</h2></div>
+    <span class="who">ผู้ลงโอที</span>
+    <div class="step">
+      <h3><span class="n">3.1</span>กดรายการโอทีเพื่อดูว่าอยู่ขั้นไหน</h3>
+      <ol>
+        <li><span class="b">1</span> แถบขั้นตอนด้านบน — ขั้นที่ทำแล้วเป็น <b>✓ สีเขียว</b> พร้อมชื่อผู้อนุมัติและเวลา ขั้นที่รออยู่มีวงสีน้ำเงิน</li>
+        <li><span class="b">2</span> ข้อความบอกว่า <b>รอใคร</b> ดำเนินการ</li>
+        <li><span class="b">3</span> <b>"ยกเลิกโอทีนี้"</b> — กดได้เฉพาะ<b>ก่อนถึงเวลาเริ่มโอที</b></li>
+      </ol>
+      <figure><img src="manual-ot/ot-06-status.png" alt="หน้ารายละเอียดโอที แถบขั้นตอน และปุ่มยกเลิก" loading="lazy"><figcaption>หน้ารายละเอียดโอที</figcaption></figure>
+      <div class="note warn">ถ้าเลยเวลาเริ่มโอทีแล้ว ยกเลิกเองไม่ได้ — ให้แจ้ง<b>หัวหน้างาน</b>บันทึกเป็น "ไม่มาทำ" แทน</div>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 4 ===================== -->
+  <section class="part" id="p4">
+    <div class="part-head"><div class="part-no">4</div><h2>อนุมัติโอที</h2></div>
+    <span class="who">หัวหน้างาน (ขั้น 1) · ผู้จัดการแผนก (ขั้น 2) · ผู้จัดการฝ่าย (ขั้น 3)</span>
+    <div class="step">
+      <h3><span class="n">4.1</span>รู้ได้อย่างไรว่ามีโอทีรออนุมัติ</h3>
+      <ol>
+        <li><span class="b">1</span> หน้าโอทีมีแถบ <b>"x รายการรอคุณดำเนินการ"</b> — กดเพื่อไปที่รายการ</li>
+        <li><span class="b">2</span> เมนู <b>"โอที"</b> มี<b>ตัวเลขสีแดง</b> บอกจำนวนที่รอคุณ (หน้าภาพรวมก็มีการ์ด "โอที" สรุปไว้)</li>
+      </ol>
+      <figure><img src="manual-ot/ot-07-approver-alert.png" alt="แถบรายการรอคุณดำเนินการ และตัวเลขบนเมนูโอที" loading="lazy"><figcaption>การแจ้งเตือนสำหรับผู้อนุมัติ</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4.2</span>อนุมัติจากหน้ารายการ (เร็วที่สุด)</h3>
+      <ol>
+        <li>กดแท็บ <b>"รายการ / อนุมัติ"</b> · <span class="b">1</span> ตัวกรองเลือก <b>"รอฉันดำเนินการ"</b></li>
+        <li><span class="b">2</span> กดปุ่ม <b>"✓ อนุมัติ"</b> ท้ายรายการได้ทันที ไม่ต้องเปิดทีละใบ</li>
+      </ol>
+      <figure><img src="manual-ot/ot-08-approve-list.png" alt="หน้ารายการโอที ตัวกรองรอฉันดำเนินการ และปุ่มอนุมัติ" loading="lazy"><figcaption>อนุมัติจากหน้ารายการ</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4.3</span>อนุมัติ / ไม่อนุมัติ จากหน้ารายละเอียด</h3>
+      <ol>
+        <li>กดที่รายการเพื่อเปิดดูรายละเอียดงาน เวลา และหมวดงาน</li>
+        <li><span class="b">1</span> <b>"✓ อนุมัติ"</b> — ส่งต่อไปขั้นถัดไป</li>
+        <li><span class="b">2</span> <b>"ไม่อนุมัติ"</b> — ต้องพิมพ์<b>เหตุผล</b> (ผู้ลงโอทีจะเห็นเหตุผลในประวัติ)</li>
+      </ol>
+      <figure><img src="manual-ot/ot-09-approve-detail.png" alt="หน้ารายละเอียดโอที ปุ่มอนุมัติและไม่อนุมัติ" loading="lazy"><figcaption>ตัวอย่าง: ผู้จัดการแผนกอนุมัติขั้นที่ 2</figcaption></figure>
+      <div class="note info">แต่ละขั้น<b>อนุมัติได้เฉพาะบทบาทของขั้นนั้น</b> และต้องอนุมัติตามลำดับ 1 → 2 → 3</div>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 5 ===================== -->
+  <section class="part" id="p5">
+    <div class="part-head"><div class="part-no">5</div><h2>ยืนยันการมาทำโอที</h2></div>
+    <span class="who">หัวหน้างาน (หรือผู้จัดการแผนก / ผู้จัดการฝ่าย)</span>
+    <div class="note warn">ยืนยันได้หลัง<b>ถึงเวลาเริ่มโอที</b> และควรทำ<b>ภายใน 3 วัน</b> — ถ้าเกิน รายการจะขึ้นป้ายแดง <b>"เกิน 3 วัน"</b></div>
+    <div class="step">
+      <h3><span class="n">5.1</span>เปิดโอทีที่ "อนุมัติแล้ว" และถึงวันทำแล้ว</h3>
+      <ol>
+        <li>ไปที่แท็บ <b>"รายการ / อนุมัติ"</b> → ตัวกรอง <b>"รอยืนยันการมาทำ"</b> แล้วกดที่รายการ</li>
+        <li><span class="b">1</span> <b>"✓ มาทำจริง"</b> · <span class="b">2</span> <b>"ไม่มาทำ"</b></li>
+      </ol>
+      <figure><img src="manual-ot/ot-10-confirm-buttons.png" alt="ปุ่มมาทำจริงและไม่มาทำ" loading="lazy"><figcaption>ปุ่มยืนยันการมาทำ</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">5.2</span>มาทำจริง — ใส่เวลาที่ทำจริง</h3>
+      <ol>
+        <li><span class="b">1</span> <b>เวลาเริ่มจริง</b> · <span class="b">2</span> <b>เวลาเลิกจริง</b> — ระบบใส่เวลาที่ลงไว้ให้ แก้ได้ถ้าทำเกิน/ขาด</li>
+        <li><span class="b">3</span> <b>ชั่วโมงที่ทำจริง</b> คำนวณให้อัตโนมัติ (ตัวเลขนี้ใช้สรุปใน Dashboard)</li>
+        <li><span class="b">4</span> กด <b>"ยืนยันมาทำจริง"</b></li>
+      </ol>
+      <figure><img src="manual-ot/ot-11-confirm-modal.png" alt="หน้าต่างยืนยันมาทำโอทีจริง ใส่เวลาจริง" loading="lazy"><figcaption>ตัวอย่าง: ลงไว้ 17:00–20:00 แต่ทำจริงถึง 20:30 = 3.5 ชม.</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">5.3</span>ไม่มาทำ — ระบุเหตุผล</h3>
+      <ol>
+        <li><span class="b">1</span> พิมพ์<b>เหตุผล</b> เช่น ลาป่วย ติดธุระ งานเสร็จก่อน (บังคับ)</li>
+        <li><span class="b">2</span> กด <b>"บันทึกไม่มาทำ"</b> — รายการจะไปอยู่ในตาราง <b>"ลงโอทีแต่ไม่มาทำ"</b> ของ Dashboard</li>
+      </ol>
+      <figure><img src="manual-ot/ot-12-noshow-modal.png" alt="หน้าต่างบันทึกลงโอทีแต่ไม่มาทำ" loading="lazy"><figcaption>บันทึก "ลงโอทีแต่ไม่มาทำ"</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 6 ===================== -->
+  <section class="part" id="p6">
+    <div class="part-head"><div class="part-no">6</div><h2>Dashboard สรุปโอที</h2></div>
+    <span class="who">พนักงานเห็นของตัวเอง · หัวหน้างาน / ผู้จัดการ / ผู้จัดการฝ่าย เห็นทุกคน</span>
+    <div class="step">
+      <h3><span class="n">6.1</span>เลือกเดือน / พนักงาน และดูตัวเลขสรุป</h3>
+      <ol>
+        <li>กดแท็บ <b>"Dashboard"</b> · <span class="b">1</span> เลือก<b>เดือน</b> (หรือทุกเดือน) · <span class="b">2</span> เลือก<b>พนักงาน</b> (หรือทุกคน)</li>
+        <li>การ์ดสรุป: <b>ชั่วโมงที่ทำจริง</b> · <b>ชั่วโมงเทียบเท่า</b> (คูณอัตรา OT) · <b>รออนุมัติ</b> · <b>รอยืนยันการมาทำ</b> · <b>ลงโอทีแต่ไม่มาทำ</b> (จำนวนครั้ง/ชั่วโมง)</li>
+        <li>ปุ่ม <b>"ดาวน์โหลด CSV (Excel)"</b> — ส่งต่อฝ่ายบุคคลได้</li>
+      </ol>
+      <figure class="wide"><img src="manual-ot/ot-13-dash-kpi.png" alt="ตัวกรองเดือนและพนักงาน และการ์ดสรุปโอที" loading="lazy"><figcaption>ตัวกรองและการ์ดสรุป (ภาพจากคอมพิวเตอร์)</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">6.2</span>ชั่วโมงแยกตามหมวดงาน และประเภทวัน</h3>
+      <p>กราฟและตารางบอกว่าโอทีถูกใช้กับงานแบบไหนมากที่สุด หมวด "อื่นๆ" แสดงข้อความที่พนักงานพิมพ์ระบุไว้ด้วย
+        ส่วนตาราง <b>"แยกตามประเภทวัน"</b> สรุปชั่วโมงจริงและชั่วโมงเทียบเท่าตามอัตรา ×1.5 / ×1 / ×3 (ไม่คำนวณเป็นเงิน)</p>
+      <figure class="wide"><img src="manual-ot/ot-14-dash-category.png" alt="กราฟชั่วโมงแยกตามหมวดงาน และตารางแยกตามประเภทวัน" loading="lazy"><figcaption>แยกตามหมวดงาน / ประเภทวัน</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">6.3</span>สรุปรายบุคคล</h3>
+      <p>ต่อคน: ลงโอทีกี่ครั้ง · มาทำจริงกี่ครั้ง/กี่ชั่วโมง · <b>ไม่มาทำกี่ครั้ง/กี่ชั่วโมง</b> (ตัวแดง) · <b>อัตรามาทำ (%)</b> · รายการที่ยังค้างอยู่</p>
+      <figure class="wide"><img src="manual-ot/ot-15-dash-people.png" alt="ตารางสรุปรายบุคคล" loading="lazy"><figcaption>สรุปรายบุคคล</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">6.4</span>ลงโอทีแต่ไม่มาทำ</h3>
+      <p>รวมจำนวนครั้งและชั่วโมงที่ลงไว้แต่ไม่มาทำ พร้อมวันที่ พนักงาน งานที่ลงไว้ <b>เหตุผล</b> และผู้บันทึก — ใต้ตารางนี้มี
+        <b>"รายละเอียดงานที่ทำ (มาทำจริง)"</b> ทุกรายการ</p>
+      <figure class="wide"><img src="manual-ot/ot-16-dash-noshow.png" alt="ตารางลงโอทีแต่ไม่มาทำ" loading="lazy"><figcaption>ตาราง "ลงโอทีแต่ไม่มาทำ"</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 7 ===================== -->
+  <section class="part" id="p7">
+    <div class="part-head"><div class="part-no">7</div><h2>สำหรับผู้จัดการฝ่าย</h2></div>
+    <span class="who">ผู้จัดการฝ่าย (Administrator)</span>
+    <div class="step">
+      <h3><span class="n">7.1</span>ดูขั้นตอนและตัวอย่างฟอร์มได้ แต่ส่งขอโอทีไม่ได้</h3>
+      <ol>
+        <li><span class="b">1</span> การ์ดขั้นตอนเปิดไว้ให้ และไฮไลต์ <b>"อนุมัติขั้นที่ 3 · ผู้จัดการฝ่าย (คุณ)"</b> — หน้าที่ของคุณ</li>
+        <li><span class="b">2</span> ปุ่ม <b>"👁 ดูตัวอย่างฟอร์มลงโอที"</b> (หรือกดวันในปฏิทิน) เพื่อดูฟอร์มเดียวกับที่พนักงานใช้</li>
+      </ol>
+      <figure><img src="manual-ot/ot-17-admin-guide.png" alt="หน้าโอทีของผู้จัดการฝ่าย การ์ดขั้นตอนและปุ่มดูตัวอย่างฟอร์ม" loading="lazy"><figcaption>หน้าโอทีของผู้จัดการฝ่าย</figcaption></figure>
+      <ol>
+        <li><span class="b">1</span> ฟอร์มมีป้าย <b>"ดูตัวอย่าง"</b> และข้อความแจ้ง — ลองเลือกวัน เวลา กรอกข้อมูลได้</li>
+        <li><span class="b">2</span> ปุ่มส่ง<b>กดไม่ได้</b> (ผู้จัดการฝ่ายไม่ลงโอที)</li>
+      </ol>
+      <figure><img src="manual-ot/ot-18-admin-preview.png" alt="ฟอร์มลงโอทีโหมดดูตัวอย่าง ปุ่มส่งกดไม่ได้" loading="lazy"><figcaption>ฟอร์มโหมดดูตัวอย่าง</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 8 ===================== -->
+  <section class="part" id="p8">
+    <div class="part-head"><div class="part-no">8</div><h2>คำถามที่พบบ่อย</h2></div>
+    <div class="step">
+      <h3>ไม่เห็นปุ่ม "+ ลงโอที"</h3>
+      <p>ตรวจว่าเข้าระบบด้วยบัญชีพนักงานฝ่ายซ่อมบำรุงของตัวเอง — บัญชี<b>ผู้จัดการฝ่าย</b>ดูได้เฉพาะตัวอย่างฟอร์ม ส่วนบัญชี<b>ผู้แจ้งซ่อมจากแผนกอื่น</b>ไม่มีเมนูโอที</p>
+      <h3>ลงเวลาผิด / เปลี่ยนแผน ต้องทำอย่างไร</h3>
+      <p>ถ้ายังไม่ถึงเวลาเริ่ม ให้กด <b>"ยกเลิกโอทีนี้"</b> แล้วลงใหม่ · ถ้าทำเกิน/ขาดจากที่ลงไว้ ให้หัวหน้างานแก้<b>เวลาจริง</b>ตอนกด "มาทำจริง"</p>
+      <h3>โอทีข้ามเที่ยงคืนลงอย่างไร</h3>
+      <p>เลือกวันที่<b>เริ่ม</b>ทำ แล้วใส่เวลาเลิกที่น้อยกว่าเวลาเริ่ม เช่น 20:00–05:00 ระบบเข้าใจว่าเลิกวันถัดไป (มีข้อความบอก "ข้ามเที่ยงคืน")</p>
+      <h3>โอทีถูก "ไม่อนุมัติ" ดูเหตุผลที่ไหน</h3>
+      <p>เปิดรายการนั้น เหตุผลแสดงใต้แถบขั้นตอน และในกล่อง <b>"ประวัติ"</b></p>
+    </div>
+  </section>
+
+  <p style="margin-top:48px;color:var(--muted);font-size:15px;text-align:center">
+    มีปัญหาการใช้งาน ติดต่อผู้ดูแลระบบ · <a href="manual.html">คู่มือการใช้งานหลัก</a> · <a href="./">กลับไปหน้าระบบ</a>
+  </p>
+</main>
+
+<div class="tools">
+  <button type="button" onclick="window.print()">🖨 พิมพ์ / บันทึก PDF</button>
+  <button type="button" id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑ บนสุด</button>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-label="ภาพขยาย"><img alt=""></div>
+<script>
+  try { var t = localStorage.getItem('mfn.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  var z = document.getElementById('zoom'), zi = z.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { zi.src = img.src; zi.alt = img.alt; z.classList.add('on'); });
+  });
+  z.addEventListener('click', function () { z.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+</script>
+</body>
+</html>

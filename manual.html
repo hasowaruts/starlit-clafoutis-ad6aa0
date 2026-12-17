@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือระบบ iNEO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f4f6; --card: #ffffff; --text: #111827; --muted: #4b5563; --line: #e5e7eb;
+    --brand: #055A81; --brand-soft: #e3f0f6; --mark: #e11d48; --mark-soft: #fde8ee;
+    --warn: #92400e; --warn-soft: #fef3c7; --ok: #166534; --ok-soft: #dcfce7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+      --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+      --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+    --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+    --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.75 'IBM Plex Sans Thai', system-ui, sans-serif; }
+  a { color: var(--brand); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+  header.top { background: var(--brand); color: #fff; padding: 36px 16px 30px; }
+  header.top .wrap { padding: 0 16px; }
+  header.top h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.3; }
+  header.top p { margin: 0; opacity: .92; }
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 24px 0; }
+  .toc h2 { margin: 0 0 8px; font-size: 20px; }
+  .toc ol { margin: 0; padding-left: 24px; }
+  .toc li { margin: 4px 0; }
+  section.part { margin-top: 48px; }
+  .part-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+  .part-no { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: 24px; }
+  .part-head h2 { margin: 0; font-size: 26px; line-height: 1.35; }
+  .who { display: inline-block; font-size: 15px; font-weight: 600; padding: 2px 12px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand); margin-bottom: 8px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 22px 0; }
+  .step h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; }
+  .step h3 .n { color: var(--brand); margin-right: 6px; }
+  .step ol, .step ul { padding-left: 26px; margin: 8px 0; }
+  .step li { margin: 6px 0; }
+  .b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: #e11d48; color: #fff; font-weight: 700; font-size: 15px; line-height: 1; margin-right: 4px;
+    vertical-align: 2px; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  figure { margin: 18px 0 4px; text-align: center; }
+  figure img { width: 100%; max-width: 540px; height: auto; border-radius: 14px; border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(0,0,0,.08); cursor: zoom-in; background: #fff; }
+  figure.wide img { max-width: 620px; }
+  figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .note { border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 17px; }
+  .note.warn { background: var(--warn-soft); color: var(--warn); }
+  .note.ok { background: var(--ok-soft); color: var(--ok); }
+  .note.info { background: var(--brand-soft); color: var(--text); }
+  .note b { font-weight: 700; }
+  code, .kbd { font-family: ui-monospace, Consolas, monospace; background: var(--brand-soft); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  table.flow { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 17px; }
+  table.flow th, table.flow td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.flow th { background: var(--brand-soft); }
+  .tools { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+  .tools button { font: inherit; font-size: 15px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; overflow: auto; z-index: 10; cursor: zoom-out; padding: 16px; }
+  .zoom.on { display: block; }
+  .zoom img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    header.top h1 { font-size: 26px; }
+    .step { padding: 16px; }
+    .part-head h2 { font-size: 22px; }
+  }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --text: #000; --muted: #333; }
+    body { font-size: 14pt; }
+    header.top { background: none; color: #000; border-bottom: 3px solid #000; padding: 0 0 12px; }
+    .tools, .zoom { display: none !important; }
+    .step { break-inside: avoid; border-color: #999; }
+    section.part { break-before: page; }
+    section.part:first-of-type { break-before: auto; }
+    figure img { max-width: 92mm; box-shadow: none; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>คู่มือการใช้งานระบบ iNEO</h1>
+    <p>ตั้งแต่ขอสร้าง User ID ด้วยอีเมลบริษัท จนถึงการแจ้งซ่อมและติดตามสถานะ แบบทีละขั้นตอน</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note info">
+    <b>อ่านรูปให้เข้าใจง่าย:</b> ทุกภาพมี <b>กรอบสีแดง</b> บอกจุดที่ต้องกดหรือกรอก และมี <span class="b">1</span> <span class="b">2</span> <span class="b">3</span> บอกลำดับการทำ
+    ตรงกับข้อในคำอธิบาย · <b>แตะ/คลิกที่รูป</b> เพื่อดูขยายเต็มจอ<br>
+    ภาพในคู่มือเป็นข้อมูลตัวอย่าง (ชื่อคน เครื่องจักร เป็นข้อมูลสมมติ) หน้าจอจริงอาจต่างเล็กน้อย
+  </div>
+
+  <nav class="toc" aria-label="สารบัญ">
+    <h2>สารบัญ</h2>
+    <ol>
+      <li><a href="#p1">ขอสร้าง User ID และรหัสผ่าน (ใช้อีเมลบริษัท)</a></li>
+      <li><a href="#p2">ผู้ดูแลระบบอนุมัติคำขอสร้างบัญชี (สำหรับ Admin)</a></li>
+      <li><a href="#p3">เข้าสู่ระบบ และหน้าภาพรวม</a></li>
+      <li><a href="#papp">ติดตั้งแอปบนมือถือ (Android / iPhone)</a></li>
+      <li><a href="#p4">แจ้งซ่อมทีละขั้นตอน</a></li>
+      <li><a href="#p4q">แจ้งซ่อมด่วนด้วย QR Code ที่เครื่องจักร</a></li>
+      <li><a href="#p5">อนุมัติใบแจ้งซ่อม 2 ขั้น (หัวหน้างาน / ผู้จัดการแผนก)</a></li>
+      <li><a href="#p6">ติดตามสถานะและเวลาเครื่องหยุด</a></li>
+      <li><a href="#p7">เปลี่ยนรหัสผ่าน / ลืมรหัสผ่าน</a></li>
+    </ol>
+  </nav>
+
+  <div class="note info"><b>เมนูของระบบ:</b> บน<b>คอมพิวเตอร์</b> เมนูอยู่<b>แถบด้านซ้าย</b> · บน<b>มือถือ</b> เมนูอยู่<b>แถบด้านล่าง</b> (ปุ่มสีเขียวตรงกลาง = แจ้งซ่อม) — ภาพในคู่มือนี้ถ่ายจากมือถือ</div>
+
+  <!-- ===================== ส่วนที่ 1 ===================== -->
+  <section class="part" id="p1">
+    <div class="part-head"><div class="part-no">1</div><h2>ขอสร้าง User ID และรหัสผ่าน</h2></div>
+    <span class="who">สำหรับพนักงานทุกคน · ทำครั้งเดียว</span>
+    <div class="note warn"><b>สำคัญ:</b> ต้องใช้ <b>อีเมลบริษัทอัลเฟรโด เอ็นเตอร์ไพรส์ จำกัด</b> เท่านั้น
+      (ลงท้ายด้วย <code>@alfredo.co.th</code>) ระบบจะไม่รับอีเมลส่วนตัว เช่น Gmail, Hotmail</div>
+
+    <div class="step">
+      <h3><span class="n">1.1</span>เปิดเว็บระบบ iNEO แล้วกดปุ่มขอสร้างบัญชี</h3>
+      <ol>
+        <li>เปิดลิงก์ระบบ iNEOที่ได้รับจากผู้ดูแลระบบ (ใช้ได้ทั้งมือถือและคอมพิวเตอร์)</li>
+        <li><span class="b">1</span> กดปุ่ม <b>“ขอสร้าง User ID และรหัสผ่าน”</b> ใต้ปุ่มเข้าสู่ระบบ</li>
+      </ol>
+      <figure><img src="manual/01-login-register.png" alt="หน้าเข้าสู่ระบบ มีกรอบแดงที่ปุ่มขอสร้าง User ID และรหัสผ่าน" loading="lazy"><figcaption>หน้าเข้าสู่ระบบ</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">1.2</span>กรอกข้อมูลและตั้งรหัสผ่านของคุณเอง</h3>
+      <ol>
+        <li><span class="b">1</span> <b>ชื่อ-นามสกุล</b> — พิมพ์ชื่อจริงของคุณ</li>
+        <li><span class="b">2</span> <b>อีเมล</b> — พิมพ์อีเมลบริษัท เช่น <code>ชื่อ@alfredo.co.th</code></li>
+        <li><span class="b">3</span> <b>แผนก</b> — เลือกแผนกที่คุณสังกัด</li>
+        <li><span class="b">4</span> <b>ตั้งรหัสผ่าน</b> — อย่างน้อย 8 ตัว ต้องมีทั้ง <b>ตัวอักษรภาษาอังกฤษ</b> และ <b>ตัวเลข</b> (เช่น <code>Alfredo2026</code> — ห้ามใช้ตัวอย่างนี้จริง)</li>
+        <li><span class="b">5</span> <b>ยืนยันรหัสผ่าน</b> — พิมพ์รหัสเดิมซ้ำอีกครั้งให้ตรงกัน</li>
+        <li>หมายเหตุถึงผู้ดูแลระบบ — ไม่บังคับ เช่น “พนักงานฝ่ายผลิต กะเช้า”</li>
+        <li><span class="b">6</span> กดปุ่ม <b>“ส่งคำขอ”</b></li>
+      </ol>
+      <figure><img src="manual/02-register-form.png" alt="แบบฟอร์มขอสร้าง User ID พร้อมลำดับ 1 ถึง 6" loading="lazy"><figcaption>แบบฟอร์มขอสร้าง User ID</figcaption></figure>
+      <div class="note info">จำรหัสผ่านที่ตั้งไว้ให้ดี — ผู้ดูแลระบบ <b>มองไม่เห็นรหัสผ่านของคุณ</b></div>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">1.3</span>ถ้าขึ้นข้อความสีแดง — อีเมลไม่ใช่อีเมลบริษัท</h3>
+      <p><span class="b">!</span> หากพิมพ์อีเมลอื่น (เช่น <code>@gmail.com</code>) ระบบจะแจ้งเตือนและไม่ส่งคำขอ ให้แก้เป็นอีเมล <code>@alfredo.co.th</code> แล้วกดส่งใหม่</p>
+      <figure><img src="manual/03-register-error.png" alt="ข้อความแจ้งเตือนเมื่อใช้อีเมลที่ไม่ใช่ของบริษัท" loading="lazy"><figcaption>ตัวอย่างข้อความเตือนเมื่อใช้อีเมลส่วนตัว</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">1.4</span>ส่งคำขอเรียบร้อย — รอผู้ดูแลระบบอนุมัติ</h3>
+      <p>เมื่อเห็นหน้าจอ <b>“ส่งคำขอเรียบร้อย”</b> แปลว่าคำขอถึงผู้ดูแลระบบแล้ว ระหว่างนี้ <b>ยังเข้าสู่ระบบไม่ได้</b> จนกว่าจะได้รับการอนุมัติ</p>
+      <figure><img src="manual/04-register-done.png" alt="หน้าจอส่งคำขอเรียบร้อย" loading="lazy"><figcaption>หน้าจอหลังส่งคำขอสำเร็จ</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 2 ===================== -->
+  <section class="part" id="p2">
+    <div class="part-head"><div class="part-no">2</div><h2>อนุมัติคำขอสร้างบัญชี</h2></div>
+    <span class="who">สำหรับผู้จัดการฝ่าย (Administrator) เท่านั้น</span>
+    <p>พนักงานทั่วไปข้ามส่วนนี้ไปที่ <a href="#p3">ส่วนที่ 3</a> ได้เลย</p>
+
+    <div class="step">
+      <h3><span class="n">2.1</span>สังเกตการแจ้งเตือน แล้วเปิดเมนู “ผู้ใช้งาน”</h3>
+      <ol>
+        <li><span class="b">2</span> เมื่อมีคำขอใหม่ ระบบจะเด้งข้อความแจ้งเตือนที่ด้านบน</li>
+        <li><span class="b">1</span> เมนู <b>“ผู้ใช้งาน”</b> มีตัวเลขสีแดงบอกจำนวนคำขอที่รออนุมัติ — กดเมนูนี้</li>
+      </ol>
+      <figure><img src="manual/05-admin-menu.png" alt="ข้อความแจ้งเตือนคำขอสร้างบัญชี และเมนูผู้ใช้งานพร้อมตัวเลข" loading="lazy"><figcaption>การแจ้งเตือนคำขอที่รออนุมัติ</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">2.2</span>ตรวจสอบและอนุมัติ</h3>
+      <ol>
+        <li><span class="b">1</span> ตรวจชื่อ อีเมล (ต้องเป็น <code>@alfredo.co.th</code>) และแผนกที่ขอ</li>
+        <li><span class="b">2</span> เลือก <b>บทบาท</b> — พนักงานแผนกอื่นเลือก “ผู้แจ้งซ่อม” ส่วนพนักงานฝ่ายซ่อมบำรุงเลือกตามไฟล์ “รายชื่อพนักงานฝ่ายซ่อมบำรุง” (ผู้จัดการแผนก, หัวหน้างานซ่อมบำรุง, ช่างซ่อมบำรุง ฯลฯ)</li>
+        <li><span class="b">3</span> เลือก <b>แผนก</b> ให้ถูกต้อง</li>
+        <li><span class="b">4</span> กด <b>“อนุมัติ”</b> (ถ้าไม่ใช่พนักงานจริง กด “ไม่อนุมัติ”)</li>
+      </ol>
+      <figure><img src="manual/06-admin-approve.png" alt="กล่องคำขอสร้างบัญชีรออนุมัติ พร้อมลำดับ 1 ถึง 4" loading="lazy"><figcaption>กล่อง “คำขอสร้างบัญชีรออนุมัติ”</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">2.3</span>ระบบกำหนด User ID ให้อัตโนมัติ</h3>
+      <p>หลังอนุมัติ ระบบจะแจ้ง User ID ที่สร้างให้ (เช่น <code>PRD001</code>) แจ้งพนักงานว่า <b>เข้าสู่ระบบได้แล้ว</b> ด้วยอีเมลบริษัทและรหัสผ่านที่เขาตั้งไว้เอง</p>
+      <figure class="wide"><img src="manual/07-admin-approved.png" alt="ข้อความยืนยันการอนุมัติและ User ID ที่ได้" loading="lazy"><figcaption>ข้อความยืนยันหลังอนุมัติ</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 3 ===================== -->
+  <section class="part" id="p3">
+    <div class="part-head"><div class="part-no">3</div><h2>เข้าสู่ระบบ และหน้าภาพรวม</h2></div>
+    <span class="who">สำหรับพนักงานทุกคน</span>
+
+    <div class="step">
+      <h3><span class="n">3.1</span>เข้าสู่ระบบด้วยอีเมลบริษัท</h3>
+      <ol>
+        <li><span class="b">1</span> ช่อง <b>“User ID หรืออีเมล”</b> — พิมพ์อีเมลบริษัท (หรือ User ID ที่ได้รับ เช่น <code>PRD001</code>)</li>
+        <li><span class="b">2</span> ช่อง <b>“รหัสผ่าน”</b> — พิมพ์รหัสผ่านที่ตั้งไว้ตอนขอสร้างบัญชี</li>
+        <li><span class="b">3</span> กด <b>“เข้าสู่ระบบ”</b></li>
+      </ol>
+      <figure><img src="manual/08-login-email.png" alt="หน้าเข้าสู่ระบบด้วยอีเมลบริษัท" loading="lazy"><figcaption>เข้าสู่ระบบด้วยอีเมลบริษัท</figcaption></figure>
+      <div class="note info">ถ้าขึ้นว่า “รอผู้ดูแลระบบอนุมัติ” แปลว่าคำขอยังไม่ได้อนุมัติ — ติดต่อผู้ดูแลระบบ</div>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">3.2</span>หน้าภาพรวม (หน้าแรกหลังเข้าสู่ระบบ)</h3>
+      <p>การ์ดตัวเลขแสดงงานของแผนกคุณ (แตะการ์ดเพื่อดูรายการ) ส่วน <span class="b">1</span> ปุ่ม <b>“+ แจ้งซ่อมใหม่”</b> และปุ่มสีเขียว <b>“แจ้งซ่อม”</b> ที่แถบเมนูล่าง ใช้สร้างใบแจ้งซ่อมใหม่ — กดปุ่มไหนก็ได้</p>
+      <figure><img src="manual/09-dashboard.png" alt="หน้าภาพรวม ปุ่มแจ้งซ่อม 2 ตำแหน่ง" loading="lazy"><figcaption>หน้าภาพรวม (มือถือ)</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== ติดตั้งแอปบนมือถือ ===================== -->
+  <section class="part" id="papp">
+    <div class="part-head"><div class="part-no">📲</div><h2>ติดตั้งแอปบนมือถือ</h2></div>
+    <span class="who">สำหรับทุกคน · ฟรี ไม่ต้องดาวน์โหลดจาก Play Store / App Store · ทำครั้งเดียว</span>
+    <p>ติดตั้งแล้วจะมี<b>ไอคอน Alfredo</b> บนหน้าจอ เปิดเต็มจอเหมือนแอป และอัปเดตเองทุกครั้งที่ระบบปรับปรุง</p>
+    <div class="step">
+      <h3><span class="n">A</span>Android (Chrome)</h3>
+      <p><span class="b">1</span> เปิดระบบด้วย <b>Chrome</b> แล้วเข้าสู่ระบบ → แตะรูปโปรไฟล์มุมขวาบน → <b>“📲 ติดตั้งแอปบนมือถือ”</b> → <b>“ติดตั้งเลย”</b></p>
+      <p><span class="b">2</span> หรือแตะเมนู <b>⋮</b> ของ Chrome → <b>“ติดตั้งแอป”</b> / <b>“เพิ่มลงในหน้าจอหลัก”</b></p>
+    </div>
+    <div class="step">
+      <h3><span class="n">B</span>iPhone / iPad (Safari)</h3>
+      <p><span class="b">1</span> เปิดระบบด้วย <b>Safari</b> (ถ้าเปิดจาก LINE ให้กด “เปิดใน Safari” ก่อน)</p>
+      <p><span class="b">2</span> แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น) → <b>“เพิ่มไปยังหน้าจอโฮม”</b> → <b>“เพิ่ม”</b></p>
+    </div>
+    <div class="note info">การสแกน QR แจ้งซ่อมด่วนที่เครื่องจักร ใช้ได้ทั้งแบบติดตั้งแอปและเปิดผ่านเบราว์เซอร์ · ดูขั้นตอนแบบมีภาพประกอบใน <a href="manual-app.html">คู่มือการติดตั้งแอป</a></div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 4 ===================== -->
+  <section class="part" id="p4">
+    <div class="part-head"><div class="part-no">4</div><h2>แจ้งซ่อมทีละขั้นตอน</h2></div>
+    <span class="who">สำหรับผู้แจ้งซ่อม</span>
+
+    <div class="step">
+      <h3><span class="n">4.1</span>ใส่เรื่องที่แจ้ง</h3>
+      <p>หลังกด “แจ้งซ่อม” จะเข้าหน้า <b>แจ้งซ่อมใหม่</b> — หมายเลขในรูปส่วนนี้ (1–14) เรียงตามลำดับช่องในแบบฟอร์ม</p>
+      <p><span class="b">1</span> ช่อง <b>“เรื่องที่แจ้ง”</b> — เขียนสั้นๆ ให้เข้าใจว่าเกิดอะไรขึ้น เช่น “เครื่องผสมแป้งมีเสียงดังผิดปกติ”, “สายพานไม่หมุน”</p>
+      <figure><img src="manual/10-form-title.png" alt="ช่องเรื่องที่แจ้ง" loading="lazy"><figcaption>ช่องเรื่องที่แจ้ง</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4.2</span>เลือกเครื่องจักร — พิมพ์ค้นหาได้</h3>
+      <ol>
+        <li><span class="b">2</span> คลิกช่อง <b>ชื่อเครื่องจักร</b> แล้วพิมพ์บางส่วนของชื่อหรือรหัส เช่น “ผสม” หรือ “001”</li>
+        <li>ระบบจะแสดงรายการที่ใกล้เคียง (ตัวที่ตรงจะถูกเน้นสี) — <b>แตะเลือก</b> เครื่องที่ถูกต้อง</li>
+      </ol>
+      <figure><img src="manual/11-machine-search.png" alt="รายการเครื่องจักรที่ตรงกับคำค้น" loading="lazy"><figcaption>พิมพ์ค้นหาชื่อเครื่องจักร</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4.3</span>ตำแหน่งและโซนเติมให้อัตโนมัติ</h3>
+      <p><span class="b">3</span> เมื่อเลือกเครื่องจักรแล้ว ช่อง <b>ตำแหน่งที่ตั้งของเครื่องจักร</b> และ <b>โซน</b> จะเติมให้เอง ตรวจดูว่าถูกต้อง<br>
+        (เคล็ดลับ: ถ้าไม่แน่ใจชื่อเครื่อง ให้เลือกตำแหน่งหรือโซนก่อน รายชื่อเครื่องจักรจะถูกกรองให้เหลือเฉพาะในพื้นที่นั้น)</p>
+      <figure><img src="manual/12-machine-selected.png" alt="เลือกเครื่องจักรแล้ว ตำแหน่งและโซนถูกเติมอัตโนมัติ" loading="lazy"><figcaption>ตำแหน่งที่ตั้งและโซนเติมอัตโนมัติ</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4.4</span>ถ้าไม่มีในรายการ — เลือก “อื่นๆ โปรดระบุ”</h3>
+      <p><span class="b">!</span> ถ้าพิมพ์แล้วไม่พบเครื่องจักร ให้แตะ <b>“อื่นๆ โปรดระบุ”</b> ระบบจะใช้ชื่อที่คุณพิมพ์ไว้ — ช่องตำแหน่งและโซนก็มีตัวเลือก “อื่นๆ โปรดระบุ” เช่นกัน เลือกแล้วพิมพ์เองในช่องที่เปิดขึ้นมา</p>
+      <figure><img src="manual/13-machine-other.png" alt="ตัวอย่างการเลือก อื่นๆ โปรดระบุ แล้วพิมพ์เอง" loading="lazy"><figcaption>ตัวอย่าง “อื่นๆ โปรดระบุ”</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4.5</span>เลือกประเภทงานและความเร่งด่วน</h3>
+      <ul>
+        <li><span class="b">4</span> <b>ประเภทงาน</b> — เครื่องหยุด / ซ่อมแก้ไข / ขอตรวจสอบ / ปรับปรุง (ถ้าไม่ตรง เลือก “อื่นๆ” แล้วพิมพ์เอง)</li>
+        <li><span class="b">5</span> <b>ความเร่งด่วน</b> — แตะเลือก P1 วิกฤต / P2 สูง / P3 ปานกลาง / P4 ต่ำ ตามผลกระทบจริง (P1 = เครื่องหยุด กระทบการผลิตหรือความปลอดภัย)</li>
+      </ul>
+      <figure><img src="manual/14-type-priority.png" alt="ช่องประเภทงานและความเร่งด่วน" loading="lazy"><figcaption>ประเภทงานและความเร่งด่วน</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4.6</span>บอกสถานะเครื่องจักรตอนนี้ (บังคับตอบ)</h3>
+      <p><span class="b">6</span> เลือก <b>“⛔ เครื่องหยุด (Breakdown)”</b> หรือ <b>“✅ ยังทำงานได้”</b></p>
+      <ul>
+        <li>ถ้าเลือกประเภทงาน “เครื่องหยุด / Breakdown” ระบบจะเลือก “เครื่องหยุด” ให้อัตโนมัติ</li>
+        <li>ช่อง <b>“เครื่องหยุดตั้งแต่”</b> ใส่เวลาปัจจุบันไว้ให้ — ถ้าเครื่องหยุดก่อนหน้านี้ ให้<b>แก้เป็นเวลาที่หยุดจริง</b></li>
+        <li>ระบบใช้เวลานี้นับ <b>เวลาเครื่องหยุด</b> จนกว่าช่างจะบันทึกว่าเครื่องกลับมาเดิน (ดู <a href="#p6">ส่วนที่ 6</a>)</li>
+      </ul>
+      <figure><img src="manual/15-machine-down.png" alt="สถานะเครื่องจักร เลือกเครื่องหยุด และเวลาที่เครื่องหยุด" loading="lazy"><figcaption>สถานะเครื่องจักรและเวลาที่เครื่องหยุด</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4.7</span>อธิบายอาการ</h3>
+      <p><span class="b">7</span> ช่อง <b>“รายละเอียดอาการ”</b> — บอกให้ช่างเข้าใจ เช่น เกิดตอนไหน เสียงหรืออาการเป็นอย่างไร หยุดเครื่องแล้วหรือยัง</p>
+      <figure><img src="manual/16-description.png" alt="ช่องรายละเอียดอาการ" loading="lazy"><figcaption>รายละเอียดอาการ</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4.8</span>เลือกผู้แจ้ง / ผู้ติดต่อ</h3>
+      <ol>
+        <li><span class="b">8</span> <b>กรองตามฝ่าย</b> — เลือกฝ่ายเพื่อให้รายชื่อสั้นลง (ไม่เลือกก็ได้)</li>
+        <li><span class="b">9</span> <b>ชื่อผู้แจ้ง</b> — พิมพ์ชื่อหรือชื่อเล่น แล้วแตะเลือกจากรายการ (ถ้าไม่มีชื่อ แตะ “อื่นๆ โปรดระบุ”)</li>
+      </ol>
+      <figure><img src="manual/17-person-search.png" alt="พิมพ์ค้นหาชื่อผู้แจ้ง" loading="lazy"><figcaption>ค้นหาชื่อผู้แจ้ง</figcaption></figure>
+      <p><span class="b">10</span> เมื่อเลือกชื่อแล้ว <b>เบอร์ติดต่อ</b> (เบอร์ภายใน) จะเติมให้เอง แก้ไขได้ถ้าวันนี้ใช้เบอร์อื่น เพื่อให้ช่างโทรกลับได้</p>
+      <figure><img src="manual/18-person-selected.png" alt="เลือกผู้แจ้งแล้ว เบอร์ภายในเติมอัตโนมัติ" loading="lazy"><figcaption>เลือกผู้แจ้งแล้ว</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4.9</span>แนบรูป แล้วกดส่ง</h3>
+      <ol>
+        <li><span class="b">11</span> <b>รูปภาพประกอบ</b> — แตะกรอบเพื่อถ่ายรูป/เลือกรูปจุดที่เสีย สูงสุด 2 รูป (ไม่บังคับ แต่ช่วยให้ช่างเตรียมอะไหล่ได้ถูก)</li>
+        <li><span class="b">12</span> กดปุ่ม <b>“ส่งใบแจ้งซ่อม”</b></li>
+      </ol>
+      <figure><img src="manual/19-photo-submit.png" alt="แนบรูปและปุ่มส่งใบแจ้งซ่อม" loading="lazy"><figcaption>แนบรูปและส่งใบแจ้งซ่อม</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4.10</span>ได้เลขที่ใบแจ้งซ่อม</h3>
+      <ul>
+        <li><span class="b">13</span> ระบบสร้าง <b>เลขที่ใบแจ้งซ่อม</b> (เช่น <code>REQ-2609-0001</code>) และส่งเข้า D365 ให้อัตโนมัติ — เมื่อขึ้น <b>“✓ ซิงค์แล้ว”</b> แปลว่าเข้า D365 เรียบร้อย <b>จดเลขนี้ไว้</b> ใช้ติดตามงาน</li>
+        <li><span class="b">14</span> แถบ Station แสดงว่าผ่าน “แจ้งซ่อม” แล้ว และ Station ถัดไปคือ <b>อนุมัติขั้นที่ 1</b> รอ <b>หัวหน้างานซ่อมบำรุง</b></li>
+      </ul>
+      <figure><img src="manual/20-submitted.png" alt="หน้าใบแจ้งซ่อมหลังส่งสำเร็จ" loading="lazy"><figcaption>ใบแจ้งซ่อมที่ส่งสำเร็จ</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== แจ้งซ่อมด่วนด้วย QR ===================== -->
+  <section class="part" id="p4q">
+    <div class="part-head"><div class="part-no">🚨</div><h2>แจ้งซ่อมด่วนด้วย QR Code ที่เครื่องจักร</h2></div>
+    <span class="who">สำหรับพนักงานทุกคนในสายการผลิต · ปริ๊น QR: Admin / ผู้จัดการ / หัวหน้างาน</span>
+    <p>เครื่องจักรทุกเครื่องมีป้าย QR “สแกนเพื่อแจ้งซ่อมด่วน” ติดอยู่ — สแกนแล้วระบบรู้ทันทีว่าเป็นเครื่องไหน ไม่ต้องเลือกเครื่องเอง</p>
+
+    <div class="step">
+      <h3><span class="n">Q1</span>สแกนและแจ้ง</h3>
+      <p><span class="b">1</span> เปิด<b>กล้องมือถือ</b> ส่องที่ป้าย QR แล้วแตะลิงก์ที่ขึ้นมา (ถ้ายังไม่ได้เข้าสู่ระบบ ให้เข้าสู่ระบบก่อน ระบบจะพากลับมาหน้าแจ้งซ่อมของเครื่องนั้นเอง)</p>
+      <p><span class="b">2</span> ถ้าเครื่องนี้<b>มีใบแจ้งซ่อมที่ยังเปิดอยู่</b> ระบบจะแสดงให้ดูก่อน — ถ้าเป็นปัญหาเดียวกัน <b>ไม่ต้องแจ้งซ้ำ</b> แตะดูใบเดิมได้เลย · ถ้าเป็นปัญหาใหม่ กด “แจ้งปัญหาใหม่”</p>
+      <p><span class="b">3</span> แตะเลือก<b>อาการ</b> 1 ปุ่ม → เลือก <b>⛔ เครื่องหยุด</b> หรือ <b>✅ ยังเดินได้</b> → <b>ถ่ายรูปก่อนซ่อม 2 รูป</b> → (ใส่รายละเอียดเพิ่มได้ ไม่บังคับ) → กด <b>“🚨 ส่งแจ้งซ่อมด่วน”</b></p>
+      <div class="note info">ระบบตั้งความเร่งด่วนให้อัตโนมัติ: <b>เครื่องหยุด = P1 วิกฤต</b> · ยังเดินได้ = P2 สูง (หัวหน้างานปรับได้) · ถ้าเลือก “เครื่องหยุด” ระบบเริ่มนับเวลาเครื่องหยุดทันที</div>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">Q2</span>หลังส่ง</h3>
+      <p>ใบแจ้งซ่อมมีป้าย <b>“🚨 ด่วน (QR)”</b> และขึ้นบนสุดของรายการรออนุมัติ · หัวหน้างาน ผู้จัดการ ช่าง และ Admin ที่เปิดระบบอยู่จะเห็น<b>แถบแจ้งเตือนสีแดงพร้อมเสียง</b> · ขั้นตอนอนุมัติ 2 ขั้นเหมือนแจ้งซ่อมปกติ</p>
+      <div class="note">เสียงเตือนจะดังได้หลังจากแตะหน้าจอระบบอย่างน้อย 1 ครั้ง (ข้อกำหนดของเบราว์เซอร์) — ควรเปิดระบบค้างไว้บนเครื่องที่ใช้รับแจ้งเตือน</div>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">Q3</span>ปริ๊นป้าย QR (Admin / ผู้จัดการ / หัวหน้างาน)</h3>
+      <p>เมนู <b>ใบแจ้งซ่อม</b> → ปุ่ม <b>“🖨 ปริ๊น QR แจ้งซ่อมด่วน”</b> → กรองตามโซน/ตำแหน่ง หรือค้นหา → ติ๊กเลือกเครื่อง → เลือก 4 / 6 / 8 ดวงต่อแผ่น → <b>ปริ๊น A4</b> แล้วตัดตามเส้นประ ติดที่ตัวเครื่อง (แนะนำให้เคลือบพลาสติก)</p>
+      <div class="note">ต้องปริ๊นจาก<b>เว็บจริง</b>เท่านั้น — QR จะเป็นลิงก์ของเว็บที่เปิดอยู่ตอนปริ๊น</div>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 5 ===================== -->
+  <section class="part" id="p5">
+    <div class="part-head"><div class="part-no">5</div><h2>อนุมัติใบแจ้งซ่อม 2 ขั้น</h2></div>
+    <span class="who">สำหรับหัวหน้างานซ่อมบำรุง และผู้จัดการแผนก</span>
+    <p>ใบแจ้งซ่อมทุกใบต้องผ่านการอนุมัติ 2 ขั้นก่อนสร้างใบสั่งงาน: <b>ขั้นที่ 1 หัวหน้างานซ่อมบำรุง</b> → <b>ขั้นที่ 2 ผู้จัดการแผนก</b> · ผู้แจ้งซ่อมทั่วไปข้ามไป <a href="#p6">ส่วนที่ 6</a> ได้</p>
+
+    <div class="step">
+      <h3><span class="n">5.1</span>ดูงานที่รอคุณ</h3>
+      <p><span class="b">1</span> การ์ด <b>“รอคุณดำเนินการ”</b> บนหน้าภาพรวม บอกจำนวนใบที่รอให้คุณอนุมัติ — แตะการ์ดเพื่อเปิดรายการ แล้วแตะใบที่ต้องการ</p>
+      <figure><img src="manual/21-approver-dashboard.png" alt="การ์ดรอคุณดำเนินการบนหน้าภาพรวมของหัวหน้างาน" loading="lazy"><figcaption>หน้าภาพรวมของหัวหน้างานซ่อมบำรุง</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">5.2</span>ขั้นที่ 1 — หัวหน้างานซ่อมบำรุงอนุมัติ</h3>
+      <p><span class="b">2</span> ในหน้าใบแจ้งซ่อม กล่อง <b>“ดำเนินการ”</b> กด <b>“อนุมัติขั้นที่ 1”</b> → กดยืนยัน (ถ้าไม่ควรซ่อม กด “ไม่อนุมัติ” และใส่เหตุผล)</p>
+      <figure><img src="manual/22-approve-l1.png" alt="ปุ่มอนุมัติขั้นที่ 1" loading="lazy"><figcaption>ปุ่มอนุมัติขั้นที่ 1</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">5.3</span>ขั้นที่ 2 — ผู้จัดการแผนกอนุมัติ</h3>
+      <p><span class="b">3</span> เมื่อหัวหน้างานอนุมัติแล้ว แถบ Station จะบอกว่ารอ <b>ผู้จัดการแผนก</b></p>
+      <figure><img src="manual/23-approve-l2-station.png" alt="แถบ Station รอผู้จัดการแผนกอนุมัติขั้นที่ 2" loading="lazy"><figcaption>รอผู้จัดการแผนกอนุมัติขั้นที่ 2</figcaption></figure>
+      <p><span class="b">4</span> ผู้จัดการแผนกกด <b>“อนุมัติขั้นที่ 2”</b> → กดยืนยัน จากนั้นหัวหน้างานจะสร้างใบสั่งงานใน D365 และมอบหมายช่าง</p>
+      <figure><img src="manual/23b-approve-l2-button.png" alt="ปุ่มอนุมัติขั้นที่ 2" loading="lazy"><figcaption>ปุ่มอนุมัติขั้นที่ 2</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 6 ===================== -->
+  <section class="part" id="p6">
+    <div class="part-head"><div class="part-no">6</div><h2>ติดตามสถานะและเวลาเครื่องหยุด</h2></div>
+    <span class="who">สำหรับผู้แจ้งซ่อม และทุกคนที่เกี่ยวข้อง</span>
+
+    <div class="step">
+      <h3><span class="n">6.1</span>เปิดรายการใบแจ้งซ่อม</h3>
+      <ol>
+        <li><span class="b">1</span> กดเมนู <b>“ใบแจ้งซ่อม”</b></li>
+        <li><span class="b">2</span> แตะใบแจ้งซ่อมที่ต้องการดู — ป้าย <b>“⛔ หยุด …”</b> บอกว่าเครื่องยังหยุดอยู่นานเท่าไร (ค้นหาด้วยเลขที่ เรื่อง หรือชื่อเครื่องจักร และกรองตามสถานะได้)</li>
+      </ol>
+      <figure><img src="manual/24-request-list.png" alt="รายการใบแจ้งซ่อม" loading="lazy"><figcaption>รายการใบแจ้งซ่อม</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">6.2</span>ดูว่างานอยู่ Station ไหน</h3>
+      <p><span class="b">3</span> แถบ Station ด้านบน: <b>วงกลมเขียว ✓</b> = ผ่านแล้ว (มีชื่อผู้ทำและเวลา), <b>วงกลมน้ำเงิน “รอดำเนินการ”</b> = Station ที่รออยู่ พร้อมป้ายบอกผู้รับผิดชอบ (เลื่อนแถบซ้าย-ขวาได้) ส่วนกล่องข้อความด้านล่างสรุปว่ารอใคร</p>
+      <figure class="wide"><img src="manual/25-status-progress.png" alt="แถบ Station สถานะ รอช่างบันทึกซ่อมเสร็จ" loading="lazy"><figcaption>แถบ Station</figcaption></figure>
+      <table class="flow">
+        <tr><th>Station</th><th>ผู้รับผิดชอบ</th><th>ความหมาย</th></tr>
+        <tr><td>1. แจ้งซ่อม</td><td>ผู้แจ้งซ่อม</td><td>ส่งใบแจ้งซ่อมแล้ว รอหัวหน้างานซ่อมบำรุงตรวจ</td></tr>
+        <tr><td>2. อนุมัติขั้นที่ 1</td><td>หัวหน้างานซ่อมบำรุง</td><td>หัวหน้างานอนุมัติแล้ว ส่งต่อให้ผู้จัดการแผนกอนุมัติ</td></tr>
+        <tr><td>3. อนุมัติขั้นที่ 2</td><td>ผู้จัดการแผนก</td><td>ผู้จัดการแผนกอนุมัติให้ซ่อม</td></tr>
+        <tr><td>4. สร้างใบสั่งงาน</td><td>หัวหน้างานซ่อมบำรุง</td><td>สร้าง Work Order ใน D365 แล้ว</td></tr>
+        <tr><td>5. มอบหมายช่างแล้ว</td><td>หัวหน้างานซ่อมบำรุง</td><td>มีช่างรับผิดชอบงานนี้</td></tr>
+        <tr><td>6. กำลังซ่อม</td><td>ช่างซ่อมบำรุง</td><td>ช่างลงมือซ่อม (อาจมี “รออะไหล่” คั่นระหว่างนี้)</td></tr>
+        <tr><td>7. ซ่อมเสร็จ</td><td>ช่างซ่อมบำรุง</td><td>ช่างซ่อมเสร็จ และบันทึกเวลาเครื่องกลับมาเดิน</td></tr>
+        <tr><td>8. ปิดงาน</td><td>หัวหน้างานซ่อมบำรุง</td><td>ตรวจรับงานเรียบร้อย จบงาน (ถ้ายังไม่หาย ผู้แจ้งกด “แจ้งว่ายังไม่หาย” ได้ก่อนปิดงาน)</td></tr>
+      </table>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">6.3</span>ดูเวลาเครื่องหยุด</h3>
+      <p><span class="b">4</span> ถ้าแจ้งว่าเครื่องหยุด จะมีกล่อง <b>“เครื่องจักรหยุดอยู่”</b> พร้อมนาฬิกานับเวลาสด และแถบสีบอกว่าเวลาหายไปกับช่วงไหน (ก่อนแจ้งซ่อม / รอช่าง / กำลังซ่อม / รออะไหล่)</p>
+      <ul>
+        <li>เมื่อช่างกด <b>“ซ่อมเสร็จ”</b> ช่างจะระบุ <b>เวลาเครื่องกลับมาเดิน</b> แล้วนาฬิกาจะหยุดนับ</li>
+        <li>ช่าง หัวหน้างาน และผู้จัดการ กด <b>“แก้ไขเวลา”</b> ได้ถ้าเวลาไม่ถูกต้อง</li>
+      </ul>
+      <figure><img src="manual/26-downtime.png" alt="กล่องเวลาเครื่องจักรหยุด นับเวลาสด" loading="lazy"><figcaption>เวลาเครื่องจักรหยุด</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">6.4</span>ดูประวัติสถานะ</h3>
+      <p><span class="b">5</span> กล่อง <b>“ประวัติสถานะ”</b> แสดงทุกการเปลี่ยนแปลง (ล่าสุดอยู่บนสุด) พร้อมเวลาและผู้ทำรายการ ป้าย <b>“จาก D365”</b> หมายถึงอัปเดตมาจากระบบ D365 โดยตรง</p>
+      <figure><img src="manual/27-status-history.png" alt="กล่องประวัติสถานะ" loading="lazy"><figcaption>ประวัติสถานะ</figcaption></figure>
+      <div class="note ok">สถานะอัปเดตเองอัตโนมัติ ไม่ต้องกดรีเฟรช</div>
+    </div>
+  </section>
+
+  <!-- ===================== ส่วนที่ 7 ===================== -->
+  <section class="part" id="p7">
+    <div class="part-head"><div class="part-no">7</div><h2>เปลี่ยนรหัสผ่าน / ลืมรหัสผ่าน</h2></div>
+    <span class="who">สำหรับพนักงานทุกคน</span>
+
+    <div class="step">
+      <h3><span class="n">7.1</span>เปลี่ยนรหัสผ่านเอง (ตอนจำรหัสเดิมได้)</h3>
+      <ol>
+        <li><span class="b">1</span> แตะ <b>วงกลมชื่อย่อ</b> มุมขวาบน</li>
+        <li><span class="b">2</span> เลือก <b>“เปลี่ยนรหัสผ่าน”</b> → กรอกรหัสปัจจุบัน รหัสใหม่ และยืนยันรหัสใหม่ → กดบันทึก</li>
+        <li><span class="b">3</span> ปุ่มรูป <b>พระจันทร์/พระอาทิตย์</b> ใช้สลับหน้าจอโหมดกลางคืน/กลางวัน</li>
+      </ol>
+      <figure><img src="manual/28-user-menu.png" alt="เมนูผู้ใช้ มีเปลี่ยนรหัสผ่านและคู่มือการใช้งาน" loading="lazy"><figcaption>เมนูผู้ใช้ (มีลิงก์คู่มือนี้ด้วย)</figcaption></figure>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">7.2</span>ลืมรหัสผ่าน</h3>
+      <ol>
+        <li>แจ้ง <b>ผู้ดูแลระบบ</b> ว่าลืมรหัสผ่าน (บอกชื่อและอีเมลบริษัท)</li>
+        <li>ผู้ดูแลระบบจะส่ง <b>ลิงก์รีเซ็ตรหัสผ่าน</b> ไปที่อีเมลบริษัทของคุณ</li>
+        <li>เปิดอีเมลใน <b>Outlook</b> (outlook.office.com) — ถ้าไม่เจอ ให้ดูในโฟลเดอร์ <b>Junk / อีเมลขยะ</b></li>
+        <li>กดลิงก์ในอีเมล ระบบจะเปิดหน้า <b>“ตั้งรหัสผ่านใหม่”</b>:
+          <span class="b">1</span> รหัสผ่านใหม่ → <span class="b">2</span> ยืนยันรหัสผ่านใหม่ → <span class="b">3</span> กด <b>“บันทึกรหัสผ่านใหม่”</b></li>
+      </ol>
+      <figure><img src="manual/29-recovery.png" alt="หน้าตั้งรหัสผ่านใหม่จากลิงก์ในอีเมล" loading="lazy"><figcaption>หน้าตั้งรหัสผ่านใหม่</figcaption></figure>
+      <div class="note warn">ลิงก์รีเซ็ตใช้ได้ครั้งเดียวและมีอายุจำกัด ถ้าหมดอายุให้ขอผู้ดูแลระบบส่งใหม่ · <b>ห้ามบอกรหัสผ่านให้ผู้อื่น</b> รวมถึงผู้ดูแลระบบ</div>
+    </div>
+  </section>
+
+  <p style="margin-top:48px;color:var(--muted);font-size:15px;text-align:center">
+    มีปัญหาการใช้งาน ติดต่อผู้ดูแลระบบ · <a href="manual-ot.html">คู่มือการลงโอที</a> · <a href="./">กลับไปหน้าระบบ iNEO</a>
+  </p>
+</main>
+
+<div class="tools">
+  <button type="button" onclick="window.print()">🖨 พิมพ์ / บันทึก PDF</button>
+  <button type="button" id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑ บนสุด</button>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-label="ภาพขยาย"><img alt=""></div>
+<script>
+  try { var t = localStorage.getItem('mfn.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  var z = document.getElementById('zoom'), zi = z.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { zi.src = img.src; zi.alt = img.alt; z.classList.add('on'); });
+  });
+  z.addEventListener('click', function () { z.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+</script>
+</body>
+</html>

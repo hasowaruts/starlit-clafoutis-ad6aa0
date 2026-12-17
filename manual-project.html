@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือระบบโครงการ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f4f6; --card: #ffffff; --text: #111827; --muted: #4b5563; --line: #e5e7eb;
+    --brand: #055A81; --brand-soft: #e3f0f6; --mark: #e11d48; --mark-soft: #fde8ee;
+    --warn: #92400e; --warn-soft: #fef3c7; --ok: #166534; --ok-soft: #dcfce7;
+    --red: #b91c1c; --red-soft: #fee2e2; --gray: #4b5563; --gray-soft: #eef0f2; --blue: #055A81; --blue-soft: #e3f0f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+      --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+      --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+      --red: #fca5a5; --red-soft: #3a1820; --gray: #cbd5e1; --gray-soft: #262b34; --blue: #7cc4e4; --blue-soft: #14303e;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+    --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+    --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+    --red: #fca5a5; --red-soft: #3a1820; --gray: #cbd5e1; --gray-soft: #262b34; --blue: #7cc4e4; --blue-soft: #14303e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.75 'IBM Plex Sans Thai', system-ui, sans-serif; }
+  a { color: var(--brand); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+  header.top { background: var(--brand); color: #fff; padding: 36px 16px 30px; }
+  header.top .wrap { padding: 0 16px; }
+  header.top h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.3; }
+  header.top p { margin: 0; opacity: .92; }
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 24px 0; }
+  .toc h2 { margin: 0 0 8px; font-size: 20px; }
+  .toc ol { margin: 0; padding-left: 24px; }
+  .toc li { margin: 4px 0; }
+  section.part { margin-top: 48px; }
+  .part-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+  .part-no { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: 24px; }
+  .part-head h2 { margin: 0; font-size: 26px; line-height: 1.35; }
+  .who { display: inline-block; font-size: 15px; font-weight: 600; padding: 2px 12px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand); margin-bottom: 8px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 22px 0; }
+  .step h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; }
+  .step h3 .n { color: var(--brand); margin-right: 6px; }
+  .step ol, .step ul { padding-left: 26px; margin: 8px 0; }
+  .step li { margin: 6px 0; }
+  .b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: #e11d48; color: #fff; font-weight: 700; font-size: 15px; line-height: 1; margin-right: 4px;
+    vertical-align: 2px; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  figure { margin: 18px 0 4px; text-align: center; }
+  figure img { width: 100%; max-width: 540px; height: auto; border-radius: 14px; border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(0,0,0,.08); cursor: zoom-in; background: #fff; }
+  figure.wide img { max-width: 820px; }
+  figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pair figure { margin-top: 10px; }
+  .note { border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 17px; }
+  .note.warn { background: var(--warn-soft); color: var(--warn); }
+  .note.ok { background: var(--ok-soft); color: var(--ok); }
+  .note.info { background: var(--brand-soft); color: var(--text); }
+  .note b { font-weight: 700; }
+  .tag { display: inline-block; font-size: 15px; font-weight: 600; padding: 1px 10px; border-radius: 999px; white-space: nowrap; }
+  .t-ok { background: var(--ok-soft); color: var(--ok); } .t-warn { background: var(--warn-soft); color: var(--warn); }
+  .t-red { background: var(--red-soft); color: var(--red); } .t-gray { background: var(--gray-soft); color: var(--gray); } .t-blue { background: var(--blue-soft); color: var(--blue); }
+  code, .kbd { font-family: ui-monospace, Consolas, monospace; background: var(--brand-soft); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  table.flow { width: 100%; word-break: break-word; border-collapse: collapse; margin: 10px 0; font-size: 17px; }
+  table.flow th, table.flow td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.flow th { background: var(--brand-soft); }
+  table.flow th:first-child, table.flow td:first-child { min-width: 6.5em; }
+  .calc { background: var(--brand-soft); border-radius: 12px; padding: 12px 16px; font-size: 16.5px; margin: 10px 0; }
+  .calc b { color: var(--brand); }
+  /* มือถือ: ตารางเป็นการ์ดเรียงลง (ชื่อคอลัมน์แสดงเหนือค่า) */
+  @media (max-width: 600px) {
+    table.flow, table.flow tbody, table.flow tr, table.flow td { display: block; width: 100%; }
+    table.flow tr:first-child { display: none; }
+    table.flow tr { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
+    table.flow td { border: 0; padding: 2px 0; min-width: 0; }
+    table.flow td:first-child { font-weight: 700; font-size: 18px; padding-bottom: 4px; }
+    table.flow td[data-l]:not(:first-child)::before { content: attr(data-l); display: block; font-size: 13px; color: var(--muted); }
+    .pair { grid-template-columns: 1fr; }
+  }
+  .tools { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+  .tools button { font: inherit; font-size: 15px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; overflow: auto; z-index: 10; cursor: zoom-out; padding: 16px; }
+  .zoom.on { display: block; }
+  .zoom img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    header.top h1 { font-size: 26px; }
+    .step { padding: 16px; }
+    .part-head h2 { font-size: 22px; }
+  }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --text: #000; --muted: #333; }
+    body { font-size: 14pt; }
+    header.top { background: none; color: #000; border-bottom: 3px solid #000; padding: 0 0 12px; }
+    .tools, .zoom { display: none !important; }
+    .step { break-inside: avoid; border-color: #999; }
+    section.part { break-before: page; }
+    section.part:first-of-type { break-before: auto; }
+    figure img { max-width: 92mm; box-shadow: none; }
+    figure.wide img { max-width: 170mm; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>คู่มือระบบโครงการ (Project Management)</h1>
+    <p>สร้างโครงการ → วางแผนขั้นตอน → อัปเดตความคืบหน้า (Plan vs Actual) → Spec. / TOR / MOU → งบประมาณ &amp; งวดจ่าย — อธิบายทีละขั้นตอนพร้อมภาพ</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note info">
+    <b>อ่านรูปให้เข้าใจง่าย:</b> ทุกภาพมี <b>กรอบสีแดง</b> บอกจุดที่ต้องดูหรือกด และมี <span class="b">1</span> <span class="b">2</span> <span class="b">3</span> ตรงกับข้อในคำอธิบาย
+    · <b>แตะ/คลิกที่รูป</b> เพื่อดูขยายเต็มจอ<br>
+    ภาพในคู่มือเป็น<b>ข้อมูลตัวอย่าง</b> (ชื่อโครงการ ชื่อคน บริษัท และตัวเลขเป็นข้อมูลสมมติ) หน้าจอจริงอาจต่างเล็กน้อย
+  </div>
+
+  <nav class="toc" aria-label="สารบัญ">
+    <h2>สารบัญ</h2>
+    <ol>
+      <li><a href="#p1">ภาพรวม: ระบบนี้ทำอะไร และใครทำอะไรได้</a></li>
+      <li><a href="#p2">เปิดเมนูโครงการ และ Dashboard รายปี</a></li>
+      <li><a href="#p3">รายการโครงการ / ค้นหา</a></li>
+      <li><a href="#p4">สร้างโครงการใหม่</a></li>
+      <li><a href="#p5">หน้ารายละเอียดโครงการ · ข้อมูลทั่วไป · รูปภาพ</a></li>
+      <li><a href="#p6"><b>Tracking: อัปเดตว่าแต่ละขั้นตอนถึงไหนแล้ว</b></a></li>
+      <li><a href="#p7">Plan vs Actual และแก้ไขขั้นตอน / วันที่ตามแผน</a></li>
+      <li><a href="#p8">Spec. เครื่องจักร / TOR / MOU · ไฟล์ PDF · <b>แยกหัวข้อจาก PDF อัตโนมัติ</b></a></li>
+      <li><a href="#p9">งบประมาณ &amp; งวดการจ่ายเงิน</a></li>
+      <li><a href="#p10">บันทึกความคืบหน้า</a></li>
+      <li><a href="#p11">Export เป็นไฟล์ Excel</a></li>
+      <li><a href="#p12">คำถามที่พบบ่อย</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================== 1 ===================== -->
+  <section class="part" id="p1">
+    <div class="part-head"><div class="part-no">1</div><h2>ภาพรวม: ระบบนี้ทำอะไร</h2></div>
+    <span class="who">สำหรับทุกคน</span>
+    <div class="step">
+      <h3><span class="n">1.1</span>1 โครงการ เก็บอะไรได้บ้าง</h3>
+      <table class="flow">
+        <tr><th>ส่วน</th><th>เก็บอะไร</th></tr>
+        <tr><td>ภาพรวม</td><td>ชื่อ ประเภท ความสำคัญ <b>ผู้รับผิดชอบ</b> ทีมงาน สถานที่ เครื่องจักร วัตถุประสงค์ รายละเอียดการทำโครงการ ผู้รับเหมา และ<b>รูปภาพไม่เกิน 3 รูป</b></td></tr>
+        <tr><td>ขั้นตอน &amp; Tracking</td><td>ขั้นตอนของโครงการ (ตั้งต้น 8 ขั้นมาตรฐาน) วันที่<b>ตามแผน</b>เทียบ<b>ทำจริง</b> % ความคืบหน้า และช้ากว่าแผนกี่วัน</td></tr>
+        <tr><td>Spec. / TOR / MOU</td><td>Spec. เครื่องจักร ข้อกำหนดต่างๆ เงื่อนไข MOU / TOR และ<b>ไฟล์ PDF</b> (ไม่เกิน 10 MB ต่อไฟล์)</td></tr>
+        <tr><td>งบประมาณ &amp; งวดจ่าย</td><td><b>Budget Plan</b> มูลค่าสัญญา <b>งวดการจ่ายเงิน</b> (%, จำนวนเงิน, กำหนดจ่าย, PO, ใบแจ้งหนี้) และค่าใช้จ่ายอื่น</td></tr>
+        <tr><td>บันทึกความคืบหน้า</td><td>ประวัติทุกการเปลี่ยนแปลง และบันทึกการประชุม/ติดตามงาน</td></tr>
+      </table>
+    </div>
+    <div class="step">
+      <h3><span class="n">1.2</span>ใครทำอะไรได้</h3>
+      <table class="flow">
+        <tr><th>ทำอะไร</th><th>ใครทำได้</th></tr>
+        <tr><td>ดูโครงการ</td><td><b>ทุกคนในฝ่ายซ่อมบำรุง</b> (ช่าง ธุรการ เด็กฝึกงาน วิศวกร หัวหน้างาน ผู้จัดการ) — ผู้แจ้งซ่อมจากแผนกอื่นไม่เห็น</td></tr>
+        <tr><td>สร้างโครงการ</td><td>วิศวกร · หัวหน้างาน · ผู้จัดการแผนก · ผู้จัดการฝ่าย</td></tr>
+        <tr><td>แก้ไขโครงการ / อัปเดตความคืบหน้า</td><td><b>ผู้รับผิดชอบ</b> หรือ<b>ผู้สร้าง</b>โครงการนั้น (วิศวกร/หัวหน้างาน) · ผู้จัดการแผนก · ผู้จัดการฝ่าย</td></tr>
+        <tr><td>ดูงบประมาณ / งวดจ่าย</td><td><b>หัวหน้างานขึ้นไป</b> — ช่างและวิศวกรจะไม่เห็นแท็บงบประมาณ และไม่เห็นตัวเลขเงินใน Dashboard</td></tr>
+        <tr><td>แก้ไขงบประมาณ / งวดจ่าย</td><td>ผู้จัดการแผนก · ผู้จัดการฝ่าย · หัวหน้างานที่เป็นผู้รับผิดชอบ/ผู้สร้างโครงการนั้น</td></tr>
+        <tr><td>ลบโครงการ</td><td><b>ผู้จัดการฝ่าย (Admin) เท่านั้น</b> — คนอื่นที่แก้ไขโครงการได้ กด <b>"ขอลบโครงการ"</b> เพื่อส่งคำขอให้ Admin อนุมัติ (<a href="#p12">ดูวิธีในคำถามที่พบบ่อย</a>)</td></tr>
+      </table>
+      <div class="note ok">คนที่ไม่มีสิทธิ์จะ<b>ไม่เห็นปุ่ม</b>แก้ไข — และระบบตรวจสิทธิ์ซ้ำที่ฐานข้อมูลเสมอ</div>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="part" id="p2">
+    <div class="part-head"><div class="part-no">2</div><h2>เปิดเมนูโครงการ และ Dashboard รายปี</h2></div>
+    <div class="step">
+      <h3><span class="n">2.1</span>หน้าโครงการ</h3>
+      <ol>
+        <li><span class="b">1</span> กดเมนู <b>"โครงการ"</b> (มือถือ: แถบด้านล่าง · คอมพิวเตอร์: แถบซ้าย)</li>
+        <li><span class="b">2</span> เลือก<b>ปี</b> ที่ต้องการดู (หรือ "ทุกปี")</li>
+        <li><span class="b">3</span> <b>+ สร้างโครงการ</b> (เห็นเฉพาะวิศวกรขึ้นไป)</li>
+        <li><span class="b">4</span> แท็บ <b>Dashboard</b> (สรุปภาพรวม) · <b>รายการโครงการ</b></li>
+      </ol>
+      <figure><img src="manual-project/01-menu.jpg" alt="หน้าโครงการ" loading="lazy"><figcaption>หน้าโครงการ (มือถือ)</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">2.2</span>ตัวเลขสรุปของปี</h3>
+      <ol>
+        <li><span class="b">1</span> <b>กำลังดำเนินการ</b> — แยกเป็น <span class="tag t-ok">ตามแผน</span> <span class="tag t-warn">เสี่ยงล่าช้า</span> <span class="tag t-red">ล่าช้า</span></li>
+        <li><span class="b">2</span> <b>ความคืบหน้าเฉลี่ย</b> ของโครงการที่กำลังทำ เทียบกับที่ "ตามแผนควรได้" ณ วันนี้</li>
+        <li><span class="b">3</span> <b>งบประมาณรวม · ใช้จริงแล้ว · งบคงเหลือ · งวดจ่ายที่ถึงกำหนดใน 30 วัน</b> (เห็นเฉพาะหัวหน้างานขึ้นไป)</li>
+      </ol>
+      <figure><img src="manual-project/02-kpi.jpg" alt="ตัวเลขสรุป Dashboard" loading="lazy"><figcaption>ปี 2569: 5 โครงการ · กำลังทำ 3 (ล่าช้า 1)</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">2.3</span>Timeline ทั้งปี (Plan vs Actual ทุกโครงการ)</h3>
+      <ol>
+        <li><span class="b">1</span> ชื่อโครงการ — <b>กดที่แถว</b>เพื่อเปิดโครงการนั้น</li>
+        <li><span class="b">2</span> <b>แท่งจาง = แผน</b> (วันเริ่ม–วันเสร็จตามแผน)</li>
+        <li><span class="b">3</span> <b>แท่งสี = ทำจริง</b> — สีเขียว ตามแผน · เหลือง เสี่ยง · แดง ล่าช้า · เทา ระงับ/ยกเลิก</li>
+        <li><span class="b">4</span> คำอธิบายสี · <b>เส้นแดงแนวตั้ง = วันนี้</b> · ตัวเลขด้านบน = เดือน (บนคอมพิวเตอร์แสดงชื่อเดือน)</li>
+      </ol>
+      <figure><img src="manual-project/03-timeline.jpg" alt="Timeline ทั้งปี" loading="lazy"><figcaption>ด้านล่างมีกราฟ "อยู่ขั้นไหน" · แยกตามประเภท · แยกตามผู้รับผิดชอบ · งวดจ่ายที่ต้องติดตาม</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="part" id="p3">
+    <div class="part-head"><div class="part-no">3</div><h2>รายการโครงการ / ค้นหา</h2></div>
+    <div class="step">
+      <ol>
+        <li><span class="b">1</span> <b>ค้นหา</b> เลขที่ / ชื่อโครงการ / เครื่องจักร / ผู้รับเหมา / ผู้รับผิดชอบ</li>
+        <li><span class="b">2</span> กรอง<b>สถานะ</b> — มีตัวเลือก <b>"ล่าช้า / เสี่ยงล่าช้า"</b> ไว้ดูโครงการที่ต้องเร่ง · กรองประเภท และผู้รับผิดชอบได้</li>
+        <li><span class="b">3</span> <b>ขั้นตอนตอนนี้</b> และกำหนดเสร็จ (ถ้าเลยกำหนดจะบอก "ช้า X วัน")</li>
+        <li><span class="b">4</span> แถบความคืบหน้า: <b>สีเข้ม = ทำได้จริง</b> · สีจาง = ตามแผนควรได้</li>
+        <li><span class="b">5</span> ป้ายสุขภาพของกำหนดการ (ดูความหมายใน<a href="#p6">ส่วนที่ 6.3</a>)</li>
+      </ol>
+      <figure><img src="manual-project/04-list.jpg" alt="รายการโครงการ" loading="lazy"><figcaption>กดที่โครงการเพื่อเปิดหน้ารายละเอียด</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="part" id="p4">
+    <div class="part-head"><div class="part-no">4</div><h2>สร้างโครงการใหม่</h2></div>
+    <span class="who">วิศวกร · หัวหน้างาน · ผู้จัดการ</span>
+    <div class="step">
+      <p>กด <b>+ สร้างโครงการ</b> แล้วกรอก:</p>
+      <div class="pair">
+        <figure><img src="manual-project/05-create.jpg" alt="ฟอร์มสร้างโครงการ ส่วนบน" loading="lazy"><figcaption>ส่วนบนของฟอร์ม</figcaption></figure>
+        <figure><img src="manual-project/05b-create.jpg" alt="ฟอร์มสร้างโครงการ ส่วนล่าง" loading="lazy"><figcaption>เลื่อนลง → กด "สร้างโครงการ"</figcaption></figure>
+      </div>
+      <ol>
+        <li>ภาพซ้าย <span class="b">1</span> <b>ชื่อโครงการ</b> (บังคับ) · <span class="b">2</span> <b>ประเภท</b> (สร้างเครื่องจักรใหม่ / ปรับปรุง / ติดตั้ง-ย้าย / Overhaul / Utility / ความปลอดภัย / อื่นๆ)</li>
+        <li><span class="b">3</span> <b>ผู้รับผิดชอบโครงการ</b> — เลือกจากรายชื่อผู้ใช้ในระบบ (ผู้รับผิดชอบแก้ไขโครงการได้)</li>
+        <li><span class="b">4</span> / ภาพขวา <span class="b">1</span> <b>วันเริ่ม – วันเสร็จโครงการ (ตามแผน)</b></li>
+        <li>ภาพขวา <span class="b">2</span> ระบบใส่<b>ขั้นตอนมาตรฐาน 8 ขั้น</b>ให้ และ<b>กระจายวันตามแผน</b>ให้แต่ละขั้นตามน้ำหนักงานอัตโนมัติ</li>
+        <li>กด <b>สร้างโครงการ</b> → ได้เลขที่ <code>PRJ-ปี-ลำดับ</code> (เช่น PRJ-2026-006) และระบบเปิดแท็บ<b>ขั้นตอน</b>ให้ตรวจวันที่ต่อ</li>
+      </ol>
+      <div class="note info"><b>ขั้นตอนมาตรฐาน 8 ขั้น (น้ำหนักรวม 100%)</b>: เสนอโครงการ 5% · อนุมัติโครงการ 5% · ออกแบบ / จัดทำ Spec. &amp; TOR 15% · จัดซื้อ / ว่าจ้างผู้รับเหมา 10% · <b>สร้าง / ติดตั้ง 40%</b> · ทดสอบ (FAT / SAT) 15% · ส่งมอบ / ฝึกอบรม 5% · ปิดโครงการ 5% — แก้ชื่อ เพิ่ม ลบ หรือเปลี่ยนน้ำหนักได้ (<a href="#p7">ส่วนที่ 7.2</a>)</div>
+    </div>
+  </section>
+
+  <!-- ===================== 5 ===================== -->
+  <section class="part" id="p5">
+    <div class="part-head"><div class="part-no">5</div><h2>หน้ารายละเอียดโครงการ</h2></div>
+    <div class="step">
+      <h3><span class="n">5.1</span>ส่วนหัว: รู้สถานะในหน้าเดียว</h3>
+      <ol>
+        <li><span class="b">1</span> ชื่อโครงการ + ป้าย <b>สถานะ</b> (กำลังดำเนินการ / ระงับชั่วคราว / เสร็จสิ้น / ยกเลิก) · <b>สุขภาพกำหนดการ</b> · <b>ความสำคัญ</b></li>
+        <li><span class="b">2</span> <b>✎ แก้ไขข้อมูลโครงการ</b> — ชื่อ สถานะ ผู้รับผิดชอบ <b>ทีมงาน</b> สถานที่ เครื่องจักร วัตถุประสงค์ รายละเอียด <b>ผู้รับเหมา</b> (บริษัท ผู้ติดต่อ โทร อีเมล)</li>
+        <li><span class="b">3</span> ความคืบหน้า <b>จริง 53%</b> เทียบ <b>แผน 62.6%</b> ณ วันนี้</li>
+        <li><span class="b">4</span> <b>ขั้นตอนตอนนี้</b> · ช่วงวันที่ตามแผน · ทำจริง · งบประมาณ/ใช้จริง (หัวหน้างานขึ้นไป)</li>
+        <li><span class="b">5</span> แท็บ: <b>ภาพรวม · ขั้นตอน &amp; Tracking · Spec. / TOR / MOU · งบประมาณ &amp; งวดจ่าย · บันทึกความคืบหน้า</b> (มือถือ: เลื่อนแท็บไปด้านข้าง)</li>
+      </ol>
+      <figure><img src="manual-project/06-detail.jpg" alt="หน้ารายละเอียดโครงการ" loading="lazy"><figcaption>โครงการตัวอย่าง PRJ-2026-001</figcaption></figure>
+      <div class="note warn"><b>เปลี่ยนสถานะเป็น "เสร็จสิ้น"</b> เมื่อปิดโครงการแล้ว — ทำที่ ✎ แก้ไขข้อมูลโครงการ → สถานะโครงการ (การเปลี่ยนสถานะ/ผู้รับผิดชอบ ถูกบันทึกในประวัติอัตโนมัติ)</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">5.2</span>รูปภาพโครงการ (ไม่เกิน 3 รูป)</h3>
+      <p>แท็บ <b>ภาพรวม</b> → เลื่อนลงมาที่ "รูปภาพโครงการ"</p>
+      <ol>
+        <li><span class="b">1</span> แตะเพื่อ<b>ถ่ายรูป / เลือกรูป</b> (ระบบย่อรูปให้อัตโนมัติ)</li>
+        <li><span class="b">2</span> รูปที่เลือก — กด <b>✕</b> เพื่อลบรูป แล้วเลือกรูปใหม่แทนได้</li>
+        <li><span class="b">3</span> กด <b>บันทึกรูปภาพ</b> (รอให้รูปอัปโหลดเสร็จก่อน)</li>
+      </ol>
+      <figure><img src="manual-project/07-overview.jpg" alt="รูปภาพโครงการ" loading="lazy"><figcaption>ใส่ได้สูงสุด 3 รูป — เลือกเกินระบบใช้ 3 รูปแรก</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 6 ===================== -->
+  <section class="part" id="p6">
+    <div class="part-head"><div class="part-no">6</div><h2>Tracking: แต่ละขั้นตอนถึงไหนแล้ว</h2></div>
+    <span class="who">ผู้รับผิดชอบ / ผู้สร้างโครงการ · ผู้จัดการ (คนอื่นดูได้)</span>
+    <div class="step">
+      <h3><span class="n">6.1</span>อ่านหน้า Tracking</h3>
+      <div class="pair">
+        <figure><img src="manual-project/08-tracking.jpg" alt="Tracking ขั้นตอนที่เสร็จแล้ว" loading="lazy"><figcaption>ขั้นตอนที่เสร็จแล้ว</figcaption></figure>
+        <figure><img src="manual-project/08b-tracking.jpg" alt="Tracking ขั้นตอนที่กำลังทำ" loading="lazy"><figcaption>ขั้นตอนที่กำลังทำ</figcaption></figure>
+      </div>
+      <ol>
+        <li>ภาพซ้าย <span class="b">1</span> ป้ายสถานะของขั้นตอน · <span class="b">2</span> <b>เสร็จช้ากว่าแผน X วัน</b> (หรือ "เสร็จก่อนแผน" / "เลยกำหนด X วัน")</li>
+        <li><span class="b">3</span> ปุ่ม <b>อัปเดต</b> ของแต่ละขั้นตอน · <span class="b">4</span> <b>✎ แก้ไขขั้นตอน / วันที่ตามแผน</b> (<a href="#p7">ส่วนที่ 7.2</a>)</li>
+        <li>ภาพขวา <span class="b">1</span> ขั้นตอนที่<b>กำลังทำ</b> (น้ำหนัก 40%) · <span class="b">2</span> แถบ % ของขั้นตอนนี้ (45%) · <span class="b">3</span> กด <b>อัปเดต</b> เมื่อมีความคืบหน้า</li>
+      </ol>
+      <table class="flow">
+        <tr><th>วงกลมหน้าขั้นตอน</th><th>ความหมาย</th></tr>
+        <tr><td><span class="tag t-ok">✓ เขียว</span></td><td>เสร็จแล้ว ตามแผน (หรือก่อนแผน)</td></tr>
+        <tr><td><span class="tag t-warn">✓ เหลือง</span></td><td>เสร็จแล้ว แต่ช้ากว่าแผน</td></tr>
+        <tr><td><span class="tag t-red">! แดง</span></td><td><b>เลยกำหนด</b>แล้วยังไม่เสร็จ — ต้องเร่ง หรือแก้แผน</td></tr>
+        <tr><td><span class="tag t-blue">เลข น้ำเงิน</span></td><td>กำลังทำ</td></tr>
+        <tr><td><span class="tag t-gray">เลข เทา</span></td><td>รอดำเนินการ (ถ้าขอบเหลือง = ถึงกำหนดเริ่มแล้วแต่ยังไม่เริ่ม)</td></tr>
+      </table>
+    </div>
+    <div class="step">
+      <h3><span class="n">6.2</span>อัปเดตความคืบหน้าของขั้นตอน (ใช้บ่อยที่สุด)</h3>
+      <ol>
+        <li><span class="b">1</span> <b>วันเริ่มจริง</b> — ถ้าเลื่อน % แล้วไม่ใส่ ระบบใส่วันนี้ให้</li>
+        <li><span class="b">2</span> <b>วันเสร็จจริง</b> — ใส่แล้วขั้นตอนนี้ = <b>100%</b> ทันที</li>
+        <li><span class="b">3</span> เลื่อนแถบ <b>% ความคืบหน้าของขั้นตอนนี้</b> (ทีละ 5%)</li>
+        <li><span class="b">4</span> <b>บันทึกความคืบหน้า</b> (ถ้ามี) — แสดงในประวัติของโครงการ</li>
+        <li><span class="b">5</span> กด <b>บันทึก</b></li>
+      </ol>
+      <figure><img src="manual-project/09-update.jpg" alt="อัปเดตขั้นตอน" loading="lazy"><figcaption>สร้าง / ติดตั้ง: 45% → 60%</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">6.3</span>ระบบคิด % และสุขภาพโครงการอย่างไร</h3>
+      <div class="calc">
+        <b>% ทำได้จริง</b> = ผลรวมของ (น้ำหนักขั้นตอน × % ของขั้นตอนนั้น)<br>
+        ตัวอย่าง: 4 ขั้นแรกเสร็จ (5+5+15+10 = 35%) + สร้าง/ติดตั้ง 40% × 45% = 18% → <b>53%</b><br><br>
+        <b>% ตามแผน ณ วันนี้</b> = ขั้นตอนที่ควรเสร็จแล้วตามแผน + ขั้นที่ควรกำลังทำ คิดตามสัดส่วนวัน<br>
+        ตัวอย่าง: 35% + 40% × (ผ่านมา 51 วัน จาก 74 วันของขั้นสร้าง/ติดตั้ง) = <b>62.6%</b>
+      </div>
+      <table class="flow">
+        <tr><th>ป้าย</th><th>เงื่อนไข</th></tr>
+        <tr><td><span class="tag t-ok">ตามแผน</span></td><td>ไม่มีขั้นตอนเลยกำหนด และทำได้จริงไม่น้อยกว่าแผนเกิน 10%</td></tr>
+        <tr><td><span class="tag t-warn">เสี่ยงล่าช้า</span></td><td>ทำได้จริง<b>น้อยกว่าแผนเกิน 10%</b> (ยังไม่มีขั้นตอนเลยกำหนด)</td></tr>
+        <tr><td><span class="tag t-red">ล่าช้า</span></td><td>มีขั้นตอนที่<b>เลยวันเสร็จตามแผน</b>แล้วยังไม่เสร็จ</td></tr>
+        <tr><td><span class="tag t-gray">ยังไม่ถึงกำหนดเริ่ม</span></td><td>วันเริ่มตามแผนยังมาไม่ถึง</td></tr>
+        <tr><td><span class="tag t-gray">ยังไม่ได้วางแผน</span></td><td>ยังไม่ได้ใส่วันที่ตามแผนของขั้นตอน</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== 7 ===================== -->
+  <section class="part" id="p7">
+    <div class="part-head"><div class="part-no">7</div><h2>Plan vs Actual และแก้ไขขั้นตอน</h2></div>
+    <div class="step">
+      <h3><span class="n">7.1</span>กราฟ Plan vs Actual ของแต่ละขั้นตอน</h3>
+      <p>แท็บ <b>ขั้นตอน &amp; Tracking</b> → เลื่อนลงล่างสุด</p>
+      <ol>
+        <li><span class="b">1</span> สรุป: ช่วงวันที่ตามแผน · <b>ณ วันนี้ควรได้ … %</b> · <b>ทำได้จริง … %</b></li>
+        <li><span class="b">2</span> ขั้นตอนที่<b>เสร็จช้ากว่าแผน</b> — แท่งจริง (เหลือง) ยาวเลยแท่งแผน</li>
+        <li><span class="b">3</span> ขั้นตอนที่<b>กำลังทำ</b> — แท่งจริงยาวถึงวันนี้ (เส้นแดง)</li>
+      </ol>
+      <figure><img src="manual-project/10-gantt.jpg" alt="กราฟ Plan vs Actual ของขั้นตอน" loading="lazy"><figcaption>แท่งจาง = แผน · แท่งสี = ทำจริง</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">7.2</span>แก้ไขขั้นตอน / วันที่ตามแผน</h3>
+      <p>กด <b>✎ แก้ไขขั้นตอน / วันที่ตามแผน</b> (ภาพจากคอมพิวเตอร์ — บนมือถือเลื่อนตารางไปด้านข้างได้)</p>
+      <ol>
+        <li><span class="b">1</span> <b>กระจายวันตามแผนอัตโนมัติ</b> — ใส่วันเริ่ม–เสร็จของโครงการ แล้วกด "กระจายตามน้ำหนัก"</li>
+        <li><span class="b">2</span> <b>น้ำหนัก %</b> ของขั้นตอน (ด้านล่างบอกผลรวม ควรเป็น 100%)</li>
+        <li><span class="b">3</span> วันเริ่ม/เสร็จ <b>ตามแผน</b> · <span class="b">4</span> วันเริ่ม/เสร็จ <b>จริง</b> (ใส่ที่นี่หรือปุ่ม "อัปเดต" ก็ได้)</li>
+        <li><span class="b">5</span> <b>+ เพิ่มขั้นตอน</b> · ลูกศร ↑↓ = เรียงลำดับ · ✕ = ลบขั้นตอน · แก้ชื่อขั้นตอนได้ในช่องเลย</li>
+        <li><span class="b">6</span> กด <b>บันทึกขั้นตอน</b></li>
+      </ol>
+      <figure class="wide"><img src="manual-project/11-editor.jpg" alt="แก้ไขขั้นตอนโครงการ" loading="lazy"><figcaption>แก้ไขขั้นตอนโครงการ</figcaption></figure>
+      <div class="note warn"><b>แผนเปลี่ยน?</b> แก้วันที่ตามแผนได้ แต่ควรเพิ่ม<b>บันทึกความคืบหน้า</b>ว่าเลื่อนเพราะอะไร (ระบบบันทึกว่ามีการแก้ขั้นตอนให้อัตโนมัติ)</div>
+    </div>
+  </section>
+
+  <!-- ===================== 8 ===================== -->
+  <section class="part" id="p8">
+    <div class="part-head"><div class="part-no">8</div><h2>Spec. เครื่องจักร / TOR / MOU</h2></div>
+    <div class="step">
+      <h3><span class="n">8.1</span>พิมพ์ข้อกำหนด</h3>
+      <ol>
+        <li><span class="b">1</span> <b>Spec. เครื่องจักร / ข้อกำหนดต่างๆ</b> — กด ✎ แก้ไข (เช่น กำลังการผลิต ไฟฟ้า ลม วัสดุ ขนาด ระบบความปลอดภัย)</li>
+        <li><span class="b">2</span> <b>เงื่อนไข MOU / TOR ในการสร้างเครื่องจักร</b> — กด ✎ แก้ไข (เช่น ระยะส่งมอบ รับประกัน ค่าปรับ เกณฑ์ตรวจรับ SAT การฝึกอบรม)</li>
+      </ol>
+      <figure><img src="manual-project/12-spec.jpg" alt="Spec และเงื่อนไข TOR" loading="lazy"><figcaption>พิมพ์ทีละบรรทัด ขึ้นต้นด้วย • ให้อ่านง่าย</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">8.2</span>แนบไฟล์ PDF</h3>
+      <ol>
+        <li><span class="b">1</span> <b>กดที่ชื่อไฟล์</b>เพื่อเปิดอ่าน PDF · ✕ = ลบเอกสาร</li>
+        <li><span class="b">2</span> เลือก<b>ประเภทเอกสาร</b>: Spec. เครื่องจักร / TOR / MOU-สัญญา / แบบ-Drawing / รายงาน-ผลทดสอบ / อื่นๆ</li>
+        <li>กดปุ่ม <b>📎 แนบไฟล์ PDF</b> (ใต้ช่องประเภท) แล้วเลือกไฟล์ — <b>ไม่เกิน 10 MB ต่อไฟล์</b> · สูงสุด 20 ไฟล์ต่อโครงการ</li>
+      </ol>
+      <figure><img src="manual-project/12b-spec.jpg" alt="เอกสารแนบ PDF" loading="lazy"><figcaption>เอกสารแยกกลุ่มตามประเภท</figcaption></figure>
+      <div class="note info">ไฟล์ PDF ใหญ่เกิน 10 MB: ลดขนาดก่อน (เช่น สแกนแบบขาวดำ 150 dpi หรือใช้โปรแกรมบีบอัด PDF)</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">8.3</span>แยกหัวข้อจาก PDF ลงในโปรแกรมอัตโนมัติ</h3>
+      <p>เมื่อแนบ PDF เสร็จ ระบบจะ<b>อ่านข้อความในไฟล์</b>แล้วเปิดหน้าต่าง <b>"📑 แยกหัวข้อจาก PDF"</b> ให้ทันที (ไฟล์ที่แนบไว้ก่อนแล้ว กดปุ่ม <b>📑 แยกหัวข้อ</b> ใต้ชื่อไฟล์)</p>
+      <ol>
+        <li>ระบบแยกเป็นข้อๆ ตามเลขข้อ/สัญลักษณ์ในไฟล์: <code>1.</code> → <code>1.1</code> → <code>1.1.1</code> · <code>(1)</code> · <code>ก.</code> · <code>-</code> <code>•</code> · และบรรทัดแบบ <code>หัวข้อ : ค่า</code> — หัวข้อย่อยย่อหน้าเข้าไปตามระดับ · ข้อความยาวที่ขึ้นบรรทัดใหม่จะต่อกลับเป็นข้อเดียว</li>
+        <li><b>บันทึกลงช่อง</b>: Spec. เครื่องจักร หรือ เงื่อนไข MOU / TOR (ระบบเลือกให้ตามประเภทไฟล์: TOR / MOU → ช่องเงื่อนไข · อื่นๆ → ช่อง Spec.)</li>
+        <li><b>ข้อมูลเดิมในช่องนั้น</b>: ต่อท้ายข้อมูลเดิม (มีบรรทัดบอกว่ามาจากไฟล์ไหน) หรือแทนที่ข้อมูลเดิม</li>
+        <li><b>ตรวจ/แก้ไขผลลัพธ์</b>ในกล่องข้อความ (ลบบรรทัดที่ไม่ต้องการได้) → กด <b>บันทึกลงโปรแกรม</b></li>
+      </ol>
+      <table class="flow">
+        <tr><th>ข้อความใน PDF</th><th>ผลในโปรแกรม</th></tr>
+        <tr><td>1. ข้อกำหนดทั่วไป<br>1.1 กำลังการผลิตไม่น้อยกว่า 60 ชิ้นต่อนาที<br>- ตู้ควบคุมมาตรฐาน IP54</td><td>1. ข้อกำหนดทั่วไป<br>&nbsp;&nbsp;&nbsp;&nbsp;1.1 กำลังการผลิตไม่น้อยกว่า 60 ชิ้นต่อนาที<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• ตู้ควบคุมมาตรฐาน IP54</td></tr>
+      </table>
+      <div class="note warn"><b>ใช้ได้กับ PDF ที่มีตัวอักษรจริง</b> (Export จาก Word / Excel / ระบบอื่น) — PDF ที่เป็น<b>ภาพสแกน</b>หรือถ่ายรูปกระดาษ ระบบจะแจ้งว่า "ไม่พบข้อความ" ให้พิมพ์เองที่ปุ่ม ✎ แก้ไข · ระบบซ่อมสระ/วรรณยุกต์ไทยที่ PDF บางไฟล์อ่านเพี้ยนให้แล้ว แต่<b>ควรตรวจก่อนบันทึก</b>ทุกครั้ง · ไฟล์ถูกอ่านในเครื่องของคุณ ไม่ได้ส่งไปที่อื่น</div>
+    </div>
+  </section>
+
+  <!-- ===================== 9 ===================== -->
+  <section class="part" id="p9">
+    <div class="part-head"><div class="part-no">9</div><h2>งบประมาณ &amp; งวดการจ่ายเงิน</h2></div>
+    <span class="who">ดูได้: หัวหน้างานขึ้นไป · แก้ไขได้: ผู้จัดการ หรือหัวหน้างานที่รับผิดชอบโครงการ</span>
+    <div class="step">
+      <h3><span class="n">9.1</span>สรุปงบประมาณ (Budget Plan vs Actual)</h3>
+      <ol>
+        <li><span class="b">1</span> <b>งบประมาณที่อนุมัติ</b></li>
+        <li><span class="b">2</span> <b>แผนค่าใช้จ่าย</b> = มูลค่าสัญญา + ค่าใช้จ่ายอื่นตามแผน (ถ้าเกินงบจะเป็นตัวแดง)</li>
+        <li><span class="b">3</span> <b>ใช้จริงแล้ว</b> = งวดที่จ่ายแล้ว + ค่าใช้จ่ายอื่นที่จ่ายจริง</li>
+        <li><span class="b">4</span> <b>งบคงเหลือ</b> = งบประมาณ − ใช้จริง</li>
+      </ol>
+      <figure><img src="manual-project/13-money.jpg" alt="สรุปงบประมาณ" loading="lazy"><figcaption>งบ 2,500,000 · แผน 2,230,000 · ใช้จริง 640,000</figcaption></figure>
+    </div>
+    <div class="step">
+      <h3><span class="n">9.2</span>งวดการจ่ายเงิน</h3>
+      <ol>
+        <li><span class="b">1</span> แถบเทียบ <b>งบประมาณ · แผนค่าใช้จ่าย · ใช้จริง</b></li>
+        <li><span class="b">2</span> <b>✎ แก้ไขงบประมาณ / งวดจ่าย</b></li>
+        <li><span class="b">3</span> แต่ละงวด: เงื่อนไข · % · จำนวนเงิน · กำหนดจ่าย · จ่ายจริง · PO / ใบแจ้งหนี้ · <b>สถานะ</b></li>
+      </ol>
+      <figure><img src="manual-project/13b-money.jpg" alt="งวดการจ่ายเงิน" loading="lazy"><figcaption>งวดที่ 2 กำหนดจ่าย 15 พ.ย. — ขึ้น "ถึงกำหนดจ่าย" (ภายใน 30 วัน)</figcaption></figure>
+      <table class="flow">
+        <tr><th>สถานะงวด</th><th>ความหมาย</th></tr>
+        <tr><td><span class="tag t-gray">รอถึงกำหนด</span></td><td>กำหนดจ่ายอีกเกิน 30 วัน</td></tr>
+        <tr><td><span class="tag t-warn">ถึงกำหนดจ่าย</span></td><td>กำหนดจ่าย<b>ภายใน 30 วัน</b> — ขึ้นเตือนใน Dashboard ด้วย</td></tr>
+        <tr><td><span class="tag t-blue">วางบิลแล้ว</span></td><td>ผู้รับเหมาส่งใบแจ้งหนี้แล้ว รอจ่าย</td></tr>
+        <tr><td><span class="tag t-red">เลยกำหนดจ่าย</span></td><td>เลยวันกำหนดจ่ายแล้วยังไม่จ่าย</td></tr>
+        <tr><td><span class="tag t-ok">จ่ายแล้ว</span></td><td>ใส่วันที่จ่ายจริงแล้ว</td></tr>
+      </table>
+    </div>
+    <div class="step">
+      <h3><span class="n">9.3</span>ใส่ / แก้ไขงบประมาณและงวดจ่าย</h3>
+      <ol>
+        <li><span class="b">1</span> <b>งบประมาณที่อนุมัติ</b> (บาท) · <span class="b">2</span> <b>มูลค่าสัญญาผู้รับเหมา</b> (บาท)</li>
+        <li><span class="b">3</span> ใส่ <b>%</b> ของงวด → <span class="b">4</span> ระบบคำนวณ<b>จำนวนเงิน</b>จากมูลค่าสัญญาให้ (แก้เองได้)</li>
+        <li><span class="b">5</span> ใส่ <b>วันที่จ่ายจริง</b> → สถานะเปลี่ยนเป็น <b>"จ่ายแล้ว"</b> อัตโนมัติ · ใส่เลข PO / ใบแจ้งหนี้ได้</li>
+        <li><span class="b">6</span> <b>+ เพิ่มงวด</b> · ด้านล่าง: <b>ค่าใช้จ่ายอื่น (นอกสัญญา)</b> เช่น ค่าเดินสายไฟ ค่าอะไหล่ (แผน / จริง)</li>
+        <li><span class="b">7</span> กด <b>บันทึก</b></li>
+      </ol>
+      <figure class="wide"><img src="manual-project/14-finance.jpg" alt="แก้ไขงบประมาณและงวดจ่าย" loading="lazy"><figcaption>ครั้งแรกระบบใส่งวดตัวอย่าง 30% / 40% / 30% ให้ (แก้หรือลบได้)</figcaption></figure>
+      <div class="note warn">ถ้ารวมทุกงวดแล้ว<b>ไม่เท่ามูลค่าสัญญา</b> ระบบจะเตือนเป็นตัวสีส้ม/แดง — ตรวจ % ของแต่ละงวดอีกครั้ง</div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 ===================== -->
+  <section class="part" id="p10">
+    <div class="part-head"><div class="part-no">10</div><h2>บันทึกความคืบหน้า</h2></div>
+    <div class="step">
+      <ol>
+        <li><span class="b">1</span> <b>+ เพิ่มบันทึก</b> — ใส่หัวข้อ (เช่น "ประชุมติดตามงานกับผู้รับเหมา ครั้งที่ 2") และรายละเอียด</li>
+        <li><span class="b">2</span> รายการล่าสุดอยู่บนสุด — มีชื่อผู้บันทึกและเวลา</li>
+      </ol>
+      <figure><img src="manual-project/15-log.jpg" alt="บันทึกความคืบหน้า" loading="lazy"><figcaption>ระบบบันทึกให้อัตโนมัติเมื่ออัปเดต % ขั้นตอน เปลี่ยนสถานะ เปลี่ยนผู้รับผิดชอบ แนบ/ลบเอกสาร</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===================== 11 ===================== -->
+  <section class="part" id="p11">
+    <div class="part-head"><div class="part-no">11</div><h2>Export เป็นไฟล์ Excel</h2></div>
+    <span class="who">สำหรับทุกคน (ข้อมูลเงินอยู่ในไฟล์เฉพาะหัวหน้างานขึ้นไป)</span>
+    <div class="step">
+      <table class="flow">
+        <tr><th>ปุ่ม</th><th>อยู่ตรงไหน</th><th>ได้ไฟล์อะไร</th></tr>
+        <tr><td><b>⬇ Excel</b></td><td>หน้าโครงการ (ข้างช่องเลือกปี)</td><td><b>ทุกโครงการในปีที่เลือก</b> — แผ่นงาน: สรุปโครงการ (1 แถว/โครงการ) · ขั้นตอนทุกโครงการ · งวดจ่ายทุกโครงการ*</td></tr>
+        <tr><td><b>⬇ Excel ทั้งโครงการ</b></td><td>หน้ารายละเอียดโครงการ (ส่วนหัว)</td><td>ทุกส่วนของโครงการในไฟล์เดียว — ข้อมูลโครงการ · ขั้นตอน Plan vs Actual · Spec. &amp; เงื่อนไข · เอกสารแนบ · งบประมาณ* · งวดการจ่ายเงิน* · ค่าใช้จ่ายอื่น* · บันทึกความคืบหน้า</td></tr>
+        <tr><td><b>⬇ Excel: (ชื่อแท็บ)</b></td><td>มุมขวาใต้แถบแท็บ — เปลี่ยนตามแท็บที่เปิดอยู่</td><td>เฉพาะ<b>ขั้นตอนนั้น</b>: ภาพรวม · ขั้นตอน &amp; Tracking · Spec. / TOR / MOU · งบประมาณ &amp; งวดจ่าย* · บันทึกความคืบหน้า</td></tr>
+      </table>
+      <p class="note info">* แผ่นงานเรื่องเงินมีในไฟล์เฉพาะ<b>หัวหน้างานขึ้นไป</b> · วันที่ในไฟล์เป็น<b>วันที่ของ Excel</b> (กรอง/เรียงได้) · Spec. / เงื่อนไข แยก 1 ข้อต่อ 1 แถว พร้อมระดับหัวข้อ · ชื่อไฟล์ขึ้นต้นด้วยเลขที่โครงการ เช่น <code>PRJ-2026-001 ทั้งโครงการ.xlsx</code></p>
+    </div>
+  </section>
+
+  <!-- ===================== 12 ===================== -->
+  <section class="part" id="p12">
+    <div class="part-head"><div class="part-no">12</div><h2>คำถามที่พบบ่อย</h2></div>
+    <div class="step">
+      <h3>ไม่เห็นปุ่ม "+ สร้างโครงการ" / "แก้ไข" / "อัปเดต"</h3>
+      <p>สร้างโครงการได้เฉพาะวิศวกรขึ้นไป · แก้ไข/อัปเดตได้เฉพาะ<b>ผู้รับผิดชอบหรือผู้สร้าง</b>โครงการนั้น และผู้จัดการ — ถ้าคุณควรเป็นผู้รับผิดชอบ ให้ผู้จัดการเปลี่ยนผู้รับผิดชอบเป็นชื่อคุณ</p>
+    </div>
+    <div class="step">
+      <h3>ไม่เห็นแท็บ "งบประมาณ &amp; งวดจ่าย"</h3>
+      <p>ข้อมูลเงินเห็นเฉพาะ<b>หัวหน้างานขึ้นไป</b> — ตั้งใจจำกัดไว้</p>
+    </div>
+    <div class="step">
+      <h3>โครงการขึ้น "ล่าช้า" ทั้งที่งานเดินตามจริง</h3>
+      <p>มักเกิดจาก<b>ยังไม่ได้อัปเดต</b>ขั้นตอนที่เสร็จแล้ว (ไม่ได้ใส่วันเสร็จจริง) — กด "อัปเดต" ของขั้นตอนนั้น ใส่วันเสร็จจริง · ถ้าแผนเปลี่ยนจริง ให้แก้วันที่ตามแผน (<a href="#p7">ส่วนที่ 7.2</a>)</p>
+    </div>
+    <div class="step">
+      <h3>อยากใส่รูปมากกว่า 3 รูป</h3>
+      <p>ระบบจำกัดไว้ 3 รูปต่อโครงการ (เลือกรูปที่สื่อความคืบหน้าที่สุด) — รูปเพิ่มเติม/ผลทดสอบ ให้รวมเป็นไฟล์ PDF แล้วแนบที่แท็บ Spec. / TOR / MOU ประเภท "รายงาน / ผลทดสอบ"</p>
+    </div>
+    <div class="step">
+      <h3>ลบโครงการที่สร้างผิด</h3>
+      <p>ลบได้เฉพาะ<b>ผู้จัดการฝ่าย (Admin)</b> เท่านั้น — คนอื่นต้อง<b>ส่งคำขอลบ</b>:</p>
+      <ol>
+        <li>เปิดโครงการ → กด <b>ขอลบโครงการ</b> (เห็นเฉพาะผู้รับผิดชอบ/ผู้สร้างโครงการ และผู้จัดการแผนก) → ใส่<b>เหตุผล</b> → <b>ส่งคำขอลบ</b></li>
+        <li>หน้าโครงการขึ้นกรอบแดง <b>"มีคำขอลบโครงการนี้"</b> และในรายการมีป้าย <b>รอลบ</b> — ระหว่างรอ โครงการยังใช้งานได้ตามปกติ · กด <b>ยกเลิกคำขอ</b> ได้ถ้าเปลี่ยนใจ</li>
+        <li>Admin เห็นกล่อง <b>"คำขอลบโครงการรอคุณอนุมัติ"</b> ที่หน้าโครงการ → เปิดโครงการ → <b>✓ อนุมัติ — ลบโครงการ</b> (ลบถาวร รวมงบประมาณ/งวดจ่าย) หรือ <b>ไม่อนุมัติ</b> (โครงการยังอยู่ และบันทึกเหตุผลในประวัติ)</li>
+      </ol>
+      <p>ถ้าโครงการถูกยกเลิกจริง แนะนำเปลี่ยนสถานะเป็น <b>"ยกเลิก"</b> แทนการลบ เพื่อเก็บประวัติไว้</p>
+    </div>
+  </section>
+
+  <p style="margin-top:48px;color:var(--muted);font-size:15px;text-align:center">
+    มีปัญหาการใช้งาน ติดต่อผู้ดูแลระบบ · <a href="manual.html">คู่มือการใช้งานหลัก</a> · <a href="./#/project">กลับไปหน้าโครงการ</a>
+  </p>
+</main>
+
+<div class="tools">
+  <button type="button" onclick="window.print()">🖨 พิมพ์ / บันทึก PDF</button>
+  <button type="button" id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑ บนสุด</button>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-label="ภาพขยาย"><img alt=""></div>
+<script>
+  try { var t = localStorage.getItem('mfn.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  // ใส่ชื่อคอลัมน์ให้ทุกช่อง (ใช้ตอนแสดงเป็นการ์ดบนมือถือ)
+  document.querySelectorAll('table.flow').forEach(function (t) {
+    var heads = Array.prototype.map.call(t.rows[0].cells, function (c) { return c.textContent.trim(); });
+    Array.prototype.slice.call(t.rows, 1).forEach(function (r) { Array.prototype.forEach.call(r.cells, function (c, i) { if (heads[i]) c.setAttribute('data-l', heads[i]); }); });
+  });
+  var z = document.getElementById('zoom'), zi = z.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { zi.src = img.src; zi.alt = img.alt; z.classList.add('on'); });
+  });
+  z.addEventListener('click', function () { z.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+</script>
+</body>
+</html>

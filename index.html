@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iNEO</title>
+  <!-- ติดตั้งเป็นแอปบนมือถือ (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#055A81">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="iNEO">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=202612101207">
+  <link rel="stylesheet" href="css/production.css?v=202612101207">
+  <link rel="stylesheet" href="css/dash3d.css?v=202612101207">
+  <link rel="stylesheet" href="css/capacity.css?v=202612101207">
+  <link rel="stylesheet" href="css/energy.css?v=202612101207">
+  <script>
+    // ใช้ธีมที่เลือกไว้ก่อนวาดหน้าจอ (กันหน้าจอกระพริบสีขาว/ดำ)
+    try { var t = localStorage.getItem('mfn.theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body class="guest">
+  <script>
+    // แถบเมนูด้านซ้ายแบบย่อ (ไอคอนอย่างเดียว) — ใช้สถานะที่จำไว้ก่อนวาดหน้าจอ (กันหน้ากระตุก)
+    try { if (localStorage.getItem('mfn.sideMini') === '1') document.body.classList.add('side-mini'); } catch (e) {}
+  </script>
+  <!-- เมนูหลัก: แถบด้านซ้ายบนคอมพิวเตอร์ / แถบด้านล่างบนมือถือ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">iNEO</div>
+        <div class="brand-sub">Maintenance · Alfredo Enterprises</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav" aria-label="เมนูหลัก">
+      <a href="#/dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>ภาพรวม</span></a>
+      <a href="#/requests" data-nav="requests"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>ใบแจ้งซ่อม</span></a>
+      <a href="#/new" data-nav="new" class="nav-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg><span>แจ้งซ่อม</span></a>
+      <a href="#/pm" data-nav="pm" data-perm="pm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18M8.5 15.5l2.3 2.3 4.7-4.7"/></svg><span>แผน PM</span></a>
+      <a href="#/production" data-nav="production" data-perm="production" data-short="แผนผลิต" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l5 3V10l5 3V6l4-2v17"/></svg><span>แผนผลิต vs ผลิตจริง</span></a>
+      <a href="#/ot" data-nav="ot" data-perm="ot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3 2 6M19 3l3 3M16.5 19.5 18 21M7.5 19.5 6 21"/></svg><span>โอที</span><span class="nav-badge" id="otBadge" title="โอทีที่รอคุณอนุมัติ / ยืนยัน" hidden></span></a>
+      <a href="#/leave" data-nav="leave" data-perm="leave" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/><path d="M12 13.2c-1.2-1.3-3.4-.6-3.4 1.1 0 1.6 2.2 2.9 3.4 3.7 1.2-.8 3.4-2.1 3.4-3.7 0-1.7-2.2-2.4-3.4-1.1z"/></svg><span>ลางาน</span><span class="nav-badge" id="leaveBadge" title="ใบลาที่รอคุณอนุมัติ" hidden></span></a>
+      <a href="#/shift" data-nav="shift" data-perm="shift" data-short="ตารางกะ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/><path d="M7 14h4M13 14h4M7 17.5h4"/></svg><span>ตารางกะ</span></a>
+      <a href="#/repair" data-nav="repair" data-perm="repair" data-short="ประวัติซ่อม" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/><path d="M17 14.5v3l2 1.2"/><circle cx="17.5" cy="17.5" r="4"/></svg><span>ประวัติการซ่อม</span><span class="nav-badge" id="repairBadge" title="รอคุณอนุมัติ / ส่งกลับให้แก้" hidden></span></a>
+      <a href="#/project" data-nav="project" data-perm="project" data-short="โครงการ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 15.5h3M7 12.5h6M15.5 16l1.5 1.5 3-3"/></svg><span>โครงการ</span></a>
+      <a href="#/energy" data-nav="energy" data-perm="energy" data-short="พลังงาน" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>การจัดการพลังงาน</span></a>
+      <a href="#/stock" data-nav="stock" data-perm="stock" data-short="อะไหล่" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>สต็อกอะไหล่</span><span class="nav-badge" id="stockBadge" title="อะไหล่ต่ำกว่า Min / เบิกรอรับทราบ" hidden></span></a>
+      <a href="#/downtime" data-nav="downtime" data-perm="downtime" data-short="เครื่องหยุด" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>เวลาเครื่องหยุด</span></a>
+      <a href="#/reports" data-nav="reports" data-perm="reports" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-5M12 16V8M17 16V6"/></svg><span>แผนภูมิ</span></a>
+      <a href="#/capacity" data-nav="capacity" data-perm="production" data-short="Capacity" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V8"/><path d="M2.5 20.5h19"/></svg><span>Capacity Products</span></a>
+      <a href="#/sim" data-nav="sim" data-perm="sim" data-short="Simulation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.2 10.8 9.8 7.4M14.2 7.4l2.6 3.4M3 20h18M7 20v-4M12 20v-7M17 20v-3"/></svg><span>Simulation ไลน์ผลิต</span></a>
+      <a href="#/users" data-nav="users" data-perm="users" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>ผู้ใช้งาน</span><span class="nav-badge" id="signupBadge" title="คำขอสร้างบัญชีที่รออนุมัติ" hidden></span></a>
+    </nav>
+    <a class="side-link" href="manual.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>คู่มือการใช้งาน</span></a>
+    <a class="side-link" href="manual-qr.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M8.5 7h3v3h-3zM13 7h2.5M13 9.5h2.5M8.5 12.5h7"/></svg><span>คู่มือแจ้งซ่อมด่วน QR</span></a>
+    <a class="side-link" href="manual-ot.html" target="_blank" rel="noopener" data-perm="ot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><circle cx="12" cy="10" r="3.5"/><path d="M12 8.5V10l1 .8"/></svg><span>คู่มือการลงโอที</span></a>
+    <a class="side-link" href="manual-leave.html" target="_blank" rel="noopener" data-perm="leave" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M8.5 7.5h7M8.5 10.5h7M8.5 13.5h4"/></svg><span>คู่มือการลางาน</span></a>
+    <a class="side-link" href="manual-stock.html" target="_blank" rel="noopener" data-perm="stock" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M15.5 8 12 6 8.5 8v4l3.5 2 3.5-2z"/></svg><span>คู่มือสต็อกอะไหล่</span></a>
+    <a class="side-link" href="manual-project.html" target="_blank" rel="noopener" data-perm="project" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M8.5 8h7M8.5 11h4M13.5 12.5l1.3 1.3 2.4-2.4"/></svg><span>คู่มือระบบโครงการ</span></a>
+    <a class="side-link" href="manual-sim.html" target="_blank" rel="noopener" data-perm="sim" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 13V10M12 13V7M15 13V9"/></svg><span>คู่มือ Simulation</span></a>
+    <a class="side-link" href="manual-app.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M12 7v6m-2.5-2.5L12 13l2.5-2.5"/></svg><span>คู่มือการติดตั้งแอป</span></a>
+  </aside>
+
+  <header class="topbar">
+    <div class="appbar-title">
+      <button type="button" class="icon-btn side-toggle" id="sideToggle" aria-controls="nav" aria-expanded="true" title="ซ่อนแถบเมนูด้านซ้าย" aria-label="ซ่อนแถบเมนูด้านซ้าย">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path class="st-arrow" d="M15.5 10 13.5 12l2 2"/></svg>
+      </button>
+      <span class="brand-mark mini" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+      </span>
+      <span id="pageTitle">ภาพรวม</span>
+    </div>
+    <div class="topbar-right">
+      <div class="sync" id="syncBox">
+        <span class="sync-dot" id="syncDot"></span>
+        <div class="sync-text">
+          <div id="syncMode">D365</div>
+          <div class="muted" id="syncTime">ยังไม่ได้ซิงค์</div>
+        </div>
+        <button class="icon-btn" id="syncBtn" title="ซิงค์กับ D365 ตอนนี้" aria-label="ซิงค์กับ D365">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M21 4v5h-5M3 20v-5h5"/></svg>
+        </button>
+      </div>
+      <button type="button" class="icon-btn theme-btn" data-theme-toggle></button>
+      <div id="userMenu"></div>
+    </div>
+  </header>
+
+  <main id="view" class="container" aria-live="polite"></main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+
+  <script src="js/config.js?v=202612101207"></script>
+  <script src="js/status.js?v=202612101207"></script>
+  <script src="js/ui.js?v=202612101207"></script>
+  <script src="js/charts.js?v=202612101207"></script>
+  <script src="js/downtime.js?v=202612101207"></script>
+  <script src="js/pm.js?v=202612101207"></script>
+  <script src="js/ot.js?v=202612101207"></script>
+  <script src="js/leave.js?v=202612101207"></script>
+  <script src="js/shift.js?v=202612101207"></script>
+  <script src="js/stock.js?v=202612101207"></script>
+  <script src="js/project.js?v=202612101207"></script>
+  <script src="js/repair.js?v=202612101207"></script>
+  <script src="js/sim.js?v=202612101207"></script>
+  <script src="js/energy-import.js?v=202612101207"></script>
+  <script src="js/data/stock-items.js?v=202612101207"></script>
+  <script src="js/data/machines.js?v=202612101207"></script>
+  <script src="js/data/people.js?v=202612101207"></script>
+  <script src="js/data/production.js?v=202612101207"></script>
+  <script src="js/data/sim-standard.js?v=202612101207"></script>
+  <!-- ล็อกเวอร์ชันไว้ ไม่ให้เปลี่ยนเองเมื่อมีรุ่นใหม่ (อัปเกรดเมื่อทดสอบแล้วเท่านั้น) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script src="js/api/apiClient.js?v=202612101207"></script>
+  <script src="js/api/mockApi.js?v=202612101207"></script>
+  <script src="js/api/supabaseApi.js?v=202612101207"></script>
+  <script src="js/api/index.js?v=202612101207"></script>
+  <script src="js/views/auth.js?v=202612101207"></script>
+  <script src="js/views/requests.js?v=202612101207"></script>
+  <script src="js/views/reports.js?v=202612101207"></script>
+  <script src="js/views/downtime.js?v=202612101207"></script>
+  <script src="js/views/pm.js?v=202612101207"></script>
+  <script src="js/views/ot.js?v=202612101207"></script>
+  <script src="js/views/leave.js?v=202612101207"></script>
+  <script src="js/views/shift.js?v=202612101207"></script>
+  <script src="js/views/stock.js?v=202612101207"></script>
+  <script src="js/views/project.js?v=202612101207"></script>
+  <script src="js/views/repair.js?v=202612101207"></script>
+  <script src="js/views/dash3d.js?v=202612101207"></script>
+  <script src="js/views/capacity.js?v=202612101207"></script>
+  <script src="js/views/energy.js?v=202612101207"></script>
+  <script src="js/views/backup.js?v=202612101207"></script>
+  <script src="js/views/users.js?v=202612101207"></script>
+  <script src="js/views/production.js?v=202612101207"></script>
+  <script src="js/views/quick.js?v=202612101207"></script>
+  <script src="js/views/sim.js?v=202612101207"></script>
+  <script src="js/app.js?v=202612101207"></script>
+</body>
+</html>

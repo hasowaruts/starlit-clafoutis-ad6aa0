@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือแจ้งซ่อมด่วน QR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f4f6; --card: #ffffff; --text: #111827; --muted: #4b5563; --line: #e5e7eb;
+    --brand: #055A81; --brand-soft: #e3f0f6; --mark: #e11d48; --mark-soft: #fde8ee;
+    --warn: #92400e; --warn-soft: #fef3c7; --ok: #166534; --ok-soft: #dcfce7;
+    --red: #b91c1c; --red-soft: #fee2e2; --gray: #4b5563; --gray-soft: #eef0f2; --blue: #055A81; --blue-soft: #e3f0f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+      --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+      --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+      --red: #fca5a5; --red-soft: #3a1820; --gray: #cbd5e1; --gray-soft: #262b34; --blue: #7cc4e4; --blue-soft: #14303e;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --card: #181b22; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a;
+    --brand: #5bb4da; --brand-soft: #14303e; --mark: #fb7185; --mark-soft: #3a1820;
+    --warn: #fcd34d; --warn-soft: #3a2d10; --ok: #86efac; --ok-soft: #12301d;
+    --red: #fca5a5; --red-soft: #3a1820; --gray: #cbd5e1; --gray-soft: #262b34; --blue: #7cc4e4; --blue-soft: #14303e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.75 'IBM Plex Sans Thai', system-ui, sans-serif; }
+  a { color: var(--brand); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+  header.top { background: var(--brand); color: #fff; padding: 36px 16px 30px; }
+  header.top .wrap { padding: 0 16px; }
+  header.top h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.3; }
+  header.top p { margin: 0; opacity: .92; }
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 24px 0; }
+  .toc h2 { margin: 0 0 8px; font-size: 20px; }
+  .toc ol { margin: 0; padding-left: 24px; }
+  .toc li { margin: 4px 0; }
+  section.part { margin-top: 48px; }
+  .part-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+  .part-no { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: 24px; }
+  .part-head h2 { margin: 0; font-size: 26px; line-height: 1.35; }
+  .who { display: inline-block; font-size: 15px; font-weight: 600; padding: 2px 12px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand); margin-bottom: 8px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 22px 0; }
+  .step h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; }
+  .step h3 .n { color: var(--brand); margin-right: 6px; }
+  .step ol, .step ul { padding-left: 26px; margin: 8px 0; }
+  .step li { margin: 6px 0; }
+  .b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: #e11d48; color: #fff; font-weight: 700; font-size: 15px; line-height: 1; margin-right: 4px;
+    vertical-align: 2px; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  figure { margin: 18px 0 4px; text-align: center; }
+  figure img { width: 100%; max-width: 540px; height: auto; border-radius: 14px; border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(0,0,0,.08); cursor: zoom-in; background: #fff; }
+  figure.wide img { max-width: 820px; }
+  figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pair figure { margin-top: 10px; }
+  .note { border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 17px; }
+  .note.warn { background: var(--warn-soft); color: var(--warn); }
+  .note.ok { background: var(--ok-soft); color: var(--ok); }
+  .note.info { background: var(--brand-soft); color: var(--text); }
+  .note b { font-weight: 700; }
+  .tag { display: inline-block; font-size: 15px; font-weight: 600; padding: 1px 10px; border-radius: 999px; white-space: nowrap; }
+  .t-ok { background: var(--ok-soft); color: var(--ok); } .t-warn { background: var(--warn-soft); color: var(--warn); }
+  .t-red { background: var(--red-soft); color: var(--red); } .t-gray { background: var(--gray-soft); color: var(--gray); } .t-blue { background: var(--blue-soft); color: var(--blue); }
+  code, .kbd { font-family: ui-monospace, Consolas, monospace; background: var(--brand-soft); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  table.flow { width: 100%; word-break: break-word; border-collapse: collapse; margin: 10px 0; font-size: 17px; }
+  table.flow th, table.flow td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.flow th { background: var(--brand-soft); }
+  table.flow th:first-child, table.flow td:first-child { min-width: 6.5em; }
+  .calc { background: var(--brand-soft); border-radius: 12px; padding: 12px 16px; font-size: 16.5px; margin: 10px 0; }
+  .calc b { color: var(--brand); }
+  /* มือถือ: ตารางเป็นการ์ดเรียงลง (ชื่อคอลัมน์แสดงเหนือค่า) */
+  @media (max-width: 600px) {
+    table.flow, table.flow tbody, table.flow tr, table.flow td { display: block; width: 100%; }
+    table.flow tr:first-child { display: none; }
+    table.flow tr { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
+    table.flow td { border: 0; padding: 2px 0; min-width: 0; }
+    table.flow td:first-child { font-weight: 700; font-size: 18px; padding-bottom: 4px; }
+    table.flow td[data-l]:not(:first-child)::before { content: attr(data-l); display: block; font-size: 13px; color: var(--muted); }
+    .pair { grid-template-columns: 1fr; }
+  }
+  .tools { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+  .tools button { font: inherit; font-size: 15px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; overflow: auto; z-index: 10; cursor: zoom-out; padding: 16px; }
+  .zoom.on { display: block; }
+  .zoom img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    header.top h1 { font-size: 26px; }
+    .step { padding: 16px; }
+    .part-head h2 { font-size: 22px; }
+  }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --text: #000; --muted: #333; }
+    body { font-size: 14pt; }
+    header.top { background: none; color: #000; border-bottom: 3px solid #000; padding: 0 0 12px; }
+    .tools, .zoom { display: none !important; }
+    .step { break-inside: avoid; border-color: #999; }
+    section.part { break-before: page; }
+    section.part:first-of-type { break-before: auto; }
+    figure img { max-width: 92mm; box-shadow: none; }
+    figure.wide img { max-width: 170mm; }
+    a { color: #000; text-decoration: none; }
+  }
+  figure.phone img { max-width: 330px; }
+  .pair figure.phone img { max-width: 100%; }
+  @media (max-width: 600px) { figure.phone img, .pair figure.phone img { max-width: 80%; } }
+  .big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 6px; }
+  .big3 > div { background: var(--card); border: 2px solid var(--brand); border-radius: 18px; padding: 16px 14px; text-align: center; }
+  .big3 .ic { font-size: 42px; line-height: 1.2; }
+  .big3 b { display: block; font-size: 20px; margin: 4px 0 2px; color: var(--brand); }
+  .big3 span { font-size: 16px; color: var(--muted); line-height: 1.5; display: block; }
+  @media (max-width: 600px) { .big3 { grid-template-columns: 1fr; } .big3 > div { display: grid; grid-template-columns: 56px 1fr; text-align: left; align-items: center; column-gap: 10px; } .big3 .ic { grid-row: span 2; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>คู่มือแจ้งซ่อมด่วนด้วย QR Code</h1>
+    <p>เครื่องเสีย ไฟดับ น้ำรั่ว — สแกน QR ที่ติดไว้ แล้วกดส่งได้ในไม่ถึง 1 นาที ทีมซ่อมบำรุงได้รับแจ้งทันที</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="big3" aria-label="สรุป 3 ขั้นตอน">
+    <div><div class="ic">📱</div><b>1. สแกน</b><span>เปิดกล้องมือถือ ส่องที่ QR</span></div>
+    <div><div class="ic">👆</div><b>2. เลือก</b><span>อาการที่พบ · เครื่องหยุดไหม · ถ่ายรูป 2 รูป</span></div>
+    <div><div class="ic">🚨</div><b>3. กดส่ง</b><span>ทีมซ่อมบำรุงได้รับแจ้งทันที</span></div>
+  </div>
+
+  <nav class="toc" aria-label="สารบัญ">
+    <h2>สารบัญ</h2>
+    <ol>
+      <li><a href="#p1">QR มี 3 แบบ — ติดที่ไหน ใช้ตอนไหน</a></li>
+      <li><a href="#p2">สแกน QR และเข้าสู่ระบบ</a></li>
+      <li><a href="#p3">แจ้งซ่อมเครื่องจักร (QR ที่ตัวเครื่อง)</a></li>
+      <li><a href="#p4">ถ้าเครื่องนี้มีคนแจ้งไว้แล้ว</a></li>
+      <li><a href="#p5">แจ้งจาก QR ห้อง / โซน (รวมไฟดับ น้ำรั่ว ประตู แอร์)</a></li>
+      <li><a href="#p6">ติดตามสถานะหลังแจ้ง</a></li>
+      <li><a href="#p7">สำหรับหัวหน้างาน: ปริ๊น QR ไปติด</a></li>
+      <li><a href="#p8">คำถามที่พบบ่อย</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============ 1 ============ -->
+  <section class="part" id="p1">
+    <div class="part-head"><div class="part-no">1</div><h2>QR มี 3 แบบ — ติดที่ไหน ใช้ตอนไหน</h2></div>
+    <span class="who">ทุกคน</span>
+    <div class="step">
+      <table class="flow">
+        <tr><th>แบบ QR</th><th>ติดที่ไหน</th><th>สแกนแล้วเจออะไร</th></tr>
+        <tr><td>🔧 QR เครื่องจักร</td><td>ที่ตัวเครื่อง 1 ดวงต่อ 1 เครื่อง</td><td>เข้าฟอร์มแจ้งซ่อมของเครื่องนั้นทันที <b>เร็วที่สุด</b></td></tr>
+        <tr><td>🚪 QR ห้อง</td><td>ประตู หรือผนังห้อง</td><td>รายชื่อเครื่องในห้อง ให้เลือกเครื่องที่เสีย หรือกด <b>"แจ้งปัญหาอื่นในห้องนี้"</b></td></tr>
+        <tr><td>🏭 QR โซน</td><td>ทางเข้าโซน</td><td>เลือกห้องก่อน แล้วเลือกเครื่อง หรือแจ้งปัญหาอื่นในโซน</td></tr>
+      </table>
+      <div class="note info">💡 <b>เครื่องจักรเสีย</b> → ใช้ QR ที่ตัวเครื่องก่อน · <b>ไม่ใช่เครื่องจักร</b> (หลอดไฟ ปลั๊ก แอร์ ท่อรั่ว ประตู พื้น/ผนัง) → ใช้ QR ห้อง หรือ QR โซน</div>
+      <figure class="wide"><img src="manual-qr/12-sheet.jpg" alt="ตัวอย่างฉลาก QR ห้อง" loading="lazy"><figcaption>ตัวอย่างฉลาก QR ห้อง (ข้อมูลสมมติ) — แถบสีแดงบอกว่า "สแกนเพื่อแจ้งซ่อมด่วน" พร้อมวิธีใช้ 3 ขั้น</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="part" id="p2">
+    <div class="part-head"><div class="part-no">2</div><h2>สแกน QR และเข้าสู่ระบบ</h2></div>
+    <span class="who">ทุกคน</span>
+    <div class="step">
+      <h3><span class="n">2.1</span>สแกนด้วยกล้องมือถือ</h3>
+      <ol>
+        <li>เปิด<b>แอปกล้อง</b>ของมือถือ (iPhone และ Android ส่วนใหญ่อ่าน QR ได้เลย) หรือใช้ <b>LINE → สแกน QR</b></li>
+        <li>ส่องกล้องที่ QR ให้เห็นทั้งดวง รอ 1–2 วินาที</li>
+        <li>กดลิงก์ที่ขึ้นมา → เปิดหน้า <b>iNEO แจ้งซ่อมด่วน</b></li>
+      </ol>
+    </div>
+    <div class="step">
+      <h3><span class="n">2.2</span>เข้าสู่ระบบ (ครั้งแรกเท่านั้น)</h3>
+      <p>ถ้ายังไม่ได้เข้าสู่ระบบในมือถือเครื่องนี้ ระบบจะขอ <b>User ID และรหัสผ่าน</b> ก่อน พอเข้าแล้วระบบจะพา<b>กลับไปหน้าแจ้งซ่อมของ QR ที่สแกน</b>ให้เอง ครั้งต่อไปไม่ต้องเข้าใหม่</p>
+      <figure class="phone"><img src="manual-qr/01-login.jpg" alt="หน้าเข้าสู่ระบบ" loading="lazy"><figcaption>ยังไม่มีบัญชี → กด "ขอสร้าง User ID และรหัสผ่าน"</figcaption></figure>
+      <div class="note warn">⚠ ห้ามบอกรหัสผ่านให้คนอื่น และห้ามใช้บัญชีคนอื่นแจ้ง — ชื่อผู้แจ้งจะติดไปกับใบแจ้งซ่อม</div>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section class="part" id="p3">
+    <div class="part-head"><div class="part-no">3</div><h2>แจ้งซ่อมเครื่องจักร (QR ที่ตัวเครื่อง)</h2></div>
+    <span class="who">พนักงานผลิต / ผู้พบปัญหา</span>
+    <div class="step">
+      <h3><span class="n">3.1</span>ตรวจชื่อเครื่องด้านบน</h3>
+      <p>กล่องสีแดงบอก<b>ชื่อเครื่อง · รหัส · ห้อง · โซน</b> — ถ้าไม่ใช่เครื่องที่เสีย แปลว่าสแกนผิดดวง ให้สแกนใหม่</p>
+      <div class="pair">
+        <figure class="phone"><img src="manual-qr/02-form.jpg" alt="ฟอร์มแจ้งซ่อมด่วน ก่อนกรอก" loading="lazy"><figcaption>หน้าหลังสแกน (ยังไม่กรอก)</figcaption></figure>
+        <figure class="phone"><img src="manual-qr/03-filled.jpg" alt="ฟอร์มแจ้งซ่อมด่วน กรอกครบ" loading="lazy"><figcaption>กรอกครบแล้ว พร้อมส่ง</figcaption></figure>
+      </div>
+    </div>
+    <div class="step">
+      <h3><span class="n">3.2</span>กรอก 4 ข้อ (แตะเลือก ไม่ต้องพิมพ์ยาว)</h3>
+      <table class="flow">
+        <tr><th>ข้อ</th><th>ทำอะไร</th><th>บังคับ?</th></tr>
+        <tr><td>1. อาการที่พบ</td><td>แตะเลือก 1 อาการ เช่น เครื่องไม่ทำงาน / เสียงดัง / รั่ว · ถ้าไม่มีให้เลือก "อื่นๆ" แล้วพิมพ์สั้นๆ</td><td><span class="tag t-red">บังคับ</span></td></tr>
+        <tr><td>2. เครื่องหยุดหรือไม่</td><td><b>⛔ เครื่องหยุด</b> = งานด่วนที่สุด (P1) และเริ่มนับเวลาเครื่องหยุดตอนกดส่ง · <b>✅ ยังเดินได้</b> = งานด่วน (P2)</td><td><span class="tag t-red">บังคับ</span></td></tr>
+        <tr><td>3. รูปก่อนซ่อม</td><td>แตะ "📷 แตะเพื่อถ่ายรูป" ถ่าย <b>2 รูป</b>: รูปเครื่องทั้งตัว + รูปจุดที่เสีย/หน้าจอ alarm · ถ่ายผิดกด ✕ ลบได้</td><td><span class="tag t-red">ครบ 2 รูป</span></td></tr>
+        <tr><td>4. รายละเอียด</td><td>เช่น alarm code เกิดตอนไหน ทำอะไรไปแล้ว</td><td><span class="tag t-gray">ไม่บังคับ</span></td></tr>
+      </table>
+      <div class="note warn">⚠ เลือก <b>"เครื่องหยุด"</b> เฉพาะเมื่อเครื่องหยุดจริง — ระบบใช้เวลานี้คำนวณ Downtime ของเครื่อง</div>
+    </div>
+    <div class="step">
+      <h3><span class="n">3.3</span>กด "🚨 ส่งแจ้งซ่อมด่วน"</h3>
+      <p>ถ้ากรอกไม่ครบ ระบบจะเลื่อนไปที่ข้อที่ขาดและขึ้นข้อความเตือนสีแดง กรอกให้ครบแล้วกดส่งอีกครั้ง</p>
+      <p>ส่งสำเร็จจะเห็น <b>✓ ส่งแจ้งซ่อมด่วนแล้ว</b> พร้อม<b>เลขที่ใบแจ้งซ่อม</b> — ทีมซ่อมบำรุงได้รับแจ้งทันที (ในระบบ และในกลุ่มแจ้งซ่อมด่วนของทีม)</p>
+      <figure class="phone"><img src="manual-qr/05-done.jpg" alt="ส่งแจ้งซ่อมด่วนสำเร็จ" loading="lazy"><figcaption>กด "ดูใบแจ้งซ่อม" เพื่อติดตามสถานะ</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section class="part" id="p4">
+    <div class="part-head"><div class="part-no">4</div><h2>ถ้าเครื่องนี้มีคนแจ้งไว้แล้ว</h2></div>
+    <span class="who">ทุกคน</span>
+    <div class="step">
+      <p>ถ้าเครื่องมีใบแจ้งซ่อมที่<b>ยังไม่ปิดงาน</b> ระบบจะขึ้นกรอบสีส้ม <b>"⚠ เครื่องนี้มีใบแจ้งซ่อมที่ยังเปิดอยู่"</b> แทนฟอร์ม</p>
+      <figure class="phone"><img src="manual-qr/06-open.jpg" alt="เครื่องนี้มีใบแจ้งซ่อมที่ยังเปิดอยู่" loading="lazy"><figcaption>แสดงใบเดิม พร้อมสถานะล่าสุด</figcaption></figure>
+      <ul>
+        <li><b>ปัญหาเดียวกัน</b> → <u>ไม่ต้องแจ้งซ้ำ</u> กดที่ใบเดิมเพื่อดูว่าช่างกำลังทำอะไรอยู่</li>
+        <li><b>ปัญหาใหม่ คนละอาการ</b> → กด <b>"แจ้งปัญหาใหม่ (ไม่ใช่ปัญหาเดิม)"</b> ฟอร์มจะเปิดขึ้นมาให้กรอกตามข้อ 3</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section class="part" id="p5">
+    <div class="part-head"><div class="part-no">5</div><h2>แจ้งจาก QR ห้อง / โซน</h2></div>
+    <span class="who">ทุกคน</span>
+    <div class="step">
+      <h3><span class="n">5.1</span>เลือกห้อง → เลือกเครื่อง</h3>
+      <ul>
+        <li><b>QR โซน</b>: แตะเลือก<b>ห้อง</b>ก่อน (หรือพิมพ์ชื่อเครื่องในช่องค้นหาได้เลย)</li>
+        <li><b>QR ห้อง</b>: เห็นรายชื่อเครื่องในห้องทันที แตะเครื่องที่เสีย → เข้าฟอร์มเดียวกับข้อ 3</li>
+      </ul>
+      <div class="pair">
+        <figure class="phone"><img src="manual-qr/08-zone.jpg" alt="QR โซน เลือกห้อง" loading="lazy"><figcaption>QR โซน: เลือกห้อง</figcaption></figure>
+        <figure class="phone"><img src="manual-qr/07-room.jpg" alt="QR ห้อง เลือกเครื่องจักร" loading="lazy"><figcaption>QR ห้อง: เลือกเครื่องจักร</figcaption></figure>
+      </div>
+    </div>
+    <div class="step">
+      <h3><span class="n">5.2</span>ปัญหาที่ไม่ใช่เครื่องจักร (ไฟดับ น้ำรั่ว ประตู แอร์ …)</h3>
+      <ol>
+        <li>กดกรอบสีเหลือง <b>"🛠 แจ้งปัญหาอื่นในห้องนี้"</b> (หรือ "ในโซนนี้")</li>
+        <li>พิมพ์ <b>สิ่งที่เสีย / จุดที่พบ</b> สั้นๆ ให้ช่างหาเจอ เช่น "หลอดไฟเหนือโต๊ะผสม", "ท่อน้ำใต้ซิงค์"</li>
+        <li>เลือกอาการ: 💡 ไฟดับ · ⚡ ปลั๊ก/สวิตช์ · ❄️ แอร์ · 💧 รั่ว · 🚪 ประตู · 🏗 พื้น/ผนัง/หลังคา · ✏️ อื่นๆ</li>
+        <li>เลือก <b>⛔ กระทบการผลิต / อันตราย</b> (P1) หรือ <b>✅ ไม่กระทบการผลิต</b> (P2)</li>
+        <li>ถ่ายรูป 2 รูป → กด <b>ส่งแจ้งซ่อมด่วน</b></li>
+      </ol>
+      <figure class="phone"><img src="manual-qr/09-area.jpg" alt="ฟอร์มแจ้งปัญหาอื่นในห้อง" loading="lazy"><figcaption>ตัวอย่าง: หลอดไฟเสียในห้องผสมแป้ง</figcaption></figure>
+      <div class="note warn">⚠ <b>ไฟฟ้ารั่ว สายไฟไหม้ ควัน กลิ่นแก๊ส</b> — ออกจากจุดอันตรายและแจ้งหัวหน้างานทันทีก่อน แล้วค่อยแจ้งในระบบ</div>
+    </div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section class="part" id="p6">
+    <div class="part-head"><div class="part-no">6</div><h2>ติดตามสถานะหลังแจ้ง</h2></div>
+    <span class="who">ผู้แจ้ง</span>
+    <div class="step">
+      <ol>
+        <li>กด <b>"ดูใบแจ้งซ่อม"</b> หลังส่ง หรือเข้าเมนู <b>ใบแจ้งซ่อม</b> ภายหลัง</li>
+        <li>ดูแถบขั้นตอนด้านบน: <b>ขั้นไหนเสร็จแล้ว ✓</b> และตอนนี้<b>รอใครอยู่</b></li>
+        <li>ป้าย <span class="tag t-red">🚨 ด่วน (QR)</span> บอกว่าใบนี้แจ้งจาก QR · <span class="tag t-warn">P1 / P2</span> คือระดับความด่วน</li>
+      </ol>
+      <figure class="phone"><img src="manual-qr/10-track.jpg" alt="หน้าใบแจ้งซ่อม" loading="lazy"><figcaption>ใบแจ้งซ่อมที่ส่งจาก QR ห้อง</figcaption></figure>
+      <table class="flow">
+        <tr><th>หลังกดส่ง</th><th>เกิดอะไรขึ้น</th></tr>
+        <tr><td>ทันที</td><td>ใบแจ้งซ่อมเข้าระบบ · ทีมซ่อมบำรุงได้รับแจ้งในกลุ่มแจ้งซ่อมด่วน (Teams / Telegram) พร้อมปุ่มเปิดใบแจ้งซ่อม</td></tr>
+        <tr><td>หัวหน้างานซ่อม</td><td>ตรวจและอนุมัติ · มอบหมายช่าง</td></tr>
+        <tr><td>ช่าง</td><td>ไปที่เครื่อง ซ่อม และปิดงาน · ผู้แจ้งเห็นสถานะเปลี่ยนในใบแจ้งซ่อม</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section class="part" id="p7">
+    <div class="part-head"><div class="part-no">7</div><h2>สำหรับหัวหน้างาน: ปริ๊น QR ไปติด</h2></div>
+    <span class="who">Admin · ผู้จัดการ · หัวหน้างาน</span>
+    <div class="step">
+      <ol>
+        <li>เมนู <b>แจ้งซ่อม</b> (หรือ <b>ใบแจ้งซ่อม</b>) → <b>ปริ๊น QR แจ้งซ่อมด่วน</b></li>
+        <li>เลือกแบบ: <b>ตามเครื่องจักร</b> · <b>ตามห้อง</b> · <b>ตามโซน</b></li>
+        <li>กรองโซน / ตำแหน่ง หรือค้นหาชื่อ แล้ว<b>ติ๊กรายการ</b>ที่ต้องการ (หรือ "เลือกทั้งหมดที่แสดง")</li>
+        <li>เลือกขนาด <b>4 / 6 / 8 ดวงต่อแผ่น</b> (แนะนำ 6) → กด <b>🖨 ปริ๊น QR</b></li>
+        <li>ปริ๊นกระดาษ A4 → ตัดตามเส้นประ → <b>เคลือบพลาสติก</b> → ติดในจุดที่เห็นง่าย</li>
+      </ol>
+      <figure class="wide"><img src="manual-qr/11-qrpage.jpg" alt="หน้าปริ๊น QR แจ้งซ่อมด่วน" loading="lazy"><figcaption>เลือก "ตามห้อง" ติ๊ก 3 ห้อง → ปริ๊นได้ 1 แผ่น A4</figcaption></figure>
+      <div class="note info">💡 <b>จุดติดที่แนะนำ</b>: สูงประมาณระดับสายตา (1.2–1.5 ม.) · ไม่โดนน้ำ/ความร้อนโดยตรง · QR เครื่องจักรติดด้านหน้าเครื่องใกล้ป้ายชื่อ · QR ห้องติดข้างประตูด้านใน</div>
+      <div class="note warn">⚠ ปริ๊นจาก<b>เว็บจริง</b>เท่านั้น (ไม่ใช่เครื่องทดสอบ) · ถ้าเปลี่ยนชื่อห้อง/โซนในระบบ ต้องปริ๊น QR ห้อง/โซนนั้นใหม่ · QR ขาด/ซีด สแกนไม่ติด ให้ปริ๊นแทนทันที</div>
+      <p class="row-sub">Admin ตั้งค่าการแจ้งเตือนเข้ากลุ่ม Teams / Telegram ได้ที่หน้าเดียวกันนี้ (ส่วน 🔔 ด้านบน เห็นเฉพาะ Admin)</p>
+    </div>
+  </section>
+
+  <!-- ============ 8 ============ -->
+  <section class="part" id="p8">
+    <div class="part-head"><div class="part-no">8</div><h2>คำถามที่พบบ่อย</h2></div>
+    <div class="step">
+      <table class="flow">
+        <tr><th>ปัญหา</th><th>ทำอย่างไร</th></tr>
+        <tr><td>สแกนแล้วไม่มีอะไรขึ้น</td><td>เช็ดเลนส์กล้อง · ถอยห่างให้เห็น QR ทั้งดวง · เปิดไฟฉายถ้ามืด · ลองสแกนด้วย LINE</td></tr>
+        <tr><td>ขึ้น "ไม่พบเครื่องจักร" หรือ "ไม่พบห้อง / โซนนี้"</td><td>QR เก่า หรือเครื่องถูกปิดใช้งาน → กด "แจ้งซ่อมด้วยฟอร์มปกติ" และแจ้งหัวหน้างานให้ปริ๊น QR ใหม่</td></tr>
+        <tr><td>ถ่ายรูปไม่ได้</td><td>อนุญาตให้เบราว์เซอร์ใช้กล้อง (ตั้งค่ามือถือ → เบราว์เซอร์ → กล้อง) หรือเลือกรูปจากอัลบั้มแทน</td></tr>
+        <tr><td>กดส่งไม่ได้</td><td>ดูข้อความสีแดง — มักเป็นยังไม่เลือกอาการ ยังไม่เลือกว่าเครื่องหยุดไหม หรือรูปไม่ครบ 2 รูป · ถ้าขึ้น "กำลังอัปโหลดรูป" ให้รอสักครู่</td></tr>
+        <tr><td>อินเทอร์เน็ตหลุดตอนส่ง</td><td>รอให้สัญญาณกลับมาแล้วกดส่งอีกครั้ง · ถ้าไม่แน่ใจว่าส่งไปแล้วหรือยัง สแกน QR เดิม — ถ้าส่งแล้วจะเห็นใบเดิมขึ้นมา (ข้อ 4)</td></tr>
+        <tr><td>เลือกผิด (เช่น กด "เครื่องหยุด" แต่เครื่องยังเดิน)</td><td>แจ้งหัวหน้างานซ่อมบำรุงให้แก้ไขในใบแจ้งซ่อม — ไม่ต้องแจ้งใหม่</td></tr>
+        <tr><td>ฉุกเฉิน ไม่สะดวกกรอก</td><td>โทรแจ้งหัวหน้างานซ่อมบำรุงทันที แล้วค่อยแจ้งในระบบให้มีบันทึก</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <p class="row-sub" style="margin-top:40px;color:var(--muted);font-size:15px">ภาพประกอบในคู่มือใช้ข้อมูลสมมติ (ชื่อเครื่อง ห้อง และผู้ใช้ไม่ใช่ข้อมูลจริง) ·
+    มีปัญหาการใช้งาน ติดต่อผู้ดูแลระบบ · <a href="manual.html">คู่มือการใช้งานหลัก</a> · <a href="./#/new">กลับไปหน้าแจ้งซ่อม</a>
+  </p>
+</main>
+
+<div class="tools">
+  <button type="button" onclick="window.print()">🖨 พิมพ์ / บันทึก PDF</button>
+  <button type="button" id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑ บนสุด</button>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-label="ภาพขยาย"><img alt=""></div>
+<script>
+  try { var t = localStorage.getItem('mfn.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  // ใส่ชื่อคอลัมน์ให้ทุกช่อง (ใช้ตอนแสดงเป็นการ์ดบนมือถือ)
+  document.querySelectorAll('table.flow').forEach(function (t) {
+    var heads = Array.prototype.map.call(t.rows[0].cells, function (c) { return c.textContent.trim(); });
+    Array.prototype.slice.call(t.rows, 1).forEach(function (r) { Array.prototype.forEach.call(r.cells, function (c, i) { if (heads[i]) c.setAttribute('data-l', heads[i]); }); });
+  });
+  var z = document.getElementById('zoom'), zi = z.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { zi.src = img.src; zi.alt = img.alt; z.classList.add('on'); });
+  });
+  z.addEventListener('click', function () { z.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+</script>
+</body>
+</html>
